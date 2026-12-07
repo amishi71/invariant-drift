@@ -2,42 +2,122 @@
 
 **Calibration-residual monitoring for learned anomaly triggers**
 
-A learned anomaly trigger can go silently miscalibrated as beam conditions, pileup, or detector state shift underneath it, with nothing flagging that it happened until it's been mis-triggering for a while. This project is two independent, complementary ways of noticing that, evaluated on CMS/LHC Open Data:
+A learned anomaly trigger can go silently miscalibrated as beam conditions, pileup, or detector state shift underneath it, with nothing flagging it until it has been mis-triggering for a while. This project is two independent, complementary ways of noticing that, evaluated on synthetic data, on CMS Open Data (2016 JetHT) and on two real zero-bias runs from the public CMS L1T anomaly-detection dataset, with controlled injected drift:
 
 1. **Sequential change-point detection** on a scalar calibration residual
    (anomaly score regressed against pileup/multiplicity and expected
-   luminosity trends) — CUSUM, Page-Hinkley, and BOCPD implemented here,
-   compared against ADWIN and KSWIN from `river`.
+   luminosity trends): CUSUM, Page-Hinkley and BOCPD implemented here,
+   compared against ADWIN and KSWIN from `river`, and against simple
+   tail-rate monitors that resemble existing rate monitoring.
 2. **Adaptive conformal inference (ACI)** for online threshold recalibration
-   from Zero-Bias control feedback plus delayed offline validation, with
-   online false discovery rate control (LORD, SAFFRON) over windowed batches
-   of the resulting decisions.
+   from simulated control-stream feedback plus delayed offline validation,
+   with online false discovery rate control (LORD, SAFFRON). This component
+   is synthetic-only so far.
 
-A proxy VAE trained on background-only events stands in for the real
-trigger's anomaly score, since the actual trigger model isn't accessible
-here. It builds on
+An AXOL1TL-style proxy VAE stands in for the real trigger's anomaly score. This project does **not** use the deployed AXOL1TL or CICADA models or their scores, and nothing here is a CMS result. It builds on
 [cms-streaming-shift-detection](https://github.com/amishi71/cms-streaming-shift-detection),
-this project's predecessor on dijet-mass resonance-shift detection, reusing
-its frozen-reference CUSUM/Page-Hinkley logic and XRootD streaming
-infrastructure.
+this project's predecessor, reusing its frozen-reference CUSUM/Page-Hinkley
+logic and XRootD streaming infrastructure.
 
-## Latest results
+## Status
 
-The pipeline started synthetic-only and has since been validated end-to-end
-on real CMS Open Data (8.8M cached JetHT events, record 30558, provenance
-checked against CERN's own checksums). Most synthetic findings hold up on
-real data; the real false-alarm rate came in higher than synthetic
-predicted, and that gap has been narrowed and diagnosed but not fully
-closed. Full breakdown, tables, and root-cause analysis:
-**[docs/REAL_DATA_VALIDATION.md](docs/REAL_DATA_VALIDATION.md)**.
+Research prototype. The L1 evaluation was **pre-registered**
+([docs/prereg.md](docs/prereg.md); every deviation is logged there). Tag
+`v1.1.1-evidence-complete` contains every result folder the pre-registration
+cites; `v1.1-event-scale-results` is the earlier state with the A/B/C verdicts.
 
-At a matched ~5% false-alarm rate on synthetic gradual drift (6 seeds), CUSUM
-detected no slower than ADWIN (318 vs. 343 events; ADWIN slower in every seed).
-ADWIN's lower miss rate (2.0% vs. 5.0%) is not statistically established, and
-the false-alarm matching is in-sample. An earlier "ADWIN 17% faster" claim was
-retracted after a seed-overlap bug was fixed. Details, caveats and the
-out-of-sample version of this comparison:
-**[docs/BASELINE_COMPARISON.md](docs/BASELINE_COMPARISON.md)**.
+**What the L1 evidence supports.** Two real zero-bias runs (396102 = "A",
+398183 = "B"), cross-run, VAE seeds 0-3, 2500-event windows, held-out
+false-alarm target 5%, thresholds set on windows from the monitored run,
+detector started at fault onset. A cell is reported only if its pooled
+false-alarm rate is not statistically above 5%. Detection probability for a
+masked-channel drop of the stated size:
+
+| Direction | Monitor (best valid k, chosen on tuning windows) | 5% | 10% | 15% | 25% | 40% |
+| --------- | ------------------------------------------------ | --- | --- | --- | --- | --- |
+| B to A | raw log-score CUSUM, two-sided | 0% | 30% | 84% | 100% | 100% |
+| B to A | calibration-residual CUSUM, two-sided | 0% | 30% | 86% | 100% | 100% |
+| B to A | tail-rate CUSUM, q90 | 18% | 33% | 35% | 58% | 100% |
+| B to A | tail-rate CUSUM, q99 | 14% | 29% | 44% | 58% | 32% |
+| A to B | raw log-score CUSUM, two-sided | 2% | 66% | 100% | 100% | 100% |
+| A to B | calibration-residual CUSUM, two-sided | 15% | 2% | 80% | 100% | 100% |
+| A to B | tail-rate CUSUM, q90 | 2% | 1% | 2% | 67% | 100% |
+| A to B | tail-rate CUSUM, q99 | 4% | 13% | 30% | 58% | 46% |
+
+Radiation-like gain decay (tau = 400 and 3000) is detected at 100% by the
+score and q90 monitors in both directions; q99 reaches only 31-33% at tau = 3000.
+
+- **Pre-registered hypotheses.** A (a fault where a score monitor reaches
+  power >= 0.8 while every tail-rate variant stays < 0.5): holds at the 15%
+  drop in both directions, and at no other fault. B (the best tail-rate
+  monitor matches the score monitors everywhere): rejected. C (methodology
+  results stand): supported.
+- **Detection is reliable from a 15% drop upward.** Below that it is
+  unreliable, non-monotone and direction-dependent (compare the 5% and 10%
+  columns above). The blind-spot location depends on the run pair and the VAE.
+- **The calibration residual does not beat the raw log-score on L1.** Raw is
+  better in the A to B direction at 10-15%, they tie in B to A. The residual
+  only helped on JetHT, where pileup varies; both L1 runs have a nearly flat
+  mean pileup (about 64).
+- **Held-out calibration holds on L1:** achieved false-alarm rate 3-8% at a 5%
+  target in the validity matrix.
+- **In-sample false-alarm matching understates the true rate by about 1.6x.**
+  Synthetic control: CUSUM 0.048 in-sample vs 0.079 on fresh windows
+  (ADWIN 0.047 vs 0.043).
+- **Exploratory (not pre-registered):** the two-sided residual threshold equals
+  the larger of the two one-sided thresholds in every seed, inflating it
+  1.1-8.1x over the smaller branch (largest at k = 0.01). A shift s is roughly
+  detectable within N events when s > h/N + k; untested beyond N = 2500.
+- **Harm map (20 VAE seeds, simulated signal samples, proxy only).** The
+  pre-registered "invisible harm" criterion was met in 2 of 20 seeds per
+  signal (14 required), so it is not claimed. Median effect of a masked drop
+  with the threshold frozen vs recalibrated to a 1% background rate
+  (SUSY M=350 / VBF H to tautau): at 15%, signal efficiency -12% / -16% frozen,
+  -4% / -6.5% recalibrated; at 25%, -22% / -27% frozen, -11% / -15% recalibrated;
+  at 40%, -38% / -42% frozen, -32% / -36% recalibrated. The background rate
+  moves down, not up (-36% at a 15% drop).
+
+## Retractions and corrections
+
+- An earlier "ADWIN detects ramp drift 17% faster than CUSUM" result came from
+  a seed-overlap bug. Re-run out of sample with CUSUM's k tuned on separate
+  trials, CUSUM was faster than ADWIN in 5 of 6 seeds (censored latency 303 vs
+  364 events). CUSUM's fresh-window false-alarm rate is still higher
+  (0.063 vs 0.043), so the comparison is not exactly matched. See
+  [docs/BASELINE_COMPARISON.md](docs/BASELINE_COMPARISON.md).
+- Results from threshold searches capped at 80 are invalid (cap artifact);
+  those folders are not in the repository. The reference runs use a cap of 400.
+- Strict threshold transfer (thresholds from the calibration run) failed its
+  gate for k <= 0.1 (false-alarm rate 11-78% at a 5% target); it holds only
+  at k >= 0.25 (raw) or k = 0.5 (residual), where power for 5-15% drops is at
+  or near the null rate.
+
+## Earlier JetHT results (offline features)
+
+The pipeline started synthetic-only. CUSUM, ADWIN and BOCPD were then run on
+real CMS Open Data (8.8M cached 2016 JetHT events, record 30558, provenance
+checked against CERN's checksums) with controlled injected drift.
+**Not yet run on real data:** Page-Hinkley, KSWIN, and the ACI/LORD/SAFFRON layer.
+
+**Headline finding.** The proxy score responds to degradation
+non-monotonically: moderate or slow degradation lowers it, severe, fast damage
+raises it. At a matched held-out false-alarm rate a one-sided high-score
+monitor catches only the severe regime; a monitor locked to the opposite
+direction fails the other way; a direction-blind two-sided CUSUM on the
+calibration residual catches both, strongly on synthetic data and modestly on
+real data. The same sign flip reappears on the L1 runs (the residual's zero
+crossing is near a 10% masked drop). On JetHT, real-data power for subtle
+failures is limited by slow, pileup-related variation of the residual (window
+means vary about 4x more than independent noise would), comparable to the
+signal.
+
+**Calibration caveat.** On real JetHT background the default CUSUM (k = 0.5,
+h = 8) false-alarms in 66-68% of 5000-event windows, against 41% for ideal
+Gaussian residuals, mainly from a 4% scale mismatch (held-out std 1.04x the
+in-sample reference) plus the pileup-related variation. Every comparison is
+therefore made at a matched false-alarm rate, with thresholds calibrated on
+one set of windows and the achieved rate verified on independent ones.
+Full breakdown: **[docs/REAL_DATA_VALIDATION.md](docs/REAL_DATA_VALIDATION.md)**.
 
 ## Quickstart
 
@@ -45,75 +125,107 @@ out-of-sample version of this comparison:
 pip install -r requirements.txt
 python main.py                          # small defaults, ~20-30s on CPU, synthetic data
 python main.py --n-burn-in 5000 --n-events 3000 --n-trials 15 --vae-epochs 80
-pytest tests/ -v
+pytest tests/ -v                        # 97 tests
 ```
 
 `main.py`'s default pipeline (burn-in, all four drift scenarios, the
-radiation-damage case study, throughput benchmark) runs on synthetic data
-and is the fast, dependency-light path for iterating on detector logic.
+radiation-damage case study, throughput benchmark) runs on synthetic data and
+is the fast path for iterating on detector logic.
 
-Real-data validation:
+JetHT real-data validation:
 ```
 python3 scripts/real_data_sweep.py --seed 0
 python3 scripts/aggregate_real_sweep.py results/real_seeds/*.json
 ```
-See [docs/REAL_DATA_VALIDATION.md](docs/REAL_DATA_VALIDATION.md) for the
-full multi-seed reproduction commands, provenance verification, and the
-`(k, h)` retune / root-cause scripts.
+
+Held-out, matched-false-alarm comparison (run the synthetic control first; it
+must come out nominal):
+```
+python scripts/real_heldout_residual_stats.py --source synthetic --plot
+python scripts/matched_far_heldout.py --source synthetic --seeds 0 1 2
+python scripts/real_heldout_residual_stats.py --plot
+python scripts/matched_far_heldout.py --source real --seeds 0 1 2
+```
+
+Re-print the L1 results from the saved outputs (about two minutes, no
+retraining), then the validity-gated tables:
+```
+bash scripts/final_run.sh show
+python3 scripts/headline_table.py results/l1_validity_h400
+python3 scripts/headline_tail.py results/tail_h400_smallk/cross_B_to_A results/tail_h400_smallk/cross_A_to_B
+```
+`bash scripts/final_run.sh full` and `scripts/run_l1_validity_h400.sh` re-run
+the experiments (long-running). The L1 caches are built with
+`build_real_cache_cmsl1t.py` and `scripts/build_l1_ordered_cache.py`, and
+checked for chronological order with `l1_cache_inspect.py`. Protocol details:
+[docs/L1_EVALUATION_PROTOCOLS.md](docs/L1_EVALUATION_PROTOCOLS.md).
 
 ## Layout
 
 ```
 src/
-  proxy_vae.py           AXOL1TL-proxy VAE on offline jet/MET/HT/multiplicity features
-  residual.py             calibration residual (score vs pileup/mult/lumi regression)
-  stream_loader.py        real CMS Open Data (uproot/XRootD) + synthetic dev/test stream
-  real_pipeline.py        real-data equivalent of main.py's build_calibration/score_stream
-  kinematics.py           streaming mean/variance/skew/kurtosis (copied from Project A)
-  detectors/
-    cusum.py, page_hinkley.py, bocpd.py, adwin.py, kswin.py
-  conformal/
-    aci.py                adaptive conformal threshold
-    fdr.py                 LORD, SAFFRON, windowed_batch_pvalues
-  drift_sim/
-    gradual.py             pileup evolving across a fill (nominal + misspecified)
-    abrupt.py               masked readout channels / multiplicity step
-    radiation_damage.py    permanent monotonic gain-decay (space-detector analog)
-    real_data_injection.py real-data equivalents of the above, applied to cached
-                            real feature arrays instead of the synthetic generator
-  evaluation.py            ARL, latency, false-alarm rate, coverage, online FDR
-main.py                    end-to-end orchestration on synthetic data; `python main.py --help`
-scripts/                    real-data sweeps, retuning, provenance checks, ablations
-                            (see docs/REAL_DATA_VALIDATION.md for what each one does)
-tests/                      pytest suite, 58 tests
+  proxy_vae.py            AXOL1TL-style proxy VAE on jet/MET/HT/multiplicity features
+  residual.py, residual_models.py   calibration residual (score vs pileup/mult/lumi regression)
+  calibration_split.py    burn-in with separate VAE / regression / reference blocks
+  matched_far.py          vectorised CUSUM first-passage, threshold calibration to a target
+                           false-alarm rate, drift injection, Wilson intervals
+  rate_monitors.py        tail-rate (exceedance-indicator) monitors
+  injection_sets.py       drift injections by cache layout (JetHT vs L1T)
+  feature_extraction_cmsl1t.py   L1T feature extractor
+  stream_loader.py, real_pipeline.py, kinematics.py, evaluation.py, benchmark.py
+  detectors/              cusum, page_hinkley, bocpd, adwin, kswin
+  conformal/              aci.py (adaptive conformal), fdr.py (LORD, SAFFRON)
+  drift_sim/              gradual, abrupt, radiation_damage, real_data_injection
+main.py                   end-to-end orchestration on synthetic data
+build_real_cache_cmsl1t.py, l1_cache_inspect.py, validate_extraction.py
+scripts/                  sweeps, held-out matched-FAR (matched_far_heldout*.py), L1 validity
+                           matrix (run_l1_validity*.sh), lumisection stability (ls_*.py), harm map
+                           (harm_map.py), reporting (headline_table.py, headline_tail.py), provenance
+tests/                    pytest suite, 97 tests
 docs/
-  FINDINGS.md               bugs found and design decisions made during development
-  REAL_DATA_VALIDATION.md   full real-data validation results and reproduction steps
-  BASELINE_COMPARISON.md    matched-false-alarm-rate comparison vs. Page-Hinkley/ADWIN/KSWIN
+  prereg.md               pre-registration, gates, deviations and results log
+  L1_EVALUATION_PROTOCOLS.md   how L1 calibration and evaluation windows are built
+  FINDINGS.md             bugs found and design decisions made during development
+  REAL_DATA_VALIDATION.md JetHT validation results and reproduction steps
+  BASELINE_COMPARISON.md  matched-false-alarm comparison vs. Page-Hinkley/ADWIN/KSWIN
+  ABSTRACT.md             draft abstract (not yet updated to the L1 results)
 ```
 
-## Results summary
+## Results summary (JetHT, offline features, unless stated)
 
-| Check                                                   | Result                                                                              |
-| ------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| ADWIN vs. CUSUM at matched ~5% FAR (synthetic, 6 seeds, in-sample FAR matching) | CUSUM not slower: 318 vs. 343 events (ADWIN slower in 6/6 seeds); ADWIN's lower miss rate (2.0% vs. 5.0%) not established (Fisher p ≈ 0.07). Earlier 17%-faster claim retracted (seed-overlap bug) |
-| CUSUM vs. BOCPD, radiation-damage drift                 | 0.0% vs. 58.7% miss rate (real + synthetic)                                         |
-| Masked-channel, default CUSUM (real)                    | 70.0% ± 16.3% miss rate                                                             |
-| False-alarm rate, real vs. synthetic                    | 66.7% vs. ~17-33% — narrowed via retune, not fully closed                           |
-| Adaptive (ACI) vs. fixed threshold recall               | ACI trades recall for calibration guarantees, by design — see FINDINGS.md           |
+All detection figures are at a matched held-out false-alarm rate of about 5%
+per 2500 events. Per-configuration detail: docs/REAL_DATA_VALIDATION.md.
 
-Full tables and methodology: [docs/REAL_DATA_VALIDATION.md](docs/REAL_DATA_VALIDATION.md) and [docs/BASELINE_COMPARISON.md](docs/BASELINE_COMPARISON.md).
+| Check | Result |
+| ----- | ------ |
+| Masked-channel, 40% drop, real JetHT | two-sided residual CUSUM 20-38% (k=0.1); oracle down-only 61-67%; one-sided up-only 1%; ADWIN 3%; BOCPD 0% |
+| Masked-channel, 40% drop, synthetic control | two-sided 93-99%; down-only 98-99%; up-only 0% |
+| Severe radiation damage (tau=400), real JetHT | two-sided CUSUM 100%, ADWIN 100%, up-only 99-100%, down-only 4-9%, BOCPD 0% |
+| Slow radiation damage (tau=3000), real JetHT | oracle down-only 57-60%; two-sided 6-37% (depends on k); ADWIN 7-9%; up-only 2-3%; BOCPD 2% |
+| Default-CUSUM false-alarm rate (h=8), 5000-event windows | real 66-68%; synthetic 29-41%; ideal Gaussian 41% |
+| ADWIN vs. CUSUM, synthetic ramp drift (corrected) | out of sample, tuned k: CUSUM faster in 5/6 seeds (censored latency 303 vs 364 events); the earlier 17% ADWIN advantage was a seed-overlap bug |
+| Python per-event cost (us / events per s) | CUSUM 1.33 / 751k; Page-Hinkley 1.60 / 626k; ADWIN 3.61 / 277k; BOCPD 106 / 9.4k; KSWIN 258 / 3.9k |
+| Adaptive (ACI) vs. fixed threshold recall | ACI trades recall for calibration guarantees by design (FINDINGS.md); synthetic only |
 
 ## Known limitations
 
+- **No confirmatory run on untouched data yet.** The public L1T dataset has
+  only two zero-bias runs (396102, 398183); both were used for development.
+- Both L1 runs have a nearly flat mean pileup (about 64), so pileup decay
+  across a fill is not tested on L1.
+- Thresholds are set on windows from the monitored run, and detectors are
+  started at fault onset. Both are easier than deployment (the strict-transfer
+  gate failed for small k, see above).
+- Four VAE seeds in the main L1 tables, one VAE family, feature-level
+  injected faults, and per-seed detection at a 15% drop varies from 14% to
+  100% in some experiments; the pooled Wilson intervals are optimistic.
+- Harm estimates use simulated signal samples and a proxy score.
 - `real_object_stream()`'s live-XRootD/EOS path is untested against a live
-  endpoint — all real-data work here uses a locally cached feature pool.
-- Real-data validation draws from a single Open Data record (one narrow
-  run range) — generalization across run periods is untested.
-- The gradual-drift scenarios remain synthetic-only (a single Open Data
-  record has no meaningful luminosity trend to perturb).
-- The real-data false-alarm rate gap is diagnosed (heavy-tailed residuals)
-  but not yet fixed — see docs/REAL_DATA_VALIDATION.md.
+  endpoint; all real-data work uses locally cached feature pools.
+- The gradual-drift scenarios and the ACI/LORD/SAFFRON layer are synthetic-only.
+- Real-data runs use offline-reconstructed or L1T-dataset features, not the
+  deployed trigger's inputs or scores.
 
-For the full list of bugs found and design decisions made while building
-this, see [docs/FINDINGS.md](docs/FINDINGS.md).
+For the full list of bugs found and design decisions made while building this,
+see [docs/FINDINGS.md](docs/FINDINGS.md). Dataset terms: see the dataset cards
+for CMS Open Data record 30558 and `CERN/anomaly_detection_cmsl1t`.
