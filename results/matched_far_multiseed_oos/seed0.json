@@ -1,0 +1,158 @@
+{
+  "results": {
+    "CUSUM": {
+      "chosen_param": 9.75,
+      "achieved_far": 0.05,
+      "miss_rate": 0.0,
+      "latency_mean": 286.12,
+      "latency_std": 47.16636089417966,
+      "latency_censored_mean": 286.12,
+      "val_far": 0.015,
+      "val_alarms": 3,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.005114145184492387,
+        0.043166480556278884
+      ]
+    },
+    "Page-Hinkley": {
+      "chosen_param": 10.0,
+      "achieved_far": 0.04,
+      "miss_rate": 0.0,
+      "latency_mean": 288.22,
+      "latency_std": 46.856926915878724,
+      "latency_censored_mean": 288.22,
+      "val_far": 0.005,
+      "val_alarms": 1,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.0008831459893662054,
+        0.02777439986977148
+      ]
+    },
+    "ADWIN": {
+      "chosen_param": 0.049682395947343874,
+      "achieved_far": 0.04,
+      "miss_rate": 0.0,
+      "latency_mean": 331.48,
+      "latency_std": 38.405332963014395,
+      "latency_censored_mean": 331.48,
+      "val_far": 0.03,
+      "val_alarms": 6,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.013820125830748327,
+        0.06389511973247333
+      ]
+    },
+    "KSWIN": {
+      "chosen_param": 6.105402296585326e-05,
+      "achieved_far": 0.01,
+      "miss_rate": 0.02,
+      "latency_mean": 403.42857142857144,
+      "latency_std": 73.801443490114,
+      "latency_censored_mean": 423.36,
+      "val_far": 0.04,
+      "val_alarms": 8,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.02040538715065641,
+        0.07693293829419882
+      ]
+    }
+  },
+  "cusum_k": {
+    "sweep": {
+      "0.25": {
+        "h": 18.75,
+        "achieved_far": 0.05,
+        "tune": {
+          "miss_rate": 0.0,
+          "latency_mean": 253.08,
+          "latency_std": 18.867792663690153,
+          "latency_censored_mean": 253.08
+        },
+        "eval": {
+          "miss_rate": 0.0,
+          "latency_mean": 242.04,
+          "latency_std": 40.37076169705001,
+          "latency_censored_mean": 242.04
+        },
+        "val_far": 0.045,
+        "val_alarms": 9,
+        "val_n": 200,
+        "val_far_ci95": [
+          0.023852271724704166,
+          0.08329759366096785
+        ]
+      },
+      "0.5": {
+        "h": 9.75,
+        "achieved_far": 0.05,
+        "tune": {
+          "miss_rate": 0.0,
+          "latency_mean": 293.28,
+          "latency_std": 27.298380904368667,
+          "latency_censored_mean": 293.28
+        },
+        "eval": {
+          "miss_rate": 0.0,
+          "latency_mean": 286.12,
+          "latency_std": 47.16636089417966,
+          "latency_censored_mean": 286.12
+        },
+        "val_far": 0.015,
+        "val_alarms": 3,
+        "val_n": 200,
+        "val_far_ci95": [
+          0.005114145184492387,
+          0.043166480556278884
+        ]
+      },
+      "1": {
+        "h": 5.0,
+        "achieved_far": 0.05,
+        "tune": {
+          "miss_rate": 0.0,
+          "latency_mean": 425.74,
+          "latency_std": 22.559086860952505,
+          "latency_censored_mean": 425.74
+        },
+        "eval": {
+          "miss_rate": 0.02,
+          "latency_mean": 414.0,
+          "latency_std": 22.02039870628308,
+          "latency_censored_mean": 433.72
+        },
+        "val_far": 0.03,
+        "val_alarms": 6,
+        "val_n": 200,
+        "val_far_ci95": [
+          0.013820125830748327,
+          0.06389511973247333
+        ]
+      }
+    },
+    "selected_k": 0.25,
+    "selection_rule": "lowest mean censored latency on the separate tuning trials"
+  },
+  "config": {
+    "n_burn_in": 3000,
+    "n_events": 2000,
+    "n_stable_windows": 100,
+    "n_trials": 50,
+    "vae_epochs": 40,
+    "seed": 0,
+    "onset_frac": 0.3,
+    "bias_rate": 0.5,
+    "target_far": 0.05,
+    "n_val_windows": 200,
+    "n_tune_trials": 50,
+    "cusum_ks": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "out": "results/matched_far_multiseed_oos/seed0.json"
+  }
+}

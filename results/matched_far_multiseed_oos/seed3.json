@@ -1,0 +1,158 @@
+{
+  "results": {
+    "CUSUM": {
+      "chosen_param": 9.0,
+      "achieved_far": 0.05,
+      "miss_rate": 0.06,
+      "latency_mean": 326.36170212765956,
+      "latency_std": 26.457855312573226,
+      "latency_censored_mean": 390.78,
+      "val_far": 0.095,
+      "val_alarms": 19,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.06166261364986359,
+        0.14360265114397636
+      ]
+    },
+    "Page-Hinkley": {
+      "chosen_param": 9.0,
+      "achieved_far": 0.05,
+      "miss_rate": 0.06,
+      "latency_mean": 326.36170212765956,
+      "latency_std": 26.457855312573226,
+      "latency_censored_mean": 390.78,
+      "val_far": 0.095,
+      "val_alarms": 19,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.06166261364986359,
+        0.14360265114397636
+      ]
+    },
+    "ADWIN": {
+      "chosen_param": 0.055825862688626944,
+      "achieved_far": 0.05,
+      "miss_rate": 0.06,
+      "latency_mean": 333.1276595744681,
+      "latency_std": 65.8914700905407,
+      "latency_censored_mean": 397.14,
+      "val_far": 0.065,
+      "val_alarms": 13,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.03837598764975976,
+        0.10802003749917945
+      ]
+    },
+    "KSWIN": {
+      "chosen_param": 6.105402296585326e-05,
+      "achieved_far": 0.02,
+      "miss_rate": 0.0,
+      "latency_mean": 432.4,
+      "latency_std": 89.293000845531,
+      "latency_censored_mean": 432.4,
+      "val_far": 0.035,
+      "val_alarms": 7,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.017055324637357105,
+        0.07047146086668134
+      ]
+    }
+  },
+  "cusum_k": {
+    "sweep": {
+      "0.25": {
+        "h": 17.5,
+        "achieved_far": 0.04,
+        "tune": {
+          "miss_rate": 0.02,
+          "latency_mean": 281.3673469387755,
+          "latency_std": 22.93886629366886,
+          "latency_censored_mean": 303.74
+        },
+        "eval": {
+          "miss_rate": 0.04,
+          "latency_mean": 277.375,
+          "latency_std": 21.15579609311201,
+          "latency_censored_mean": 322.28
+        },
+        "val_far": 0.075,
+        "val_alarms": 15,
+        "val_n": 200,
+        "val_far_ci95": [
+          0.045974507057252416,
+          0.12004459797332034
+        ]
+      },
+      "0.5": {
+        "h": 9.0,
+        "achieved_far": 0.05,
+        "tune": {
+          "miss_rate": 0.02,
+          "latency_mean": 323.0,
+          "latency_std": 23.016409408090055,
+          "latency_censored_mean": 344.54
+        },
+        "eval": {
+          "miss_rate": 0.06,
+          "latency_mean": 326.36170212765956,
+          "latency_std": 26.457855312573226,
+          "latency_censored_mean": 390.78
+        },
+        "val_far": 0.095,
+        "val_alarms": 19,
+        "val_n": 200,
+        "val_far_ci95": [
+          0.06166261364986359,
+          0.14360265114397636
+        ]
+      },
+      "1": {
+        "h": 5.75,
+        "achieved_far": 0.05,
+        "tune": {
+          "miss_rate": 0.0,
+          "latency_mean": 463.5,
+          "latency_std": 17.87316424139833,
+          "latency_censored_mean": 463.5
+        },
+        "eval": {
+          "miss_rate": 0.02,
+          "latency_mean": 463.40816326530614,
+          "latency_std": 17.681904006058478,
+          "latency_censored_mean": 482.14
+        },
+        "val_far": 0.04,
+        "val_alarms": 8,
+        "val_n": 200,
+        "val_far_ci95": [
+          0.02040538715065641,
+          0.07693293829419882
+        ]
+      }
+    },
+    "selected_k": 0.25,
+    "selection_rule": "lowest mean censored latency on the separate tuning trials"
+  },
+  "config": {
+    "n_burn_in": 3000,
+    "n_events": 2000,
+    "n_stable_windows": 100,
+    "n_trials": 50,
+    "vae_epochs": 40,
+    "seed": 3,
+    "onset_frac": 0.3,
+    "bias_rate": 0.5,
+    "target_far": 0.05,
+    "n_val_windows": 200,
+    "n_tune_trials": 50,
+    "cusum_ks": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "out": "results/matched_far_multiseed_oos/seed3.json"
+  }
+}

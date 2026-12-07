@@ -1,0 +1,158 @@
+{
+  "results": {
+    "CUSUM": {
+      "chosen_param": 9.0,
+      "achieved_far": 0.05,
+      "miss_rate": 0.12,
+      "latency_mean": 300.8636363636364,
+      "latency_std": 48.62733561069372,
+      "latency_censored_mean": 432.76,
+      "val_far": 0.105,
+      "val_alarms": 21,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.0697069624619373,
+        0.15518138221353622
+      ]
+    },
+    "Page-Hinkley": {
+      "chosen_param": 9.0,
+      "achieved_far": 0.05,
+      "miss_rate": 0.12,
+      "latency_mean": 300.8636363636364,
+      "latency_std": 48.62733561069372,
+      "latency_censored_mean": 432.76,
+      "val_far": 0.105,
+      "val_alarms": 21,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.0697069624619373,
+        0.15518138221353622
+      ]
+    },
+    "ADWIN": {
+      "chosen_param": 0.055825862688626944,
+      "achieved_far": 0.05,
+      "miss_rate": 0.0,
+      "latency_mean": 333.4,
+      "latency_std": 43.876189442566684,
+      "latency_censored_mean": 333.4,
+      "val_far": 0.065,
+      "val_alarms": 13,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.03837598764975976,
+        0.10802003749917945
+      ]
+    },
+    "KSWIN": {
+      "chosen_param": 6.105402296585326e-05,
+      "achieved_far": 0.04,
+      "miss_rate": 0.02,
+      "latency_mean": 390.61224489795916,
+      "latency_std": 83.49332524379751,
+      "latency_censored_mean": 410.8,
+      "val_far": 0.035,
+      "val_alarms": 7,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.017055324637357105,
+        0.07047146086668134
+      ]
+    }
+  },
+  "cusum_k": {
+    "sweep": {
+      "0.25": {
+        "h": 17.25,
+        "achieved_far": 0.05,
+        "tune": {
+          "miss_rate": 0.02,
+          "latency_mean": 258.8979591836735,
+          "latency_std": 41.009827044288,
+          "latency_censored_mean": 281.72
+        },
+        "eval": {
+          "miss_rate": 0.08,
+          "latency_mean": 261.4782608695652,
+          "latency_std": 41.338864296485596,
+          "latency_censored_mean": 352.56
+        },
+        "val_far": 0.045,
+        "val_alarms": 9,
+        "val_n": 200,
+        "val_far_ci95": [
+          0.023852271724704166,
+          0.08329759366096785
+        ]
+      },
+      "0.5": {
+        "h": 9.0,
+        "achieved_far": 0.05,
+        "tune": {
+          "miss_rate": 0.04,
+          "latency_mean": 296.0625,
+          "latency_std": 48.29570643873704,
+          "latency_censored_mean": 340.22
+        },
+        "eval": {
+          "miss_rate": 0.12,
+          "latency_mean": 300.8636363636364,
+          "latency_std": 48.62733561069372,
+          "latency_censored_mean": 432.76
+        },
+        "val_far": 0.105,
+        "val_alarms": 21,
+        "val_n": 200,
+        "val_far_ci95": [
+          0.0697069624619373,
+          0.15518138221353622
+        ]
+      },
+      "1": {
+        "h": 5.25,
+        "achieved_far": 0.05,
+        "tune": {
+          "miss_rate": 0.02,
+          "latency_mean": 442.7755102040816,
+          "latency_std": 16.844141846220904,
+          "latency_censored_mean": 461.92
+        },
+        "eval": {
+          "miss_rate": 0.04,
+          "latency_mean": 437.2291666666667,
+          "latency_std": 21.19182191252612,
+          "latency_censored_mean": 475.74
+        },
+        "val_far": 0.055,
+        "val_alarms": 11,
+        "val_n": 200,
+        "val_far_ci95": [
+          0.030985020801370097,
+          0.0957879244659355
+        ]
+      }
+    },
+    "selected_k": 0.25,
+    "selection_rule": "lowest mean censored latency on the separate tuning trials"
+  },
+  "config": {
+    "n_burn_in": 3000,
+    "n_events": 2000,
+    "n_stable_windows": 100,
+    "n_trials": 50,
+    "vae_epochs": 40,
+    "seed": 1,
+    "onset_frac": 0.3,
+    "bias_rate": 0.5,
+    "target_far": 0.05,
+    "n_val_windows": 200,
+    "n_tune_trials": 50,
+    "cusum_ks": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "out": "results/matched_far_multiseed_oos/seed1.json"
+  }
+}

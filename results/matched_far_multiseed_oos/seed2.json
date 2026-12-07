@@ -1,0 +1,158 @@
+{
+  "results": {
+    "CUSUM": {
+      "chosen_param": 11.0,
+      "achieved_far": 0.04,
+      "miss_rate": 0.0,
+      "latency_mean": 341.92,
+      "latency_std": 20.54735019412479,
+      "latency_censored_mean": 341.92,
+      "val_far": 0.015,
+      "val_alarms": 3,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.005114145184492387,
+        0.043166480556278884
+      ]
+    },
+    "Page-Hinkley": {
+      "chosen_param": 11.0,
+      "achieved_far": 0.04,
+      "miss_rate": 0.0,
+      "latency_mean": 341.92,
+      "latency_std": 20.54735019412479,
+      "latency_censored_mean": 341.92,
+      "val_far": 0.015,
+      "val_alarms": 3,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.005114145184492387,
+        0.043166480556278884
+      ]
+    },
+    "ADWIN": {
+      "chosen_param": 0.03934927263095849,
+      "achieved_far": 0.04,
+      "miss_rate": 0.02,
+      "latency_mean": 345.2857142857143,
+      "latency_std": 60.99046429314895,
+      "latency_censored_mean": 366.38,
+      "val_far": 0.03,
+      "val_alarms": 6,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.013820125830748327,
+        0.06389511973247333
+      ]
+    },
+    "KSWIN": {
+      "chosen_param": 6.105402296585326e-05,
+      "achieved_far": 0.02,
+      "miss_rate": 0.0,
+      "latency_mean": 447.64,
+      "latency_std": 77.21418522525508,
+      "latency_censored_mean": 447.64,
+      "val_far": 0.045,
+      "val_alarms": 9,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.023852271724704166,
+        0.08329759366096785
+      ]
+    }
+  },
+  "cusum_k": {
+    "sweep": {
+      "0.25": {
+        "h": 17.0,
+        "achieved_far": 0.05,
+        "tune": {
+          "miss_rate": 0.02,
+          "latency_mean": 275.3469387755102,
+          "latency_std": 24.47451904462352,
+          "latency_censored_mean": 297.84
+        },
+        "eval": {
+          "miss_rate": 0.02,
+          "latency_mean": 271.6734693877551,
+          "latency_std": 21.954858841241926,
+          "latency_censored_mean": 294.24
+        },
+        "val_far": 0.06,
+        "val_alarms": 12,
+        "val_n": 200,
+        "val_far_ci95": [
+          0.0346518499012715,
+          0.10193263530685089
+        ]
+      },
+      "0.5": {
+        "h": 11.0,
+        "achieved_far": 0.04,
+        "tune": {
+          "miss_rate": 0.0,
+          "latency_mean": 338.98,
+          "latency_std": 20.93273990666296,
+          "latency_censored_mean": 338.98
+        },
+        "eval": {
+          "miss_rate": 0.0,
+          "latency_mean": 341.92,
+          "latency_std": 20.54735019412479,
+          "latency_censored_mean": 341.92
+        },
+        "val_far": 0.015,
+        "val_alarms": 3,
+        "val_n": 200,
+        "val_far_ci95": [
+          0.005114145184492387,
+          0.043166480556278884
+        ]
+      },
+      "1": {
+        "h": 5.25,
+        "achieved_far": 0.05,
+        "tune": {
+          "miss_rate": 0.02,
+          "latency_mean": 466.18367346938777,
+          "latency_std": 23.093133063075005,
+          "latency_censored_mean": 484.86
+        },
+        "eval": {
+          "miss_rate": 0.02,
+          "latency_mean": 460.3673469387755,
+          "latency_std": 24.37102149848532,
+          "latency_censored_mean": 479.16
+        },
+        "val_far": 0.06,
+        "val_alarms": 12,
+        "val_n": 200,
+        "val_far_ci95": [
+          0.0346518499012715,
+          0.10193263530685089
+        ]
+      }
+    },
+    "selected_k": 0.25,
+    "selection_rule": "lowest mean censored latency on the separate tuning trials"
+  },
+  "config": {
+    "n_burn_in": 3000,
+    "n_events": 2000,
+    "n_stable_windows": 100,
+    "n_trials": 50,
+    "vae_epochs": 40,
+    "seed": 2,
+    "onset_frac": 0.3,
+    "bias_rate": 0.5,
+    "target_far": 0.05,
+    "n_val_windows": 200,
+    "n_tune_trials": 50,
+    "cusum_ks": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "out": "results/matched_far_multiseed_oos/seed2.json"
+  }
+}

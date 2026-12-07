@@ -1,0 +1,158 @@
+{
+  "results": {
+    "CUSUM": {
+      "chosen_param": 10.5,
+      "achieved_far": 0.05,
+      "miss_rate": 0.08,
+      "latency_mean": 315.17391304347825,
+      "latency_std": 48.84460913150836,
+      "latency_censored_mean": 401.96,
+      "val_far": 0.07,
+      "val_alarms": 14,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.04215178292291873,
+        0.11405578216683726
+      ]
+    },
+    "Page-Hinkley": {
+      "chosen_param": 10.5,
+      "achieved_far": 0.05,
+      "miss_rate": 0.08,
+      "latency_mean": 315.17391304347825,
+      "latency_std": 48.84460913150836,
+      "latency_censored_mean": 401.96,
+      "val_far": 0.07,
+      "val_alarms": 14,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.04215178292291873,
+        0.11405578216683726
+      ]
+    },
+    "ADWIN": {
+      "chosen_param": 0.0350190046143171,
+      "achieved_far": 0.05,
+      "miss_rate": 0.0,
+      "latency_mean": 351.32,
+      "latency_std": 64.17894982001498,
+      "latency_censored_mean": 351.32,
+      "val_far": 0.035,
+      "val_alarms": 7,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.017055324637357105,
+        0.07047146086668134
+      ]
+    },
+    "KSWIN": {
+      "chosen_param": 6.105402296585326e-05,
+      "achieved_far": 0.03,
+      "miss_rate": 0.0,
+      "latency_mean": 504.78,
+      "latency_std": 121.18635071657204,
+      "latency_censored_mean": 504.78,
+      "val_far": 0.045,
+      "val_alarms": 9,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.023852271724704166,
+        0.08329759366096785
+      ]
+    }
+  },
+  "cusum_k": {
+    "sweep": {
+      "0.25": {
+        "h": 20.0,
+        "achieved_far": 0.05,
+        "tune": {
+          "miss_rate": 0.02,
+          "latency_mean": 281.8979591836735,
+          "latency_std": 18.444892991495554,
+          "latency_censored_mean": 304.26
+        },
+        "eval": {
+          "miss_rate": 0.02,
+          "latency_mean": 269.61224489795916,
+          "latency_std": 39.64733118976152,
+          "latency_censored_mean": 292.22
+        },
+        "val_far": 0.02,
+        "val_alarms": 4,
+        "val_n": 200,
+        "val_far_ci95": [
+          0.007804300176394188,
+          0.050287865505193874
+        ]
+      },
+      "0.5": {
+        "h": 10.5,
+        "achieved_far": 0.05,
+        "tune": {
+          "miss_rate": 0.02,
+          "latency_mean": 316.2448979591837,
+          "latency_std": 48.749476443968256,
+          "latency_censored_mean": 337.92
+        },
+        "eval": {
+          "miss_rate": 0.08,
+          "latency_mean": 315.17391304347825,
+          "latency_std": 48.84460913150836,
+          "latency_censored_mean": 401.96
+        },
+        "val_far": 0.07,
+        "val_alarms": 14,
+        "val_n": 200,
+        "val_far_ci95": [
+          0.04215178292291873,
+          0.11405578216683726
+        ]
+      },
+      "1": {
+        "h": 6.5,
+        "achieved_far": 0.04,
+        "tune": {
+          "miss_rate": 0.02,
+          "latency_mean": 471.3061224489796,
+          "latency_std": 15.06611833550009,
+          "latency_censored_mean": 489.88
+        },
+        "eval": {
+          "miss_rate": 0.04,
+          "latency_mean": 471.8125,
+          "latency_std": 18.5670589238935,
+          "latency_censored_mean": 508.94
+        },
+        "val_far": 0.04,
+        "val_alarms": 8,
+        "val_n": 200,
+        "val_far_ci95": [
+          0.02040538715065641,
+          0.07693293829419882
+        ]
+      }
+    },
+    "selected_k": 0.25,
+    "selection_rule": "lowest mean censored latency on the separate tuning trials"
+  },
+  "config": {
+    "n_burn_in": 3000,
+    "n_events": 2000,
+    "n_stable_windows": 100,
+    "n_trials": 50,
+    "vae_epochs": 40,
+    "seed": 4,
+    "onset_frac": 0.3,
+    "bias_rate": 0.5,
+    "target_far": 0.05,
+    "n_val_windows": 200,
+    "n_tune_trials": 50,
+    "cusum_ks": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "out": "results/matched_far_multiseed_oos/seed4.json"
+  }
+}

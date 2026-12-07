@@ -1,0 +1,158 @@
+{
+  "results": {
+    "CUSUM": {
+      "chosen_param": 9.0,
+      "achieved_far": 0.05,
+      "miss_rate": 0.04,
+      "latency_mean": 338.4791666666667,
+      "latency_std": 41.11112460116145,
+      "latency_censored_mean": 380.94,
+      "val_far": 0.175,
+      "val_alarms": 35,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.12860441174608936,
+        0.23364549210081922
+      ]
+    },
+    "Page-Hinkley": {
+      "chosen_param": 9.0,
+      "achieved_far": 0.05,
+      "miss_rate": 0.04,
+      "latency_mean": 338.4791666666667,
+      "latency_std": 41.11112460116145,
+      "latency_censored_mean": 380.94,
+      "val_far": 0.175,
+      "val_alarms": 35,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.12860441174608936,
+        0.23364549210081922
+      ]
+    },
+    "ADWIN": {
+      "chosen_param": 0.03934927263095849,
+      "achieved_far": 0.05,
+      "miss_rate": 0.04,
+      "latency_mean": 363.0,
+      "latency_std": 45.077710678338576,
+      "latency_censored_mean": 404.48,
+      "val_far": 0.035,
+      "val_alarms": 7,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.017055324637357105,
+        0.07047146086668134
+      ]
+    },
+    "KSWIN": {
+      "chosen_param": 6.105402296585326e-05,
+      "achieved_far": 0.02,
+      "miss_rate": 0.0,
+      "latency_mean": 480.72,
+      "latency_std": 97.4535869016631,
+      "latency_censored_mean": 480.72,
+      "val_far": 0.04,
+      "val_alarms": 8,
+      "val_n": 200,
+      "val_far_ci95": [
+        0.02040538715065641,
+        0.07693293829419882
+      ]
+    }
+  },
+  "cusum_k": {
+    "sweep": {
+      "0.25": {
+        "h": 18.25,
+        "achieved_far": 0.05,
+        "tune": {
+          "miss_rate": 0.0,
+          "latency_mean": 284.14,
+          "latency_std": 41.459864929833046,
+          "latency_censored_mean": 284.14
+        },
+        "eval": {
+          "miss_rate": 0.02,
+          "latency_mean": 292.0204081632653,
+          "latency_std": 35.6207287713313,
+          "latency_censored_mean": 314.18
+        },
+        "val_far": 0.135,
+        "val_alarms": 27,
+        "val_n": 200,
+        "val_far_ci95": [
+          0.09446507976920289,
+          0.18929250455117141
+        ]
+      },
+      "0.5": {
+        "h": 9.0,
+        "achieved_far": 0.05,
+        "tune": {
+          "miss_rate": 0.06,
+          "latency_mean": 328.7659574468085,
+          "latency_std": 28.99245152379997,
+          "latency_censored_mean": 393.04
+        },
+        "eval": {
+          "miss_rate": 0.04,
+          "latency_mean": 338.4791666666667,
+          "latency_std": 41.11112460116145,
+          "latency_censored_mean": 380.94
+        },
+        "val_far": 0.175,
+        "val_alarms": 35,
+        "val_n": 200,
+        "val_far_ci95": [
+          0.12860441174608936,
+          0.23364549210081922
+        ]
+      },
+      "1": {
+        "h": 5.75,
+        "achieved_far": 0.03,
+        "tune": {
+          "miss_rate": 0.02,
+          "latency_mean": 469.734693877551,
+          "latency_std": 36.13905994180974,
+          "latency_censored_mean": 488.34
+        },
+        "eval": {
+          "miss_rate": 0.0,
+          "latency_mean": 470.66,
+          "latency_std": 23.45345177154101,
+          "latency_censored_mean": 470.66
+        },
+        "val_far": 0.04,
+        "val_alarms": 8,
+        "val_n": 200,
+        "val_far_ci95": [
+          0.02040538715065641,
+          0.07693293829419882
+        ]
+      }
+    },
+    "selected_k": 0.25,
+    "selection_rule": "lowest mean censored latency on the separate tuning trials"
+  },
+  "config": {
+    "n_burn_in": 3000,
+    "n_events": 2000,
+    "n_stable_windows": 100,
+    "n_trials": 50,
+    "vae_epochs": 40,
+    "seed": 5,
+    "onset_frac": 0.3,
+    "bias_rate": 0.5,
+    "target_far": 0.05,
+    "n_val_windows": 200,
+    "n_tune_trials": 50,
+    "cusum_ks": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "out": "results/matched_far_multiseed_oos/seed5.json"
+  }
+}
