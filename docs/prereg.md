@@ -58,3 +58,18 @@ Deviations will be logged here with a reason.
 - Fixed q99 detects 5-25% drops at 100%, blind at 40% (3-14%). Re-baselined q90 (n=30) detects 5-40% at 100% (fill-length budget).
 - n<=5 LS baselines are unusable at fill-length budget; fault present during warm-up is absorbed (~0%) for all re-baselined monitors.
 - Pre-registered "recovers" criterion (15% drop >=80%) met by re-baselined resid/q90 (n>=5) and by fixed q99; the criterion does not discriminate between policies.
+
+## Results of the pre-registered comparison (logged 2026-12-07, after all event-scale tail results were seen)
+Source: results/tail_h400_smallk (cross_B_to_A, cross_A_to_B), seeds 0-3, window 2500, target FAR 0.05, h-max 400, l1_calo injection.
+Scoring rule: k is chosen on separate tuning windows; a cell counts only if the pooled held-out FAR has Wilson lower bound <= 5%.
+scripts/headline_tail.py implements this rule and was written AFTER the results were seen (reporting filter; no change to faults, magnitudes, FAR or thresholds).
+- Hypothesis A: HOLDS at the 15% masked drop in both directions, and at no other fault.
+  B->A: M1 84%, M2 86%, best M3 44% (q99). A->B: M1 100% (k=0.05), M2 80% [77,82] (point estimate at the cutoff), best M3 30% (q99).
+  At 25% drops the best M3 reaches 58% (B->A) and 67% (A->B), so the "< 0.5" half of A fails there.
+- Hypothesis B: REJECTED in both directions. M3 matches M1/M2 only for 40% drops and radiation damage (q90 100%), and at 10% in B->A (33% vs 30%).
+- Hypothesis C: supported (synthetic baseline: CUSUM FAR 0.048 in-sample vs 0.079 on fresh windows).
+- Limits of this evidence: thresholds are set on windows from the monitored run (not the strict-transfer setting that failed Gate 1 for k <= 0.1);
+  detectors start at fault onset; 4 VAE seeds; one VAE family; two runs; injected faults in feature space.
+- Exploratory observations, NOT pre-registered: (i) detection at 5-10% drops is direction-dependent and non-monotone (two-sided residual, three_way: 0/30/86% in B->A vs 15/2/80% in A->B at 5/10/15% drops);
+  (ii) the two-sided residual threshold equals the larger of the two one-sided thresholds in every seed, inflating it 1.1-8.1x over the smaller branch (largest at k=0.01);
+  (iii) heuristic: a shift s is detectable within N events roughly when s > h/N + k. Untested beyond N=2500.
