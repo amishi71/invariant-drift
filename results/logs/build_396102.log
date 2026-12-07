@@ -1,0 +1,27 @@
+Resolving snapshot for ZB_run396102 ...
+Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]Fetching 16 files: 100%|██████████| 16/16 [00:00<00:00, 4924.34it/s]
+Found 13 shard(s)
+  test-00000-of-00003.parquet rg 0: +977068 rows (total 977068, 1s)
+  test-00001-of-00003.parquet rg 0: +977068 rows (total 1954136, 2s)
+  test-00002-of-00003.parquet rg 0: +117871 rows (total 2072007, 2s)
+  train-00000-of-00007.parquet rg 0: +975232 rows (total 3047239, 3s)
+  train-00001-of-00007.parquet rg 0: +975232 rows (total 4022471, 4s)
+  train-00002-of-00007.parquet rg 0: +975232 rows (total 4997703, 5s)
+  train-00003-of-00007.parquet rg 0: +975232 rows (total 5972935, 6s)
+  train-00004-of-00007.parquet rg 0: +975232 rows (total 6948167, 7s)
+  train-00005-of-00007.parquet rg 0: +975232 rows (total 7923399, 8s)
+  train-00006-of-00007.parquet rg 0: +369078 rows (total 8292477, 8s)
+  valid-00000-of-00003.parquet rg 0: +975252 rows (total 9267729, 9s)
+  valid-00001-of-00003.parquet rg 0: +975252 rows (total 10242981, 10s)
+  valid-00002-of-00003.parquet rg 0: +120788 rows (total 10363769, 10s)
+
+Integrity checks
+  rows 10363769, features (10363769, 12), NaN 0, inf 0
+  distinct runs: [396102]
+  lumi range 250..714, monotone: True
+  orbit monotone: True
+  time monotone: True
+  duplicate (orbit,bx) pairs: 0
+  pileup constant runs: 375 (shuffled would give ~9460194) -> TIME-ORDERED
+  mean pileup by quarter: 63.97, 63.94, 63.83, 63.95
+Wrote data/real_cache/zb396102_ordered.npz (1513.1 MB)

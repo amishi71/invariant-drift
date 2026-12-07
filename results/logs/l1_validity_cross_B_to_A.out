@@ -1,0 +1,24 @@
+[run] cross_B_to_A
+      python3 scripts/matched_far_heldout.py --source real --design pu_spline --modes three_way span --n-tune 150 --k-values 0.05 0.1 0.25 0.5 --skip-existing --tag cross_B_to_A --out-dir results/l1_validity/cross_B_to_A --cache-path data/real_cache/zb396102_ordered.npz --calib-cache data/real_cache/zb398183_ordered.npz --n-regions 4 --seeds 0 1 2 3 --inject-set l1_calo --requantize 0.5
+[ok] cross_B_to_A (5s, exit 0)
+
+================ L1 validity summary ================
+
+---- cross_B_to_A ----
+three_way             +0.14 (up-only is right)            +0.90 (up-only is right)            +2.18 (up-only is right)            +0.69 (up-only is right)
+span                  +0.13 (up-only is right)            +0.89 (up-only is right)            +2.18 (up-only is right)            +0.68 (up-only is right)
+detector                                            mode       k(tune) tune mean      masked drop=0.15       masked drop=0.4     radiation tau=400    radiation tau=3000 eval mean eval min  seed range of mean  best-k eval mean
+CUSUM two-sided, residual                           three_way     0.25       79%          16% [14, 19]        100% [100,100]        100% [100,100]        100% [100,100]       79%      16%    76-84% (4 seeds)               79%
+CUSUM two-sided, residual                           span          0.25       78%          14% [12, 17]        100% [100,100]        100% [100,100]        100% [100,100]       79%      14%    77-82% (4 seeds)               79%
+  achieved FAR @0.05 (two-sided residual):
+CUSUM two-sided, residual                            0.05 three_way         unachievable        unachievable        unac
+CUSUM two-sided, residual                            0.05 span              unachievable        unachievable        unac
+CUSUM two-sided, residual                             0.1 three_way          2% [ 1,  3]         4% [ 3,  6]        10% 
+CUSUM two-sided, residual                             0.1 span               3% [ 2,  5]         5% [ 4,  7]        10% 
+CUSUM two-sided, residual                            0.25 three_way          2% [ 1,  3]         5% [ 4,  6]        10% 
+CUSUM two-sided, residual                            0.25 span               3% [ 2,  4]         4% [ 3,  6]        10% 
+CUSUM two-sided, residual                             0.5 three_way          2% [ 1,  3]         5% [ 4,  7]        10% 
+CUSUM two-sided, residual                             0.5 span               2% [ 1,  3]         5% [ 4,  7]        11% 
+
+Read this against docs/L1_EVALUATION_PROTOCOLS.md. 'repro_*' must match your earlier numbers;
+calo_* are the realistic injections; forward_* and cross_* are the deployability tests.

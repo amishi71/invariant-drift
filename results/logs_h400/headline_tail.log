@@ -1,0 +1,24 @@
+
+== results/tail_h400_smallk/cross_B_to_A  (4 seed files)
+  raw       three_way k=0.02  FAR  5.0% [ 3.9, 6.4] | m=0.05   0%  m=0.1  30%  m=0.15  84%  m=0.25 100%  m=0.4 100%  rad=3000 100%  rad=400 100% | excluded: none
+  raw       span      k=0.02  FAR  4.8% [ 3.8, 6.2] | m=0.05   0%  m=0.1  30%  m=0.15  84%  m=0.25 100%  m=0.4 100%  rad=3000 100%  rad=400 100% | excluded: none
+  resid     three_way k=0.01  FAR  4.5% [ 3.5, 5.8] | m=0.05   0%  m=0.1  30%  m=0.15  86%  m=0.25 100%  m=0.4 100%  rad=3000 100%  rad=400 100% | excluded: none
+  resid     span      k=0.01  FAR  3.9% [ 3.0, 5.2] | m=0.05   0%  m=0.1  26%  m=0.15  76%  m=0.25 100%  m=0.4 100%  rad=3000 100%  rad=400 100% | excluded: none
+  tail q90  three_way k=0.01  FAR  5.3% [ 4.2, 6.8] | m=0.05  18%  m=0.1  33%  m=0.15  35%  m=0.25  58%  m=0.4 100%  rad=3000 100%  rad=400 100% | excluded: none
+  tail q90  span      k=0.01  FAR  5.4% [ 4.3, 6.8] | m=0.05  16%  m=0.1  22%  m=0.15  23%  m=0.25  61%  m=0.4 100%  rad=3000 100%  rad=400 100% | excluded: none
+  tail q99  three_way k=0.01  FAR  5.2% [ 4.1, 6.7] | m=0.05  14%  m=0.1  29%  m=0.15  44%  m=0.25  58%  m=0.4  32%  rad=3000  31%  rad=400 100% | excluded: 0.05(FAR 6%), 0.1(FAR 7%), 0.25(FAR 7%)
+  tail q99  span      k=0.01  FAR  5.7% [ 4.5, 7.1] | m=0.05   8%  m=0.1  16%  m=0.15  26%  m=0.25  35%  m=0.4  13%  rad=3000  22%  rad=400 100% | excluded: 0.1(FAR 7%), 0.25(FAR 7%)
+  tail q99.9 three_way k=0.01  FAR  5.1% [ 4.0, 6.5] | m=0.05   2%  m=0.1   1%  m=0.15   1%  m=0.25   0%  m=0.4   0%  rad=3000   0%  rad=400  86% | excluded: none
+  tail q99.9 span      k=0.25  FAR  5.8% [ 4.6, 7.3] | m=0.05   3%  m=0.1   2%  m=0.15   2%  m=0.25   1%  m=0.4   0%  rad=3000   1%  rad=400  97% | excluded: 0.05(FAR 6%), 0.1(FAR 7%)
+
+== results/tail_h400_smallk/cross_A_to_B  (4 seed files)
+  raw       three_way k=0.05  FAR  5.2% [ 4.1, 6.7] | m=0.05   2%  m=0.1  66%  m=0.15 100%  m=0.25 100%  m=0.4 100%  rad=3000 100%  rad=400 100% | excluded: 0.01(FAR 8%), 0.02(FAR 8%), 0.1(FAR 6%)
+  raw       span      k=0.1   FAR  5.9% [ 4.7, 7.4] | m=0.05   4%  m=0.1  31%  m=0.15  95%  m=0.25 100%  m=0.4 100%  rad=3000 100%  rad=400 100% | excluded: 0.01(FAR 8%), 0.02(FAR 8%), 0.05(FAR 6%)
+  resid     three_way k=0.01  FAR  4.4% [ 3.4, 5.7] | m=0.05  15%  m=0.1   2%  m=0.15  80%  m=0.25 100%  m=0.4 100%  rad=3000 100%  rad=400 100% | excluded: none
+  resid     span      k=0.02  FAR  6.1% [ 4.9, 7.6] | m=0.05  10%  m=0.1  31%  m=0.15  74%  m=0.25 100%  m=0.4 100%  rad=3000 100%  rad=400 100% | excluded: 0.01(FAR 6%), 0.05(FAR 7%)
+  tail q90  three_way k=0.1   FAR  5.8% [ 4.6, 7.3] | m=0.05   2%  m=0.1   1%  m=0.15   2%  m=0.25  67%  m=0.4 100%  rad=3000 100%  rad=400 100% | excluded: 0.01(FAR 8%), 0.02(FAR 7%), 0.05(FAR 7%)
+  tail q90  span      k=0.1   FAR  6.1% [ 4.9, 7.6] | m=0.05   2%  m=0.1   1%  m=0.15   2%  m=0.25  67%  m=0.4 100%  rad=3000 100%  rad=400 100% | excluded: 0.01(FAR 8%), 0.02(FAR 8%), 0.05(FAR 7%)
+  tail q99  three_way k=0.01  FAR  5.1% [ 4.0, 6.5] | m=0.05   4%  m=0.1  13%  m=0.15  30%  m=0.25  58%  m=0.4  46%  rad=3000  33%  rad=400 100% | excluded: none
+  tail q99  span      k=0.01  FAR  5.9% [ 4.7, 7.4] | m=0.05   0%  m=0.1   0%  m=0.15   2%  m=0.25   9%  m=0.4   8%  rad=3000  20%  rad=400 100% | excluded: none
+  tail q99.9 three_way k=0.1   FAR  6.0% [ 4.8, 7.5] | m=0.05   3%  m=0.1   2%  m=0.15   1%  m=0.25   0%  m=0.4   0%  rad=3000   1%  rad=400  87% | excluded: 0.01(FAR 7%), 0.02(FAR 7%), 0.05(FAR 6%), 0.25(FAR 6%), 0.5(FAR 7%)
+  tail q99.9 span      k=0.25  FAR  6.2% [ 4.9, 7.7] | m=0.05   4%  m=0.1   2%  m=0.15   1%  m=0.25   0%  m=0.4   0%  rad=3000   0%  rad=400  88% | excluded: 0.01(FAR 7%), 0.02(FAR 8%), 0.05(FAR 7%), 0.1(FAR 7%), 0.5(FAR 7%)

@@ -1,0 +1,40 @@
+calibrating on data/real_cache/zb396102_ordered.npz (first 2590942 events)...
+  healthy log-score quantiles from 400000 events: {0.9: -2.10462190774504, 0.99: -0.7320485207099768, 0.999: 0.38469609185258125}  [6s]
+monitoring data/real_cache/zb398183_ordered.npz: 10523867 events in 464 lumisections (median 23025 events/LS)
+  healthy LS stats done [11s]. Pileup per LS: 61.0..65.0
+
+==============================================================================================================
+HEALTHY LS-LEVEL STABILITY (monitored run, calibration from the other run)
+statistic            LS mean  long-term SD  short-term SD  sampling SD  short/sampling   acf1   acf5  acf10  total drift
+resid_mean_z         -0.0289        0.0160         0.0099       0.0067            1.46   0.61   0.23   0.13       0.0134
+logscore_mean_z       0.0122        0.0125         0.0077       0.0067            1.14   0.62   0.31   0.18       0.0091
+tail_q90              0.1059        0.0029         0.0021       0.0020            1.04   0.48   0.18   0.14       0.0007
+tail_q99              0.0113        0.0007         0.0007       0.0007            0.97   0.11   0.00  -0.03      -0.0002
+tail_q99.9            0.0011        0.0002         0.0002       0.0002            1.03  -0.04  -0.02   0.01      -0.0000
+short/sampling >> 1 means LS-to-LS variation is not sampling noise (systematic); ~1 means statistics-limited. Large acf = neighbouring LS are not independent.
+  drop 0.05 done [22s]
+  drop 0.1 done [31s]
+  drop 0.15 done [43s]
+  drop 0.25 done [54s]
+  drop 0.4 done [66s]
+
+==============================================================================================================
+PER-LS DETECTABILITY: mean shift under injection divided by healthy LS-to-LS SD (d')
+  drop                resid_mean_z           logscore_mean_z                  tail_q90                  tail_q99                tail_q99.9
+          shift | d_long | d_short  shift | d_long | d_short  shift | d_long | d_short  shift | d_long | d_short  shift | d_long | d_short
+  0.05    -0.018|  1.1|  1.8     -0.017|  1.4|  2.2     -0.009|  3.1|  4.3     -0.002|  2.4|  2.5     -0.000|  0.9|  0.9   
+   0.1    +0.062|  3.9|  6.3     +0.059|  4.7|  7.6     -0.013|  4.4|  6.1     -0.003|  4.2|  4.5     -0.000|  1.7|  1.6   
+  0.15    +0.127|  8.0| 12.9     +0.120|  9.6| 15.6     -0.015|  5.0|  6.9     -0.004|  5.7|  6.1     -0.001|  2.3|  2.2   
+  0.25    +0.408| 25.5| 41.3     +0.384| 30.6| 50.0     +0.002|  0.6|  0.9     -0.005|  7.4|  7.9     -0.001|  3.1|  3.1   
+   0.4    +0.979| 61.4| 99.2     +0.923| 73.6|120.1     +0.170| 57.5| 79.9     -0.006|  7.9|  8.4     -0.001|  3.9|  3.8   
+
+Approx. LS needed to reach 3 sigma if LS statistics were independent: (3/d_long)^2 (run has 464 LS; neighbouring-LS correlation makes this optimistic)
+  drop                resid_mean_z           logscore_mean_z                  tail_q90                  tail_q99                tail_q99.9
+  0.05                         7.0                       4.9                       1.0                       1.6                      11.3
+   0.1                         0.6                       0.4                       0.5                       0.5                       3.3
+  0.15                         0.1                       0.1                       0.4                       0.3                       1.7
+  0.25                         0.0                       0.0                      21.6                       0.2                       0.9
+   0.4                         0.0                       0.0                       0.0                       0.1                       0.6
+
+wrote results/ls_swap/s2/ls_stability.json
+wrote ls_stability.png

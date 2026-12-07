@@ -1,0 +1,107 @@
+RealPool: injecting drift into feature columns (4, 8, 9)
+Pool: real. Seeds [0, 1, 2, 3]; window 2500; cal/val/eval windows 300/300/200; modes ['three_way', 'span']
+seed 0:
+  [seed 0 | three_way | design pu_spline] training VAE and building calibration...
+      held-out validation residual vs reference: z-mean -0.006, z-std 0.997
+  [seed 0 | span | design pu_spline] training VAE and building calibration...
+      held-out validation residual vs reference: z-mean -0.003, z-std 0.996
+  [seed 0] done in 17s
+  wrote results/matched_far_heldout_l1/real_seed0.json
+seed 1:
+  [seed 1 | three_way | design pu_spline] training VAE and building calibration...
+      held-out validation residual vs reference: z-mean +0.000, z-std 1.000
+  [seed 1 | span | design pu_spline] training VAE and building calibration...
+      held-out validation residual vs reference: z-mean -0.003, z-std 0.997
+  [seed 1] done in 14s
+  wrote results/matched_far_heldout_l1/real_seed1.json
+seed 2:
+  [seed 2 | three_way | design pu_spline] training VAE and building calibration...
+      held-out validation residual vs reference: z-mean -0.006, z-std 0.988
+  [seed 2 | span | design pu_spline] training VAE and building calibration...
+      held-out validation residual vs reference: z-mean -0.006, z-std 0.994
+  [seed 2] done in 15s
+  wrote results/matched_far_heldout_l1/real_seed2.json
+seed 3:
+  [seed 3 | three_way | design pu_spline] training VAE and building calibration...
+      held-out validation residual vs reference: z-mean +0.009, z-std 0.992
+  [seed 3 | span | design pu_spline] training VAE and building calibration...
+      held-out validation residual vs reference: z-mean -0.001, z-std 0.998
+  [seed 3] done in 17s
+  wrote results/matched_far_heldout_l1/real_seed3.json
+
+Aggregating 4 seed file(s) from results/matched_far_heldout_l1
+
+====================================================================================================
+HELD-OUT OFFSET/SCALE OF THE RESIDUAL RELATIVE TO THE DETECTOR REFERENCE (validation windows, mean over seeds)
+  three_way  z-mean -0.001   z-std 0.994   (seeds: 4)  [ideal: 0 / 1]
+  span       z-mean -0.003   z-std 0.996   (seeds: 4)  [ideal: 0 / 1]
+
+====================================================================================================
+ACHIEVED HELD-OUT FALSE-ALARM RATE vs TARGET  (P(alarm within 2500 events), pooled over seeds; windows never used for calibration)
+detector                                                k mode               target 0.02         target 0.05          target 0.1
+CUSUM down-only, raw log-score (oracle direction)     0.1 three_way          2% [ 1,  3]         5% [ 4,  7]        12% [10, 13]
+CUSUM down-only, raw log-score (oracle direction)     0.1 span               2% [ 1,  3]         5% [ 4,  7]        11% [10, 13]
+CUSUM down-only, raw log-score (oracle direction)    0.25 three_way          2% [ 1,  3]         4% [ 3,  5]        10% [ 8, 12]
+CUSUM down-only, raw log-score (oracle direction)    0.25 span               2% [ 1,  3]         3% [ 2,  5]        10% [ 9, 12]
+CUSUM down-only, raw log-score (oracle direction)     0.5 three_way          2% [ 1,  3]         5% [ 4,  6]         9% [ 8, 11]
+CUSUM down-only, raw log-score (oracle direction)     0.5 span               2% [ 1,  3]         5% [ 4,  6]         9% [ 8, 11]
+CUSUM down-only, residual (oracle direction)          0.1 three_way          2% [ 1,  3]         5% [ 4,  6]        10% [ 9, 12]
+CUSUM down-only, residual (oracle direction)          0.1 span               2% [ 2,  3]         5% [ 4,  6]        11% [ 9, 13]
+CUSUM down-only, residual (oracle direction)         0.25 three_way          1% [ 1,  2]         5% [ 4,  7]        10% [ 9, 12]
+CUSUM down-only, residual (oracle direction)         0.25 span               2% [ 1,  3]         6% [ 5,  7]        10% [ 8, 12]
+CUSUM down-only, residual (oracle direction)          0.5 three_way          2% [ 1,  3]         4% [ 3,  5]         9% [ 7, 11]
+CUSUM down-only, residual (oracle direction)          0.5 span               2% [ 1,  3]         4% [ 3,  6]         9% [ 7, 10]
+CUSUM two-sided, raw log-score (no regression)        0.1 three_way          2% [ 1,  3]         4% [ 3,  6]         9% [ 8, 11]
+CUSUM two-sided, raw log-score (no regression)        0.1 span               2% [ 1,  3]         5% [ 4,  6]         9% [ 8, 11]
+CUSUM two-sided, raw log-score (no regression)       0.25 three_way          1% [ 1,  2]         4% [ 3,  5]         8% [ 6,  9]
+CUSUM two-sided, raw log-score (no regression)       0.25 span               1% [ 1,  2]         4% [ 3,  6]         8% [ 7, 10]
+CUSUM two-sided, raw log-score (no regression)        0.5 three_way          1% [ 1,  2]         5% [ 4,  6]         8% [ 7, 10]
+CUSUM two-sided, raw log-score (no regression)        0.5 span               1% [ 1,  2]         4% [ 3,  5]         9% [ 7, 10]
+CUSUM two-sided, residual                             0.1 three_way          3% [ 2,  4]         5% [ 4,  6]         8% [ 7, 10]
+CUSUM two-sided, residual                             0.1 span               2% [ 2,  4]         5% [ 4,  7]        11% [ 9, 13]
+CUSUM two-sided, residual                            0.25 three_way          1% [ 1,  2]         3% [ 2,  4]        10% [ 8, 12]
+CUSUM two-sided, residual                            0.25 span               2% [ 1,  3]         5% [ 4,  6]        11% [ 9, 13]
+CUSUM two-sided, residual                             0.5 three_way          2% [ 1,  3]         5% [ 4,  6]         8% [ 7, 10]
+CUSUM two-sided, residual                             0.5 span               2% [ 1,  3]         5% [ 4,  6]         8% [ 7, 10]
+CUSUM up-only, residual (high-score-gate analogue)    0.1 three_way          2% [ 1,  3]         4% [ 3,  6]         9% [ 8, 11]
+CUSUM up-only, residual (high-score-gate analogue)    0.1 span               3% [ 2,  4]         6% [ 5,  7]        10% [ 8, 12]
+CUSUM up-only, residual (high-score-gate analogue)   0.25 three_way          2% [ 1,  2]         5% [ 4,  6]        10% [ 8, 11]
+CUSUM up-only, residual (high-score-gate analogue)   0.25 span               2% [ 1,  2]         6% [ 4,  7]        10% [ 8, 12]
+CUSUM up-only, residual (high-score-gate analogue)    0.5 three_way          2% [ 1,  3]         5% [ 4,  6]         8% [ 7, 10]
+CUSUM up-only, residual (high-score-gate analogue)    0.5 span               2% [ 1,  2]         5% [ 4,  6]         8% [ 7, 10]
+
+====================================================================================================
+DETECTION PROBABILITY WITHIN 2500 EVENTS AT TARGET FALSE-ALARM RATE 0.05 (pooled over seeds; detection % [95% CI] / median delay in events)
+detector                                                k mode                masked drop=0.15           masked drop=0.4         radiation tau=400        radiation tau=3000
+CUSUM down-only, raw log-score (oracle direction)     0.1 three_way        15% [12, 17] / 1082           0% [ 0,  0] / -         0% [ 0,  1] / 195         6% [ 4,  7] / 590
+CUSUM down-only, raw log-score (oracle direction)     0.1 span             14% [12, 17] / 1128           0% [ 0,  0] / -         0% [ 0,  1] / 195         5% [ 4,  7] / 587
+CUSUM down-only, raw log-score (oracle direction)    0.25 three_way         4% [ 3,  6] / 1206        0% [ 0,  1] / 1413          0% [ 0,  1] / 39         2% [ 1,  3] / 440
+CUSUM down-only, raw log-score (oracle direction)    0.25 span               4% [ 3,  5] / 956           0% [ 0,  0] / -          0% [ 0,  1] / 42         1% [ 1,  2] / 429
+CUSUM down-only, raw log-score (oracle direction)     0.5 three_way         4% [ 2,  5] / 1322        0% [ 0,  1] / 1086          0% [ 0,  1] / 58         1% [ 1,  2] / 480
+CUSUM down-only, raw log-score (oracle direction)     0.5 span              3% [ 2,  5] / 1333        0% [ 0,  1] / 1759          0% [ 0,  1] / 58         1% [ 1,  2] / 481
+CUSUM down-only, residual (oracle direction)          0.1 three_way        17% [15, 20] / 1023           0% [ 0,  0] / -         0% [ 0,  1] / 201         6% [ 5,  8] / 570
+CUSUM down-only, residual (oracle direction)          0.1 span              12% [10, 14] / 921           0% [ 0,  0] / -           0% [ 0,  0] / -         5% [ 4,  7] / 595
+CUSUM down-only, residual (oracle direction)         0.25 three_way         5% [ 4,  7] / 1379           0% [ 0,  0] / -           0% [ 0,  0] / -         1% [ 1,  2] / 317
+CUSUM down-only, residual (oracle direction)         0.25 span              4% [ 3,  6] / 1431           0% [ 0,  0] / -           0% [ 0,  0] / -         1% [ 1,  2] / 367
+CUSUM down-only, residual (oracle direction)          0.5 three_way         1% [ 1,  2] / 1136           0% [ 0,  0] / -           0% [ 0,  0] / -         1% [ 0,  2] / 377
+CUSUM down-only, residual (oracle direction)          0.5 span               2% [ 2,  4] / 614        0% [ 0,  1] / 1188           0% [ 0,  0] / -         2% [ 1,  3] / 493
+CUSUM two-sided, raw log-score (no regression)        0.1 three_way         70% [67, 73] / 864         90% [88, 92] / 95      100% [100,100] / 222       100% [99,100] / 870
+CUSUM two-sided, raw log-score (no regression)        0.1 span              66% [62, 69] / 754         92% [90, 93] / 98      100% [100,100] / 224      100% [100,100] / 879
+CUSUM two-sided, raw log-score (no regression)       0.25 three_way        21% [18, 24] / 1246         78% [75, 81] / 57      100% [100,100] / 218       94% [92, 96] / 1021
+CUSUM two-sided, raw log-score (no regression)       0.25 span             23% [20, 26] / 1222         79% [76, 81] / 58      100% [100,100] / 216       95% [93, 96] / 1026
+CUSUM two-sided, raw log-score (no regression)        0.5 three_way         6% [ 5,  8] / 1610         76% [73, 79] / 85      100% [100,100] / 262       80% [77, 83] / 1306
+CUSUM two-sided, raw log-score (no regression)        0.5 span              6% [ 5,  8] / 1538         76% [73, 79] / 85      100% [100,100] / 264       80% [77, 83] / 1306
+CUSUM two-sided, residual                             0.1 three_way         72% [69, 75] / 733         92% [90, 94] / 89      100% [100,100] / 217      100% [100,100] / 840
+CUSUM two-sided, residual                             0.1 span              63% [59, 66] / 719         86% [84, 88] / 98      100% [100,100] / 232       100% [99,100] / 881
+CUSUM two-sided, residual                            0.25 three_way        23% [20, 26] / 1186         77% [74, 80] / 54      100% [100,100] / 210       97% [96, 98] / 1017
+CUSUM two-sided, residual                            0.25 span             24% [21, 27] / 1156         77% [74, 80] / 56      100% [100,100] / 214       94% [92, 95] / 1021
+CUSUM two-sided, residual                             0.5 three_way         5% [ 4,  7] / 1644         76% [73, 79] / 75      100% [100,100] / 257       78% [75, 81] / 1287
+CUSUM two-sided, residual                             0.5 span              5% [ 4,  7] / 1472         76% [73, 79] / 76      100% [100,100] / 258       78% [75, 81] / 1298
+CUSUM up-only, residual (high-score-gate analogue)    0.1 three_way         62% [58, 65] / 634         93% [91, 95] / 83      100% [100,100] / 209      100% [100,100] / 842
+CUSUM up-only, residual (high-score-gate analogue)    0.1 span              58% [55, 62] / 652         88% [86, 91] / 85      100% [100,100] / 214       100% [99,100] / 866
+CUSUM up-only, residual (high-score-gate analogue)   0.25 three_way        28% [25, 31] / 1082         79% [76, 81] / 51      100% [100,100] / 204       98% [97, 99] / 1003
+CUSUM up-only, residual (high-score-gate analogue)   0.25 span             27% [24, 30] / 1133         78% [76, 81] / 52      100% [100,100] / 208        95% [93, 96] / 990
+CUSUM up-only, residual (high-score-gate analogue)    0.5 three_way         6% [ 5,  8] / 1570         76% [73, 79] / 71      100% [100,100] / 254       78% [75, 81] / 1272
+CUSUM up-only, residual (high-score-gate analogue)    0.5 span              5% [ 4,  7] / 1452         76% [73, 79] / 76      100% [100,100] / 257       78% [75, 81] / 1291
+
+Read detection against the achieved FAR above, not the target alone. A detector whose detection interval overlaps its own false-alarm rate (the null) has not been shown to detect.

@@ -1,0 +1,96 @@
+
+== calo_norq_396102
+  raw   three_way k=0.1   FAR  4.3% [ 3.3, 5.6]  drop0.15  79% (per seed 98/100/100/20)  worst scenario  79% | excluded: 0.05(FAR 4%), 0.25(FAR 4%)
+  raw   span      k=0.05  FAR  4.2% [ 3.2, 5.5]  drop0.15  89% (per seed 100/100/100/58)  worst scenario  89% | excluded: none
+  resid three_way k=0.05  FAR  4.8% [ 3.7, 6.1]  drop0.15  95% (per seed 100/100/100/80)  worst scenario  95% | excluded: 0.25(FAR 3%)
+  resid span      k=0.5   FAR  5.0% [ 3.9, 6.4]  drop0.15   6% (per seed 7/6/8/4)  worst scenario   6% | excluded: 0.05(unach 2/4), 0.1(FAR 3%), 0.25(FAR 4%)
+
+== calo_rq_396102
+  raw   three_way k=0.1   FAR  4.3% [ 3.3, 5.6]  drop0.15  80% (per seed 99/100/100/22)  worst scenario  80% | excluded: 0.05(FAR 4%), 0.25(FAR 4%)
+  raw   span      k=0.05  FAR  4.2% [ 3.2, 5.5]  drop0.15  91% (per seed 100/100/100/64)  worst scenario  91% | excluded: none
+  resid three_way k=0.05  FAR  4.8% [ 3.7, 6.1]  drop0.15  96% (per seed 100/100/100/84)  worst scenario  96% | excluded: 0.25(FAR 3%)
+  resid span      k=0.5   FAR  5.0% [ 3.9, 6.4]  drop0.15   6% (per seed 7/6/8/3)  worst scenario   6% | excluded: 0.05(unach 2/4), 0.1(FAR 3%), 0.25(FAR 4%)
+
+== calo_rq_398183
+  raw   three_way k=0.05  FAR  5.6% [ 4.4, 7.0]  drop0.15  84% (per seed 80/100/100/57)  worst scenario  84% | excluded: 0.25(FAR 8%)
+  raw   span      k=0.05  FAR  5.9% [ 4.7, 7.4]  drop0.15  68% (per seed 34/100/100/40)  worst scenario  68% | excluded: 0.25(FAR 6%)
+  resid three_way k=0.5   FAR  4.8% [ 3.8, 6.2]  drop0.15   4% (per seed 4/4/4/2)  worst scenario   4% | excluded: 0.05(unach 1/4), 0.1(FAR 7%), 0.25(FAR 7%)
+  resid span      k=0.1   FAR  6.2% [ 4.9, 7.7]  drop0.15  52% (per seed 20/77/97/14)  worst scenario  52% | excluded: 0.05(unach 2/4)
+
+== cross_A_to_B
+  raw   three_way k=0.05  FAR  5.2% [ 4.1, 6.7]  drop0.15 100% (per seed 100/100/100/98)  worst scenario 100% | excluded: 0.1(FAR 6%)
+  raw   span      k=0.1   FAR  5.9% [ 4.7, 7.4]  drop0.15  95% (per seed 100/100/94/85)  worst scenario  95% | excluded: 0.05(unach 1/4)
+  resid three_way k=0.1   FAR  3.8% [ 2.9, 5.1]  drop0.15  52% (per seed 54/78/54/21)  worst scenario  52% | excluded: 0.05(unach 4/4), 0.5(FAR 4%)
+  resid span      k=0.1   FAR  5.2% [ 4.1, 6.7]  drop0.15  63% (per seed 98/92/38/26)  worst scenario  63% | excluded: 0.05(unach 3/4)
+
+== cross_B_to_A
+  raw   three_way k=0.1   FAR  6.1% [ 4.9, 7.6]  drop0.15  58% (per seed 44/26/100/64)  worst scenario  58% | excluded: 0.05(unach 4/4)
+  raw   span      k=0.1   FAR  5.8% [ 4.6, 7.2]  drop0.15  65% (per seed 47/30/98/84)  worst scenario  65% | excluded: 0.05(unach 3/4)
+  resid three_way k=0.25  FAR  4.7% [ 3.6, 6.0]  drop0.15  16% (per seed 11/4/37/14)  worst scenario  16% | excluded: 0.05(unach 4/4), 0.1(unach 1/4)
+  resid span      k=0.25  FAR  4.5% [ 3.5, 5.8]  drop0.15  14% (per seed 10/8/30/10)  worst scenario  14% | excluded: 0.05(unach 4/4), 0.1(unach 1/4)
+
+== cross_fwd_A_to_B
+  raw   three_way k=0.05  FAR  6.3% [ 4.6, 8.6]  drop0.15 100% (per seed 100/100)  worst scenario 100% | excluded: 0.1(FAR 7%)
+  raw   span      k=0.25  FAR  5.5% [ 3.9, 7.6]  drop0.15  57% (per seed 50/65)  worst scenario  57% | excluded: 0.05(FAR 7%), 0.1(FAR 7%)
+  resid three_way k=0.1   FAR  4.8% [ 3.4, 6.9]  drop0.15  63% (per seed 45/80)  worst scenario  63% | excluded: 0.05(unach 2/2)
+  resid span      k=0.25  FAR  6.2% [ 4.5, 8.4]  drop0.15  34% (per seed 26/43)  worst scenario  34% | excluded: 0.05(FAR 10%), 0.1(FAR 8%)
+
+== cross_fwd_B_to_A
+  raw   three_way k=0.25  FAR  6.5% [ 4.8, 8.8]  drop0.15   6% (per seed 10/2)  worst scenario   6% | excluded: 0.05(unach 2/2), 0.1(FAR 10%), 0.5(FAR 3%)
+  raw   span      k=0.25  FAR  6.2% [ 4.5, 8.4]  drop0.15   5% (per seed 8/2)  worst scenario   5% | excluded: 0.05(unach 2/2), 0.1(FAR 10%)
+  resid three_way k=0.25  FAR  5.2% [ 3.7, 7.2]  drop0.15   6% (per seed 8/4)  worst scenario   6% | excluded: 0.05(unach 2/2), 0.1(FAR 8%)
+  resid span      k=0.1   FAR  6.5% [ 4.8, 8.8]  drop0.15  52% (per seed 64/40)  worst scenario  52% | excluded: 0.05(unach 2/2)
+
+== forward_396102
+  raw   three_way k=0.05  FAR  5.8% [ 4.2, 8.0]  drop0.15  96% (per seed 100/92)  worst scenario  96% | excluded: none
+  raw   span      k=0.05  FAR  5.8% [ 4.2, 8.0]  drop0.15  96% (per seed 100/92)  worst scenario  96% | excluded: 0.1(FAR 7%)
+  resid three_way k=0.05  FAR  6.2% [ 4.5, 8.4]  drop0.15  98% (per seed 100/98)  worst scenario  98% | excluded: 0.1(FAR 7%)
+  resid span      k=0.1   FAR  5.2% [ 3.7, 7.2]  drop0.15  58% (per seed 77/40)  worst scenario  58% | excluded: 0.05(unach 2/2)
+
+== forward_398183
+  raw   three_way k=0.05  FAR  6.5% [ 4.8, 8.8]  drop0.15  86% (per seed 72/100)  worst scenario  86% | excluded: 0.1(FAR 7%), 0.25(FAR 9%)
+  raw   span      k=0.05  FAR  4.8% [ 3.4, 6.9]  drop0.15  76% (per seed 53/100)  worst scenario  76% | excluded: 0.25(FAR 8%)
+  resid three_way k=0.1   FAR  6.2% [ 4.5, 8.4]  drop0.15  72% (per seed 44/100)  worst scenario  72% | excluded: 0.05(unach 1/2), 0.25(FAR 7%)
+  resid span      k=0.1   FAR  3.3% [ 2.2, 5.1]  drop0.15  63% (per seed 26/100)  worst scenario  63% | excluded: 0.05(unach 2/2)
+
+== legacy_rq_396102
+  raw   three_way k=0.1   FAR  4.3% [ 3.3, 5.6]  drop0.15  70% (per seed 50/46/99/84)  worst scenario  70% | excluded: 0.05(FAR 4%), 0.25(FAR 4%)
+  raw   span      k=0.05  FAR  4.2% [ 3.2, 5.5]  drop0.15  88% (per seed 84/67/100/100)  worst scenario  88% | excluded: none
+  resid three_way k=0.05  FAR  4.8% [ 3.7, 6.1]  drop0.15  86% (per seed 58/84/100/100)  worst scenario  86% | excluded: 0.25(FAR 3%)
+  resid span      k=0.5   FAR  5.0% [ 3.9, 6.4]  drop0.15   6% (per seed 4/2/10/10)  worst scenario   6% | excluded: 0.05(unach 2/4), 0.1(FAR 3%), 0.25(FAR 4%)
+
+== repro_396102
+  raw   three_way k=0.1   FAR  4.3% [ 3.3, 5.6]  drop0.15  70% (per seed 50/48/99/84)  worst scenario  70% | excluded: 0.05(FAR 4%), 0.25(FAR 4%)
+  raw   span      k=0.05  FAR  4.2% [ 3.2, 5.5]  drop0.15  88% (per seed 84/68/100/99)  worst scenario  88% | excluded: none
+  resid three_way k=0.05  FAR  4.8% [ 3.7, 6.1]  drop0.15  86% (per seed 59/86/100/100)  worst scenario  86% | excluded: 0.25(FAR 3%)
+  resid span      k=0.5   FAR  5.0% [ 3.9, 6.4]  drop0.15   6% (per seed 4/2/10/10)  worst scenario   6% | excluded: 0.05(unach 2/4), 0.1(FAR 3%), 0.25(FAR 4%)
+
+== repro_398183
+  raw   three_way k=0.05  FAR  5.6% [ 4.4, 7.0]  drop0.15  70% (per seed 96/97/78/10)  worst scenario  70% | excluded: 0.25(FAR 8%)
+  raw   span      k=0.05  FAR  5.9% [ 4.7, 7.4]  drop0.15  66% (per seed 74/96/86/6)  worst scenario  66% | excluded: 0.25(FAR 6%)
+  resid three_way k=0.5   FAR  4.8% [ 3.8, 6.2]  drop0.15   6% (per seed 8/7/6/4)  worst scenario   6% | excluded: 0.05(unach 1/4), 0.1(FAR 7%), 0.25(FAR 7%)
+  resid span      k=0.1   FAR  6.2% [ 4.9, 7.7]  drop0.15  42% (per seed 44/76/44/2)  worst scenario  42% | excluded: 0.05(unach 2/4)
+
+== strict_A_to_B
+  raw   three_way k=0.25  FAR  4.3% [ 3.0, 6.3]  drop0.15  48% (per seed 34/60)  worst scenario  48% | excluded: 0.1(FAR 11%)
+  raw   span      k=0.25  FAR  5.0% [ 3.5, 7.0]  drop0.15  56% (per seed 40/72)  worst scenario  56% | excluded: 0.1(FAR 11%), 0.5(FAR 7%)
+  resid three_way k=0.5   FAR  4.8% [ 3.4, 6.9]  drop0.15   2% (per seed 4/0)  worst scenario   2% | excluded: 0.1(FAR 13%), 0.25(FAR 7%)
+  resid span      k=0.25  FAR  6.2% [ 4.5, 8.4]  drop0.15  34% (per seed 28/40)  worst scenario  34% | excluded: 0.1(FAR 7%)
+
+== strict_A_to_B_mid
+  raw   three_way k=0.15  FAR  6.0% [ 4.4, 8.2]  drop0.15  92% (per seed 86/98)  worst scenario  92% | excluded: none
+  raw   span      k=0.2   FAR  5.3% [ 3.8, 7.4]  drop0.15  75% (per seed 62/88)  worst scenario  75% | excluded: 0.15(FAR 8%)
+  resid three_way no k with a valid FAR | excluded: 0.15(FAR 12%), 0.2(FAR 9%), 0.25(FAR 7%)
+  resid span      k=0.15  FAR  5.7% [ 4.1, 7.8]  drop0.15  78% (per seed 70/86)  worst scenario  78% | excluded: none
+
+== strict_B_to_A
+  raw   three_way no k with a valid FAR | excluded: 0.1(FAR 19%), 0.15(FAR 11%), 0.2(FAR 11%), 0.25(FAR 8%), 0.5(FAR 2%)
+  raw   span      no k with a valid FAR | excluded: 0.1(FAR 21%), 0.15(FAR 13%), 0.2(FAR 11%), 0.25(FAR 9%), 0.5(FAR 3%)
+  resid three_way k=0.5   FAR  6.2% [ 4.5, 8.4]  drop0.15   2% (per seed 2/3)  worst scenario   2% | excluded: 0.1(FAR 48%), 0.15(FAR 30%), 0.2(FAR 23%), 0.25(FAR 17%)
+  resid span      k=0.5   FAR  5.7% [ 4.1, 7.8]  drop0.15   2% (per seed 2/2)  worst scenario   2% | excluded: 0.1(FAR 30%), 0.15(FAR 23%), 0.2(FAR 17%), 0.25(FAR 15%)
+
+== strict_B_to_A_late
+  raw   three_way k=0.1   FAR  5.8% [ 4.2, 8.0]  drop0.15  46% (per seed 11/80)  worst scenario  46% | excluded: none
+  raw   span      k=0.1   FAR  4.7% [ 3.2, 6.7]  drop0.15  47% (per seed 4/90)  worst scenario  47% | excluded: none
+  resid three_way k=0.5   FAR  6.3% [ 4.6, 8.6]  drop0.15   3% (per seed 1/4)  worst scenario   3% | excluded: 0.1(FAR 14%), 0.15(FAR 8%), 0.2(FAR 8%), 0.25(FAR 7%)
+  resid span      k=0.5   FAR  5.3% [ 3.8, 7.4]  drop0.15   1% (per seed 0/2)  worst scenario   1% | excluded: 0.1(FAR 11%), 0.15(FAR 12%), 0.2(FAR 8%), 0.25(FAR 7%)

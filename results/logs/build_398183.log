@@ -1,0 +1,28 @@
+Resolving snapshot for ZB_run398183 ...
+Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 16 files:  19%|█▉        | 3/16 [00:10<00:43,  3.33s/it]Fetching 16 files:  25%|██▌       | 4/16 [00:12<00:37,  3.14s/it]Fetching 16 files:  31%|███▏      | 5/16 [00:16<00:35,  3.25s/it]Fetching 16 files:  38%|███▊      | 6/16 [00:24<00:40,  4.00s/it]Fetching 16 files:  44%|████▍     | 7/16 [00:35<00:45,  5.01s/it]Fetching 16 files:  50%|█████     | 8/16 [00:35<00:35,  4.44s/it]Fetching 16 files:  56%|█████▋    | 9/16 [00:36<00:28,  4.06s/it]Fetching 16 files:  62%|██████▎   | 10/16 [00:37<00:22,  3.77s/it]Fetching 16 files:  69%|██████▉   | 11/16 [00:38<00:17,  3.53s/it]Fetching 16 files:  75%|███████▌  | 12/16 [00:39<00:13,  3.29s/it]Fetching 16 files:  81%|████████▏ | 13/16 [00:40<00:09,  3.09s/it]Fetching 16 files:  88%|████████▊ | 14/16 [00:41<00:05,  2.93s/it]Fetching 16 files:  94%|█████████▍| 15/16 [00:42<00:02,  2.85s/it]Fetching 16 files: 100%|██████████| 16/16 [00:45<00:00,  2.83s/it]Fetching 16 files: 100%|██████████| 16/16 [00:45<00:00,  2.83s/it]
+Found 13 shard(s)
+  test-00000-of-00003.parquet rg 0: +955210 rows (total 955210, 3s)
+  test-00001-of-00003.parquet rg 0: +955210 rows (total 1910420, 5s)
+  test-00002-of-00003.parquet rg 0: +195103 rows (total 2105523, 5s)
+  train-00000-of-00007.parquet rg 0: +953548 rows (total 3059071, 7s)
+  train-00001-of-00007.parquet rg 0: +953548 rows (total 4012619, 9s)
+  train-00002-of-00007.parquet rg 0: +953548 rows (total 4966167, 11s)
+  train-00003-of-00007.parquet rg 0: +953548 rows (total 5919715, 13s)
+  train-00004-of-00007.parquet rg 0: +953548 rows (total 6873263, 14s)
+  train-00005-of-00007.parquet rg 0: +953548 rows (total 7826811, 15s)
+  train-00006-of-00007.parquet rg 0: +590828 rows (total 8417639, 16s)
+  valid-00000-of-00003.parquet rg 0: +953704 rows (total 9371343, 17s)
+  valid-00001-of-00003.parquet rg 0: +953704 rows (total 10325047, 18s)
+  valid-00002-of-00003.parquet rg 0: +198820 rows (total 10523867, 18s)
+
+Integrity checks
+  rows 10523867, features (10523867, 12), NaN 0, inf 0
+  distinct runs: [398183]
+  lumi range 134..597, monotone: True
+  orbit monotone: True
+  time monotone: True
+  duplicate (orbit,bx) pairs: 0
+  pileup constant runs: 403 (shuffled would give ~9957803) -> TIME-ORDERED
+  mean pileup by quarter: 62.98, 63.80, 63.93, 63.95
+Wrote data/real_cache/zb398183_ordered.npz (1536.5 MB)

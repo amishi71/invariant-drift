@@ -1,0 +1,40 @@
+calibrating on data/real_cache/zb398183_ordered.npz (first 2630966 events)...
+sanity (column medians) -- signals should look like same-layout, higher-energy events:
+     nJet     nEG     nMu    nTau   jetET    egET    muET   tauET      HT     MET     MHT     ETT
+  ['2.0', '7.0', '0.0', '11.0', '25.5', '5.0', '0.0', '11.0', '0.0', '12.0', '0.0', '114.5']  <- bkg
+  ['5.0', '8.0', '1.0', '12.0', '149.0', '6.5', '1.5', '93.0', '283.5', '32.0', '51.0', '367.5']  <- susy_m350
+  ['5.0', '8.0', '0.0', '12.0', '99.5', '13.0', '0.0', '51.5', '158.5', '36.0', '67.5', '287.0']  <- vbfhto2tau
+  background events: 3000000; signal events: {'susy_m350': 119971, 'vbfhto2tau': 955535} [11s]
+  healthy signal efficiency susy_m350: rate 0.01: 0.849, rate 0.001: 0.501
+  healthy signal efficiency vbfhto2tau: rate 0.01: 0.660, rate 0.001: 0.332
+  drop 0.05 done [13s]
+  drop 0.1 done [14s]
+  drop 0.15 done [16s]
+  drop 0.25 done [17s]
+  drop 0.4 done [18s]
+
+======================================================================================================================
+HARM MAP (signal = simulated, PROXY). rel = change relative to healthy. Harm criterion applies at rate 0.01: recalibrated eff drop >10% OR frozen bkg rate change >20%
+   rate  drop  signal       bkg rate frozen  rate chg eff healthy eff frozen eff frozen rel eff recal eff recal rel  harm?
+   0.01  0.05  susy_m350             0.0084    -15.7%       0.849      0.823          -3.0%     0.841         -0.9%  harmless
+   0.01  0.05  vbfhto2tau            0.0084    -15.7%       0.660      0.625          -5.3%     0.651         -1.5%  harmless
+   0.01   0.1  susy_m350             0.0073    -27.4%       0.849      0.793          -6.5%     0.830         -2.1%  HARMFUL (bandwidth)
+   0.01   0.1  vbfhto2tau            0.0073    -27.4%       0.660      0.590         -10.7%     0.637         -3.6%  HARMFUL (bandwidth)
+   0.01  0.15  susy_m350             0.0063    -36.6%       0.849      0.759         -10.5%     0.814         -4.0%  HARMFUL (bandwidth)
+   0.01  0.15  vbfhto2tau            0.0063    -36.6%       0.660      0.553         -16.2%     0.618         -6.4%  HARMFUL (bandwidth)
+   0.01  0.25  susy_m350             0.0054    -46.5%       0.849      0.678         -20.1%     0.759        -10.5%  HARMFUL (bandwidth+efficiency)
+   0.01  0.25  vbfhto2tau            0.0054    -46.5%       0.660      0.482         -27.0%     0.559        -15.3%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  susy_m350             0.0068    -32.3%       0.849      0.529         -37.7%     0.577        -32.0%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  vbfhto2tau            0.0068    -32.3%       0.660      0.384         -41.9%     0.419        -36.5%  HARMFUL (bandwidth+efficiency)
+  0.001  0.05  susy_m350             0.0008    -17.7%       0.501      0.457          -8.7%     0.491         -1.8%  
+  0.001  0.05  vbfhto2tau            0.0008    -17.7%       0.332      0.307          -7.7%     0.329         -1.0%  
+  0.001   0.1  susy_m350             0.0007    -32.8%       0.501      0.413         -17.5%     0.481         -4.0%  
+  0.001   0.1  vbfhto2tau            0.0007    -32.8%       0.332      0.282         -15.3%     0.324         -2.5%  
+  0.001  0.15  susy_m350             0.0005    -45.4%       0.501      0.370         -26.1%     0.466         -6.8%  
+  0.001  0.15  vbfhto2tau            0.0005    -45.4%       0.332      0.258         -22.4%     0.318         -4.4%  
+  0.001  0.25  susy_m350             0.0004    -62.9%       0.501      0.289         -42.2%     0.419        -16.3%  
+  0.001  0.25  vbfhto2tau            0.0004    -62.9%       0.332      0.213         -35.9%     0.294        -11.6%  
+  0.001   0.4  susy_m350             0.0003    -74.4%       0.501      0.199         -60.2%     0.309        -38.2%  
+  0.001   0.4  vbfhto2tau            0.0003    -74.4%       0.332      0.154         -53.7%     0.232        -30.2%  
+
+wrote results/harm_seeds/s12/harm_map.json

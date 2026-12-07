@@ -1,0 +1,28 @@
+RealPool: injecting drift into feature columns (4, 8, 9)
+Pool real: 2,590,942 events, 510 slots of 5000; 5 slots held out as the 'span' fit/reference pool.
+Training the proxy VAE on block A (20,000 events, 40 epochs)...
+  final VAE loss 2.1663. Scoring 2,590,942 events once...
+Ideal i.i.d. Gaussian CUSUM (k=0.5, h=8) false-alarm probability within 5000: 0.406
+
+source    design            z-mean  z-std  ratio corr_pu corr_nj  lag1 bin_sd  FAR(h=8)   shift   SNR in_rng
+------------------------------------------------------------------------------------------------------------
+insample  quad              -0.024  0.997   2.89   +0.94   +0.47 +0.84  0.043     0.485  +0.397  9.75   0.07
+insample  pu_spline         +0.008  0.996   1.00   +0.09   +0.06 -0.02  0.003     0.487  +0.397 28.09   0.07
+insample  pu_spline_nj      +0.008  0.997   1.01   +0.08   +0.05 -0.03  0.003     0.485  +0.399 27.97   0.07
+insample  pu_spline_nj_x    +0.008  0.997   1.01   +0.08   +0.05 -0.03  0.003     0.485  +0.399 27.97   0.07
+three_way quad              -0.032  1.001   2.89   +0.94   +0.47 +0.84  0.043     0.503  +0.399  9.76   0.07
+three_way pu_spline         +0.000  1.001   1.00   +0.08   +0.04 -0.02  0.003     0.507  +0.399 28.11   0.07
+three_way pu_spline_nj      -0.001  1.001   1.01   +0.07   +0.03 -0.03  0.003     0.487  +0.400 28.04   0.07
+three_way pu_spline_nj_x    -0.001  1.001   1.01   +0.07   +0.03 -0.03  0.003     0.487  +0.400 28.04   0.07
+span      quad              -0.019  1.001   1.18   -0.11   -0.04 +0.24  0.013     0.461  +0.399 23.88   0.88
+span      pu_spline         -0.020  1.001   1.28   -0.33   -0.19 +0.35  0.012     0.455  +0.399 22.04   0.88
+span      pu_spline_nj      -0.020  1.001   1.29   -0.33   -0.19 +0.34  0.012     0.465  +0.400 21.89   0.88
+span      pu_spline_nj_x    -0.020  1.001   1.29   -0.33   -0.19 +0.34  0.012     0.469  +0.400 21.90   0.88
+
+Targets: ratio < 1.5, |corr_pu| ~ 0, FAR(h=8) near 0.41, SNR as high as possible (i.i.d. ceiling = shift / iid_sd = 28.2).
+
+Baseline (quad) ratios: insample 2.89, three_way 2.89, span 1.18
+Lowest ratio overall: three_way / pu_spline = 1.00
+VERDICT: a covariate model removes most of the slow variation -> proceed to the matched-FAR rerun.
+Written to results/covariate_model_diagnostic.json
+Plot written to results/covariate_model_diagnostic.png

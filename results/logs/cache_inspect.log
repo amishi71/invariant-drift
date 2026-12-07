@@ -1,0 +1,44 @@
+====================================================================================================
+data/real_cache/zb396102_ordered.npz  (1513.1 MB)
+  features     shape (10363769, 12) dtype float64   min 0 max 2048 mean 18.48
+  pileup       shape (10363769,)    dtype float32   min 62.7 max 64.7 mean 63.92
+  label        shape (10363769,)    dtype int16     min 0 max 0 mean 0
+  run          shape (10363769,)    dtype uint32    min 3.961e+05 max 3.961e+05 mean 3.961e+05
+  lumi         shape (10363769,)    dtype uint32    min 250 max 714 mean 482.3
+  event        shape (10363769,)    dtype uint64    min 4.304e+08 max 1.538e+09 mean 9.853e+08
+  bx           shape (10363769,)    dtype uint32    min 56 max 3435 mean 1733
+  orbit        shape (10363769,)    dtype uint64    min 6.527e+07 max 1.872e+08 mean 1.263e+08
+  time         shape (10363769,)    dtype uint64    min 7.541e+18 max 7.541e+18 mean 7.541e+18
+  order        shape (10363769,)    dtype int64     min -1 max 1.253e+07 mean 4.595e+06
+  features: 10363769 rows x 12 cols; NaN 0, inf 0, all-zero rows 0
+  per-column mean/std: c0 2.2/1.66  c1 7.32/2.94  c2 0.206/0.474  c3 10.3/2.14  c4 25/15.3  c5 5.97/3.58  c6 0.689/4.31  c7 12/6.6  c8 12.4/27  c9 13.6/12.4  c10 9.89/20.4  c11 122/48.6
+  pileup: 19 distinct values; 375 constant runs in file order
+  expected runs if shuffled ~9460194, observed 375 -> looks TIME-ORDERED (few long runs)
+  mean pileup by quarter of file: 63.97, 63.94, 63.83, 63.95
+  lumi: monotone non-decreasing in file order: True
+  time: monotone non-decreasing in file order: True
+  orbit: monotone non-decreasing in file order: True
+  run: monotone non-decreasing in file order: True
+  order: monotone non-decreasing in file order: False
+====================================================================================================
+data/real_cache/zb398183_ordered.npz  (1536.5 MB)
+  features     shape (10523867, 12) dtype float64   min 0 max 2048 mean 20.02
+  pileup       shape (10523867,)    dtype float32   min 61 max 65 mean 63.66
+  label        shape (10523867,)    dtype int16     min 0 max 0 mean 0
+  run          shape (10523867,)    dtype uint32    min 3.982e+05 max 3.982e+05 mean 3.982e+05
+  lumi         shape (10523867,)    dtype uint32    min 134 max 597 mean 365.9
+  event        shape (10523867,)    dtype uint64    min 1.188e+08 max 1.277e+09 mean 6.988e+08
+  bx           shape (10523867,)    dtype uint32    min 56 max 3435 mean 1733
+  orbit        shape (10523867,)    dtype uint64    min 3.487e+07 max 1.565e+08 mean 9.579e+07
+  time         shape (10523867,)    dtype uint64    min 7.561e+18 max 7.561e+18 mean 7.561e+18
+  order        shape (10523867,)    dtype int64     min -1 max 1.253e+07 mean 4.595e+06
+  features: 10523867 rows x 12 cols; NaN 0, inf 0, all-zero rows 0
+  per-column mean/std: c0 2.36/1.75  c1 8.33/2.86  c2 0.203/0.47  c3 10.6/1.97  c4 25.8/15.1  c5 6.24/3.61  c6 0.678/4.28  c7 12.2/6.6  c8 14.1/28.5  c9 14.1/12.7  c10 11.1/21.2  c11 135/55.3
+  pileup: 39 distinct values; 403 constant runs in file order
+  expected runs if shuffled ~9957803, observed 403 -> looks TIME-ORDERED (few long runs)
+  mean pileup by quarter of file: 62.98, 63.80, 63.93, 63.95
+  lumi: monotone non-decreasing in file order: True
+  time: monotone non-decreasing in file order: True
+  orbit: monotone non-decreasing in file order: True
+  run: monotone non-decreasing in file order: True
+  order: monotone non-decreasing in file order: False

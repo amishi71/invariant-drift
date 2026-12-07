@@ -1,0 +1,19 @@
+Aggregating 6 seed file(s)
+
+detector          FAR (search)       FAR (fresh, pooled)       miss rate    latency (detected)    latency (censored)
+--------------------------------------------------------------------------------------------------------------------
+CUSUM            0.048+/-0.004        0.079 [0.065,0.096]   0.050+/-0.043       318.2+/-19.9          372.4+/-47.1    
+Page-Hinkley     0.047+/-0.005        0.077 [0.064,0.094]   0.050+/-0.043       318.5+/-19.4          372.8+/-46.4    
+ADWIN            0.047+/-0.005        0.043 [0.033,0.056]   0.020+/-0.023       342.9+/-11.5          364.0+/-28.6    
+KSWIN            0.023+/-0.009        0.040 [0.030,0.053]   0.007+/-0.009       443.3+/-40.2          450.0+/-32.9    
+
+'FAR (search)' is in-sample: the threshold was searched on those windows. 'FAR (fresh)' is on windows no threshold was chosen on; it is the number to quote. 'latency (censored)' counts a missed trial as the full remaining stream, so a detector is not rewarded for missing hard trials.
+
+CUSUM reference value k (h matched to the same target FAR; k chosen on separate tuning trials)
+     k  h (mean)   FAR fresh   eval miss    eval latency   eval censored   tune censored
+  0.25     18.12       0.063       0.030    269.0+/-15.2     302.9+/-33.8     287.5+/-17.7 
+   0.5      9.71       0.079       0.050    318.2+/-19.9     372.4+/-47.1     341.3+/-28.9 
+     1      5.58       0.044       0.023    452.9+/-20.8     475.1+/-22.1     469.0+/-22.4 
+k selected per seed: 0.25, 0.25, 0.25, 0.25, 0.25, 0.25
+
+ADWIN minus CUSUM(tuned k), censored latency per seed: +89.4, -19.2, +72.1, +74.9, +59.1, +90.3   mean +61.1   (positive = ADWIN slower; ADWIN slower in 5/6 seeds)

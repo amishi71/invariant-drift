@@ -1,0 +1,210 @@
+[run] repro_396102
+      python3 scripts/matched_far_heldout.py --source real --design pu_spline --modes three_way span --n-tune 150 --k-values 0.05 0.1 0.25 0.5 --skip-existing --tag repro_396102 --out-dir results/l1_validity/repro_396102 --cache-path data/real_cache/zb396102_ordered.npz --n-regions 4 --seeds 0 1 2 3
+[ok] repro_396102 (102s, exit 0)
+[run] repro_398183
+      python3 scripts/matched_far_heldout.py --source real --design pu_spline --modes three_way span --n-tune 150 --k-values 0.05 0.1 0.25 0.5 --skip-existing --tag repro_398183 --out-dir results/l1_validity/repro_398183 --cache-path data/real_cache/zb398183_ordered.npz --n-regions 4 --seeds 0 1 2 3
+[ok] repro_398183 (101s, exit 0)
+[run] legacy_rq_396102
+      python3 scripts/matched_far_heldout.py --source real --design pu_spline --modes three_way span --n-tune 150 --k-values 0.05 0.1 0.25 0.5 --skip-existing --tag legacy_rq_396102 --out-dir results/l1_validity/legacy_rq_396102 --cache-path data/real_cache/zb396102_ordered.npz --n-regions 4 --seeds 0 1 2 3 --inject-set l1_legacy --requantize 0.5
+[ok] legacy_rq_396102 (89s, exit 0)
+[run] calo_norq_396102
+      python3 scripts/matched_far_heldout.py --source real --design pu_spline --modes three_way span --n-tune 150 --k-values 0.05 0.1 0.25 0.5 --skip-existing --tag calo_norq_396102 --out-dir results/l1_validity/calo_norq_396102 --cache-path data/real_cache/zb396102_ordered.npz --n-regions 4 --seeds 0 1 2 3 --inject-set l1_calo
+[ok] calo_norq_396102 (88s, exit 0)
+[run] calo_rq_396102
+      python3 scripts/matched_far_heldout.py --source real --design pu_spline --modes three_way span --n-tune 150 --k-values 0.05 0.1 0.25 0.5 --skip-existing --tag calo_rq_396102 --out-dir results/l1_validity/calo_rq_396102 --cache-path data/real_cache/zb396102_ordered.npz --n-regions 4 --seeds 0 1 2 3 --inject-set l1_calo --requantize 0.5
+[ok] calo_rq_396102 (92s, exit 0)
+[run] calo_rq_398183
+      python3 scripts/matched_far_heldout.py --source real --design pu_spline --modes three_way span --n-tune 150 --k-values 0.05 0.1 0.25 0.5 --skip-existing --tag calo_rq_398183 --out-dir results/l1_validity/calo_rq_398183 --cache-path data/real_cache/zb398183_ordered.npz --n-regions 4 --seeds 0 1 2 3 --inject-set l1_calo --requantize 0.5
+[ok] calo_rq_398183 (91s, exit 0)
+[run] forward_396102
+      python3 scripts/matched_far_heldout.py --source real --design pu_spline --modes three_way span --n-tune 150 --k-values 0.05 0.1 0.25 0.5 --skip-existing --tag forward_396102 --out-dir results/l1_validity/forward_396102 --cache-path data/real_cache/zb396102_ordered.npz --n-regions 2 --seeds 0 1 --time-split forward --inject-set l1_calo --requantize 0.5
+[ok] forward_396102 (46s, exit 0)
+[run] forward_398183
+      python3 scripts/matched_far_heldout.py --source real --design pu_spline --modes three_way span --n-tune 150 --k-values 0.05 0.1 0.25 0.5 --skip-existing --tag forward_398183 --out-dir results/l1_validity/forward_398183 --cache-path data/real_cache/zb398183_ordered.npz --n-regions 2 --seeds 0 1 --time-split forward --inject-set l1_calo --requantize 0.5
+[ok] forward_398183 (47s, exit 0)
+[run] cross_A_to_B
+      python3 scripts/matched_far_heldout.py --source real --design pu_spline --modes three_way span --n-tune 150 --k-values 0.05 0.1 0.25 0.5 --skip-existing --tag cross_A_to_B --out-dir results/l1_validity/cross_A_to_B --cache-path data/real_cache/zb398183_ordered.npz --calib-cache data/real_cache/zb396102_ordered.npz --n-regions 4 --seeds 0 1 2 3 --inject-set l1_calo --requantize 0.5
+[ok] cross_A_to_B (103s, exit 0)
+[run] cross_B_to_A
+      python3 scripts/matched_far_heldout.py --source real --design pu_spline --modes three_way span --n-tune 150 --k-values 0.05 0.1 0.25 0.5 --skip-existing --tag cross_B_to_A --out-dir results/l1_validity/cross_B_to_A --cache-path data/real_cache/zb396102_ordered.npz --calib-cache data/real_cache/zb398183_ordered.npz --n-regions 4 --seeds 0 1 2 3 --inject-set l1_calo --requantize 0.5
+[ok] cross_B_to_A (110s, exit 0)
+
+================ L1 validity summary ================
+
+---- repro_396102 ----
+three_way             +0.07 (up-only is right)            +0.43 (up-only is right)            +1.23 (up-only is right)            +0.34 (up-only is right)
+span                  +0.07 (up-only is right)            +0.45 (up-only is right)            +1.25 (up-only is right)            +0.35 (up-only is right)
+detector                                            mode       k(tune) tune mean      masked drop=0.15       masked drop=0.4     radiation tau=400    radiation tau=3000 eval mean eval min  seed range of mean  best-k eval mean
+CUSUM two-sided, residual                           three_way     0.05       97%          86% [84, 89]          98% [97, 99]        100% [100,100]        100% [100,100]       96%      86%   90-100% (4 seeds)               96%
+  [CUSUM two-sided, residual | span] k excluded from selection (calibration unachievable on some seed): k=0.05 (2/4 seeds)
+CUSUM two-sided, residual                           span           0.1       91%          76% [73, 78]          85% [82, 87]        100% [100,100]        100% [100,100]       90%      76%    76-99% (4 seeds)               90%
+  achieved FAR @0.05 (two-sided residual):
+CUSUM two-sided, residual                            0.05 three_way          2% [ 1,  3]         5% [ 4,  6]         8% 
+CUSUM two-sided, residual                            0.05 span              unachievable         4% [ 2,  5]         7% 
+CUSUM two-sided, residual                             0.1 three_way          3% [ 2,  4]         5% [ 4,  6]         8% 
+CUSUM two-sided, residual                             0.1 span               1% [ 0,  1]         3% [ 2,  4]         7% 
+CUSUM two-sided, residual                            0.25 three_way          1% [ 1,  2]         3% [ 2,  4]        10% 
+CUSUM two-sided, residual                            0.25 span               1% [ 1,  2]         4% [ 3,  5]         8% 
+CUSUM two-sided, residual                             0.5 three_way          2% [ 1,  3]         5% [ 4,  6]         8% 
+CUSUM two-sided, residual                             0.5 span               1% [ 1,  2]         5% [ 4,  6]         8% 
+
+---- repro_398183 ----
+three_way             +0.07 (up-only is right)            +0.42 (up-only is right)            +1.18 (up-only is right)            +0.33 (up-only is right)
+span                  +0.07 (up-only is right)            +0.42 (up-only is right)            +1.18 (up-only is right)            +0.33 (up-only is right)
+detector                                            mode       k(tune) tune mean      masked drop=0.15       masked drop=0.4     radiation tau=400    radiation tau=3000 eval mean eval min  seed range of mean  best-k eval mean
+  [CUSUM two-sided, residual | three_way] k excluded from selection (calibration unachievable on some seed): k=0.05 (1/4 seeds)
+CUSUM two-sided, residual                           three_way      0.1       91%          58% [54, 61]        100% [100,100]        100% [100,100]        100% [100,100]       89%      57%    76-98% (4 seeds)               89%
+  [CUSUM two-sided, residual | span] k excluded from selection (calibration unachievable on some seed): k=0.05 (2/4 seeds)
+CUSUM two-sided, residual                           span           0.1       86%          42% [38, 45]        100% [100,100]        100% [100,100]        100% [100,100]       85%      42%    76-94% (4 seeds)               85%
+  achieved FAR @0.05 (two-sided residual):
+CUSUM two-sided, residual                            0.05 three_way          3% [ 2,  4]         6% [ 4,  7]        13% 
+CUSUM two-sided, residual                            0.05 span               4% [ 3,  7]         8% [ 6, 10]        12% 
+CUSUM two-sided, residual                             0.1 three_way          3% [ 2,  4]         7% [ 6,  8]        12% 
+CUSUM two-sided, residual                             0.1 span               3% [ 2,  4]         6% [ 5,  8]        12% 
+CUSUM two-sided, residual                            0.25 three_way          3% [ 2,  4]         7% [ 6,  8]        12% 
+CUSUM two-sided, residual                            0.25 span               2% [ 2,  4]         6% [ 5,  7]        12% 
+CUSUM two-sided, residual                             0.5 three_way          2% [ 1,  3]         5% [ 4,  6]         8% 
+CUSUM two-sided, residual                             0.5 span               2% [ 1,  3]         4% [ 3,  6]         8% 
+
+---- legacy_rq_396102 ----
+three_way             +0.07 (up-only is right)            +0.43 (up-only is right)            +1.23 (up-only is right)            +0.34 (up-only is right)
+span                  +0.07 (up-only is right)            +0.45 (up-only is right)            +1.25 (up-only is right)            +0.35 (up-only is right)
+detector                                            mode       k(tune) tune mean      masked drop=0.15       masked drop=0.4     radiation tau=400    radiation tau=3000 eval mean eval min  seed range of mean  best-k eval mean
+CUSUM two-sided, residual                           three_way     0.05       96%          86% [83, 88]          98% [97, 99]        100% [100,100]        100% [100,100]       96%      86%   90-100% (4 seeds)               96%
+  [CUSUM two-sided, residual | span] k excluded from selection (calibration unachievable on some seed): k=0.05 (2/4 seeds)
+CUSUM two-sided, residual                           span           0.1       90%          76% [72, 78]          85% [82, 87]        100% [100,100]        100% [100,100]       90%      76%    76-99% (4 seeds)               90%
+  achieved FAR @0.05 (two-sided residual):
+CUSUM two-sided, residual                            0.05 three_way          2% [ 1,  3]         5% [ 4,  6]         8% 
+CUSUM two-sided, residual                            0.05 span              unachievable         4% [ 2,  5]         7% 
+CUSUM two-sided, residual                             0.1 three_way          3% [ 2,  4]         5% [ 4,  6]         8% 
+CUSUM two-sided, residual                             0.1 span               1% [ 0,  1]         3% [ 2,  4]         7% 
+CUSUM two-sided, residual                            0.25 three_way          1% [ 1,  2]         3% [ 2,  4]        10% 
+CUSUM two-sided, residual                            0.25 span               1% [ 1,  2]         4% [ 3,  5]         8% 
+CUSUM two-sided, residual                             0.5 three_way          2% [ 1,  3]         5% [ 4,  6]         8% 
+CUSUM two-sided, residual                             0.5 span               1% [ 1,  2]         5% [ 4,  6]         8% 
+
+---- calo_norq_396102 ----
+three_way             +0.05 (up-only is right)            +0.79 (up-only is right)            +2.14 (up-only is right)            +0.59 (up-only is right)
+span                  +0.06 (up-only is right)            +0.80 (up-only is right)            +2.17 (up-only is right)            +0.60 (up-only is right)
+detector                                            mode       k(tune) tune mean      masked drop=0.15       masked drop=0.4     radiation tau=400    radiation tau=3000 eval mean eval min  seed range of mean  best-k eval mean
+CUSUM two-sided, residual                           three_way     0.05       98%          95% [93, 96]        100% [100,100]        100% [100,100]        100% [100,100]       99%      95%   95-100% (4 seeds)               99%
+  [CUSUM two-sided, residual | span] k excluded from selection (calibration unachievable on some seed): k=0.05 (2/4 seeds)
+CUSUM two-sided, residual                           span           0.1       95%          80% [77, 83]        100% [100,100]        100% [100,100]        100% [100,100]       95%      80%   81-100% (4 seeds)               95%
+  achieved FAR @0.05 (two-sided residual):
+CUSUM two-sided, residual                            0.05 three_way          2% [ 1,  3]         5% [ 4,  6]         8% 
+CUSUM two-sided, residual                            0.05 span              unachievable         4% [ 2,  5]         7% 
+CUSUM two-sided, residual                             0.1 three_way          3% [ 2,  4]         5% [ 4,  6]         8% 
+CUSUM two-sided, residual                             0.1 span               1% [ 0,  1]         3% [ 2,  4]         7% 
+CUSUM two-sided, residual                            0.25 three_way          1% [ 1,  2]         3% [ 2,  4]        10% 
+CUSUM two-sided, residual                            0.25 span               1% [ 1,  2]         4% [ 3,  5]         8% 
+CUSUM two-sided, residual                             0.5 three_way          2% [ 1,  3]         5% [ 4,  6]         8% 
+CUSUM two-sided, residual                             0.5 span               1% [ 1,  2]         5% [ 4,  6]         8% 
+
+---- calo_rq_396102 ----
+three_way             +0.06 (up-only is right)            +0.78 (up-only is right)            +2.14 (up-only is right)            +0.59 (up-only is right)
+span                  +0.06 (up-only is right)            +0.80 (up-only is right)            +2.17 (up-only is right)            +0.60 (up-only is right)
+detector                                            mode       k(tune) tune mean      masked drop=0.15       masked drop=0.4     radiation tau=400    radiation tau=3000 eval mean eval min  seed range of mean  best-k eval mean
+CUSUM two-sided, residual                           three_way     0.05       99%          96% [95, 97]        100% [100,100]        100% [100,100]        100% [100,100]       99%      96%   96-100% (4 seeds)               99%
+  [CUSUM two-sided, residual | span] k excluded from selection (calibration unachievable on some seed): k=0.05 (2/4 seeds)
+CUSUM two-sided, residual                           span           0.1       95%          81% [78, 83]        100% [100,100]        100% [100,100]        100% [100,100]       95%      81%   82-100% (4 seeds)               95%
+  achieved FAR @0.05 (two-sided residual):
+CUSUM two-sided, residual                            0.05 three_way          2% [ 1,  3]         5% [ 4,  6]         8% 
+CUSUM two-sided, residual                            0.05 span              unachievable         4% [ 2,  5]         7% 
+CUSUM two-sided, residual                             0.1 three_way          3% [ 2,  4]         5% [ 4,  6]         8% 
+CUSUM two-sided, residual                             0.1 span               1% [ 0,  1]         3% [ 2,  4]         7% 
+CUSUM two-sided, residual                            0.25 three_way          1% [ 1,  2]         3% [ 2,  4]        10% 
+CUSUM two-sided, residual                            0.25 span               1% [ 1,  2]         4% [ 3,  5]         8% 
+CUSUM two-sided, residual                             0.5 three_way          2% [ 1,  3]         5% [ 4,  6]         8% 
+CUSUM two-sided, residual                             0.5 span               1% [ 1,  2]         5% [ 4,  6]         8% 
+
+---- calo_rq_398183 ----
+three_way             +0.07 (up-only is right)            +0.83 (up-only is right)            +2.13 (up-only is right)            +0.63 (up-only is right)
+span                  +0.07 (up-only is right)            +0.83 (up-only is right)            +2.13 (up-only is right)            +0.63 (up-only is right)
+detector                                            mode       k(tune) tune mean      masked drop=0.15       masked drop=0.4     radiation tau=400    radiation tau=3000 eval mean eval min  seed range of mean  best-k eval mean
+  [CUSUM two-sided, residual | three_way] k excluded from selection (calibration unachievable on some seed): k=0.05 (1/4 seeds)
+CUSUM two-sided, residual                           three_way      0.1       92%          67% [64, 70]        100% [100,100]        100% [100,100]        100% [100,100]       92%      67%   81-100% (4 seeds)               92%
+  [CUSUM two-sided, residual | span] k excluded from selection (calibration unachievable on some seed): k=0.05 (2/4 seeds)
+CUSUM two-sided, residual                           span           0.1       89%          52% [49, 55]        100% [100,100]        100% [100,100]        100% [100,100]       88%      52%    78-99% (4 seeds)               88%
+  achieved FAR @0.05 (two-sided residual):
+CUSUM two-sided, residual                            0.05 three_way          3% [ 2,  4]         6% [ 4,  7]        13% 
+CUSUM two-sided, residual                            0.05 span               4% [ 3,  7]         8% [ 6, 10]        12% 
+CUSUM two-sided, residual                             0.1 three_way          3% [ 2,  4]         7% [ 6,  8]        12% 
+CUSUM two-sided, residual                             0.1 span               3% [ 2,  4]         6% [ 5,  8]        12% 
+CUSUM two-sided, residual                            0.25 three_way          3% [ 2,  4]         7% [ 6,  8]        12% 
+CUSUM two-sided, residual                            0.25 span               2% [ 2,  4]         6% [ 5,  7]        12% 
+CUSUM two-sided, residual                             0.5 three_way          2% [ 1,  3]         5% [ 4,  6]         8% 
+CUSUM two-sided, residual                             0.5 span               2% [ 1,  3]         4% [ 3,  6]         8% 
+
+---- forward_396102 ----
+three_way             +0.12 (up-only is right)            +0.95 (up-only is right)            +2.20 (up-only is right)            +0.71 (up-only is right)
+span                  +0.11 (up-only is right)            +0.94 (up-only is right)            +2.19 (up-only is right)            +0.71 (up-only is right)
+detector                                            mode       k(tune) tune mean      masked drop=0.15       masked drop=0.4     radiation tau=400    radiation tau=3000 eval mean eval min  seed range of mean  best-k eval mean
+CUSUM two-sided, residual                           three_way     0.05      100%          98% [97, 99]         100% [99,100]         100% [99,100]         100% [99,100]      100%      98%   99-100% (2 seeds)              100%
+  [CUSUM two-sided, residual | span] k excluded from selection (calibration unachievable on some seed): k=0.05 (2/2 seeds)
+CUSUM two-sided, residual                           span           0.1       91%          58% [53, 63]         100% [99,100]         100% [99,100]         100% [99,100]       90%      58%    85-94% (2 seeds)               90%
+  achieved FAR @0.05 (two-sided residual):
+CUSUM two-sided, residual                            0.05 three_way          4% [ 2,  6]         6% [ 5,  8]        11% 
+CUSUM two-sided, residual                            0.05 span              unachievable        unachievable        14% 
+CUSUM two-sided, residual                             0.1 three_way          4% [ 3,  6]         7% [ 5,  9]        11% 
+CUSUM two-sided, residual                             0.1 span               2% [ 1,  4]         5% [ 4,  7]        10% 
+CUSUM two-sided, residual                            0.25 three_way          2% [ 1,  4]         4% [ 2,  5]         9% 
+CUSUM two-sided, residual                            0.25 span               2% [ 1,  3]         5% [ 4,  7]        10% 
+CUSUM two-sided, residual                             0.5 three_way          2% [ 1,  3]         5% [ 3,  7]         8% 
+CUSUM two-sided, residual                             0.5 span               2% [ 1,  3]         6% [ 4,  8]         9% 
+
+---- forward_398183 ----
+three_way             +0.16 (up-only is right)            +1.04 (up-only is right)            +2.32 (up-only is right)            +0.78 (up-only is right)
+span                  +0.14 (up-only is right)            +1.03 (up-only is right)            +2.33 (up-only is right)            +0.77 (up-only is right)
+detector                                            mode       k(tune) tune mean      masked drop=0.15       masked drop=0.4     radiation tau=400    radiation tau=3000 eval mean eval min  seed range of mean  best-k eval mean
+  [CUSUM two-sided, residual | three_way] k excluded from selection (calibration unachievable on some seed): k=0.05 (1/2 seeds)
+CUSUM two-sided, residual                           three_way      0.1       94%          72% [67, 76]         100% [99,100]         100% [99,100]         100% [99,100]       93%      72%   86-100% (2 seeds)               93%
+  [CUSUM two-sided, residual | span] k excluded from selection (calibration unachievable on some seed): k=0.05 (2/2 seeds)
+CUSUM two-sided, residual                           span           0.1       92%          63% [58, 68]         100% [99,100]         100% [99,100]         100% [99,100]       91%      63%   82-100% (2 seeds)               91%
+  achieved FAR @0.05 (two-sided residual):
+CUSUM two-sided, residual                            0.05 three_way          4% [ 2,  7]         8% [ 6, 12]        15% 
+CUSUM two-sided, residual                            0.05 span              unachievable        unachievable         4% 
+CUSUM two-sided, residual                             0.1 three_way          2% [ 2,  4]         6% [ 5,  8]        11% 
+CUSUM two-sided, residual                             0.1 span               1% [ 1,  3]         3% [ 2,  5]         9% 
+CUSUM two-sided, residual                            0.25 three_way          4% [ 3,  6]         7% [ 6, 10]        14% 
+CUSUM two-sided, residual                            0.25 span               3% [ 2,  5]         5% [ 3,  7]         9% 
+CUSUM two-sided, residual                             0.5 three_way          2% [ 1,  3]         6% [ 5,  8]        10% 
+CUSUM two-sided, residual                             0.5 span               2% [ 1,  4]         4% [ 2,  5]        11% 
+
+---- cross_A_to_B ----
+three_way             +0.10 (up-only is right)            +0.95 (up-only is right)            +2.37 (up-only is right)            +0.72 (up-only is right)
+span                  +0.13 (up-only is right)            +0.98 (up-only is right)            +2.41 (up-only is right)            +0.75 (up-only is right)
+detector                                            mode       k(tune) tune mean      masked drop=0.15       masked drop=0.4     radiation tau=400    radiation tau=3000 eval mean eval min  seed range of mean  best-k eval mean
+  [CUSUM two-sided, residual | three_way] k excluded from selection (calibration unachievable on some seed): k=0.05 (4/4 seeds)
+CUSUM two-sided, residual                           three_way      0.1       89%          52% [48, 55]        100% [100,100]        100% [100,100]        100% [100,100]       88%      52%    80-94% (4 seeds)               88%
+  [CUSUM two-sided, residual | span] k excluded from selection (calibration unachievable on some seed): k=0.05 (3/4 seeds)
+CUSUM two-sided, residual                           span           0.1       91%          63% [60, 67]        100% [100,100]        100% [100,100]        100% [100,100]       91%      63%    82-99% (4 seeds)               91%
+  achieved FAR @0.05 (two-sided residual):
+CUSUM two-sided, residual                            0.05 three_way         unachievable        unachievable        10% 
+CUSUM two-sided, residual                            0.05 span              unachievable         9% [ 7, 13]        14% 
+CUSUM two-sided, residual                             0.1 three_way          2% [ 2,  3]         4% [ 3,  5]        10% 
+CUSUM two-sided, residual                             0.1 span               2% [ 1,  3]         5% [ 4,  7]        12% 
+CUSUM two-sided, residual                            0.25 three_way          2% [ 2,  4]         5% [ 4,  7]        10% 
+CUSUM two-sided, residual                            0.25 span               2% [ 1,  2]         5% [ 4,  6]         9% 
+CUSUM two-sided, residual                             0.5 three_way          2% [ 2,  3]         4% [ 3,  5]         9% 
+CUSUM two-sided, residual                             0.5 span               2% [ 1,  3]         4% [ 3,  6]         9% 
+
+---- cross_B_to_A ----
+three_way             +0.14 (up-only is right)            +0.90 (up-only is right)            +2.18 (up-only is right)            +0.69 (up-only is right)
+span                  +0.13 (up-only is right)            +0.89 (up-only is right)            +2.18 (up-only is right)            +0.68 (up-only is right)
+detector                                            mode       k(tune) tune mean      masked drop=0.15       masked drop=0.4     radiation tau=400    radiation tau=3000 eval mean eval min  seed range of mean  best-k eval mean
+  [CUSUM two-sided, residual | three_way] k excluded from selection (calibration unachievable on some seed): k=0.05 (4/4 seeds), k=0.1 (1/4 seeds)
+CUSUM two-sided, residual                           three_way     0.25       79%          16% [14, 19]        100% [100,100]        100% [100,100]        100% [100,100]       79%      16%    76-84% (4 seeds)               79%
+  [CUSUM two-sided, residual | span] k excluded from selection (calibration unachievable on some seed): k=0.05 (4/4 seeds), k=0.1 (1/4 seeds)
+CUSUM two-sided, residual                           span          0.25       78%          14% [12, 17]        100% [100,100]        100% [100,100]        100% [100,100]       79%      14%    77-82% (4 seeds)               79%
+  achieved FAR @0.05 (two-sided residual):
+CUSUM two-sided, residual                            0.05 three_way         unachievable        unachievable        unac
+CUSUM two-sided, residual                            0.05 span              unachievable        unachievable        unac
+CUSUM two-sided, residual                             0.1 three_way          2% [ 1,  3]         4% [ 3,  6]        10% 
+CUSUM two-sided, residual                             0.1 span               3% [ 2,  5]         5% [ 4,  7]        10% 
+CUSUM two-sided, residual                            0.25 three_way          2% [ 1,  3]         5% [ 4,  6]        10% 
+CUSUM two-sided, residual                            0.25 span               3% [ 2,  4]         4% [ 3,  6]        10% 
+CUSUM two-sided, residual                             0.5 three_way          2% [ 1,  3]         5% [ 4,  7]        10% 
+CUSUM two-sided, residual                             0.5 span               2% [ 1,  3]         5% [ 4,  7]        11% 
+
+Read this against docs/L1_EVALUATION_PROTOCOLS.md. 'repro_*' must match your earlier numbers;
+calo_* are the realistic injections; forward_* and cross_* are the deployability tests.

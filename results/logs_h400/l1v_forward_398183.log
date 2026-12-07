@@ -1,0 +1,142 @@
+RealPool: injecting drift into feature columns (4, 8, 9)
+Pool: real. Seeds [0, 1]; window 2500; cal/val/eval windows 300/300/200; modes ['three_way', 'span']
+seed 0:
+  injection set 'l1_calo' -> columns (4, 5, 7, 8, 9, 10, 11), requantize 0.5
+  [seed 0 | three_way | design pu_spline] training VAE and building calibration...
+      held-out validation residual vs reference: z-mean +0.013, z-std 0.997
+      injection shift (z, + = residual rises): masked drop=0.15 +0.08, masked drop=0.4 +0.87, radiation tau=400 +2.11, radiation tau=3000 +0.64
+  [seed 0 | span | design pu_spline] training VAE and building calibration...
+      held-out validation residual vs reference: z-mean +0.001, z-std 1.018
+      injection shift (z, + = residual rises): masked drop=0.15 +0.07, masked drop=0.4 +0.88, radiation tau=400 +2.14, radiation tau=3000 +0.65
+  [seed 0] done in 32s
+  wrote results/l1_validity_h400/forward_398183/forward_398183_seed0.json
+seed 1:
+  injection set 'l1_calo' -> columns (4, 5, 7, 8, 9, 10, 11), requantize 0.5
+  [seed 1 | three_way | design pu_spline] training VAE and building calibration...
+      held-out validation residual vs reference: z-mean +0.027, z-std 0.990
+      injection shift (z, + = residual rises): masked drop=0.15 +0.24, masked drop=0.4 +1.21, radiation tau=400 +2.52, radiation tau=3000 +0.93
+  [seed 1 | span | design pu_spline] training VAE and building calibration...
+      held-out validation residual vs reference: z-mean -0.008, z-std 0.999
+      injection shift (z, + = residual rises): masked drop=0.15 +0.21, masked drop=0.4 +1.19, radiation tau=400 +2.51, radiation tau=3000 +0.90
+  [seed 1] done in 25s
+  wrote results/l1_validity_h400/forward_398183/forward_398183_seed1.json
+
+Aggregating 2 seed file(s) from results/l1_validity_h400/forward_398183
+
+====================================================================================================
+HELD-OUT OFFSET/SCALE OF THE RESIDUAL RELATIVE TO THE DETECTOR REFERENCE (validation windows, mean over seeds)
+  three_way  z-mean +0.020   z-std 0.993   (seeds: 2)  [ideal: 0 / 1]
+  span       z-mean -0.004   z-std 1.009   (seeds: 2)  [ideal: 0 / 1]
+
+====================================================================================================
+ACHIEVED HELD-OUT FALSE-ALARM RATE vs TARGET  (P(alarm within 2500 events), pooled over seeds; windows never used for calibration)
+detector                                                k mode               target 0.02         target 0.05          target 0.1
+CUSUM down-only, raw log-score (fixed direction)     0.05 three_way          2% [ 1,  3]         4% [ 3,  6]         7% [ 5,  9]
+CUSUM down-only, raw log-score (fixed direction)     0.05 span               2% [ 1,  3]         3% [ 2,  5]         6% [ 5,  9]
+CUSUM down-only, raw log-score (fixed direction)      0.1 three_way          2% [ 1,  3]         3% [ 2,  4]         8% [ 6, 10]
+CUSUM down-only, raw log-score (fixed direction)      0.1 span               1% [ 1,  3]         3% [ 2,  5]         7% [ 6, 10]
+CUSUM down-only, raw log-score (fixed direction)     0.25 three_way          2% [ 1,  3]         4% [ 2,  5]         9% [ 7, 12]
+CUSUM down-only, raw log-score (fixed direction)     0.25 span               1% [ 1,  2]         4% [ 2,  5]         8% [ 6, 11]
+CUSUM down-only, raw log-score (fixed direction)      0.5 three_way          3% [ 2,  5]         6% [ 4,  8]        10% [ 8, 13]
+CUSUM down-only, raw log-score (fixed direction)      0.5 span               3% [ 2,  5]         6% [ 5,  9]        10% [ 8, 12]
+CUSUM down-only, residual (fixed direction)          0.05 three_way          2% [ 1,  3]         6% [ 4,  8]         8% [ 6, 11]
+CUSUM down-only, residual (fixed direction)          0.05 span               2% [ 1,  3]         5% [ 3,  7]         7% [ 5,  9]
+CUSUM down-only, residual (fixed direction)           0.1 three_way          3% [ 2,  4]         4% [ 3,  6]         8% [ 6, 11]
+CUSUM down-only, residual (fixed direction)           0.1 span               1% [ 1,  3]         4% [ 3,  6]         9% [ 7, 11]
+CUSUM down-only, residual (fixed direction)          0.25 three_way          2% [ 1,  3]         5% [ 3,  7]         9% [ 7, 11]
+CUSUM down-only, residual (fixed direction)          0.25 span               1% [ 1,  3]         3% [ 2,  5]         9% [ 7, 11]
+CUSUM down-only, residual (fixed direction)           0.5 three_way          3% [ 2,  5]         7% [ 6, 10]        11% [ 9, 14]
+CUSUM down-only, residual (fixed direction)           0.5 span               2% [ 1,  4]         5% [ 4,  7]        12% [10, 15]
+CUSUM two-sided, raw log-score (no regression)       0.05 three_way          4% [ 2,  5]         6% [ 5,  9]        11% [ 8, 13]
+CUSUM two-sided, raw log-score (no regression)       0.05 span               2% [ 1,  4]         5% [ 3,  7]         8% [ 7, 11]
+CUSUM two-sided, raw log-score (no regression)        0.1 three_way          3% [ 2,  5]         7% [ 5,  9]        12% [10, 15]
+CUSUM two-sided, raw log-score (no regression)        0.1 span               2% [ 1,  3]         6% [ 4,  8]         9% [ 7, 12]
+CUSUM two-sided, raw log-score (no regression)       0.25 three_way          6% [ 4,  8]         9% [ 7, 12]        16% [14, 20]
+CUSUM two-sided, raw log-score (no regression)       0.25 span               4% [ 3,  6]         8% [ 6, 10]        13% [11, 16]
+CUSUM two-sided, raw log-score (no regression)        0.5 three_way          2% [ 1,  4]         4% [ 3,  6]         9% [ 7, 11]
+CUSUM two-sided, raw log-score (no regression)        0.5 span               2% [ 2,  4]         4% [ 3,  6]        10% [ 8, 13]
+CUSUM two-sided, residual                            0.05 three_way          3% [ 2,  5]         8% [ 6, 10]        15% [13, 18]
+CUSUM two-sided, residual                            0.05 span               1% [ 1,  2]         3% [ 2,  5]         9% [ 7, 11]
+CUSUM two-sided, residual                             0.1 three_way          2% [ 2,  4]         6% [ 5,  8]        11% [ 8, 13]
+CUSUM two-sided, residual                             0.1 span               1% [ 1,  3]         3% [ 2,  5]         9% [ 7, 12]
+CUSUM two-sided, residual                            0.25 three_way          4% [ 3,  6]         7% [ 6, 10]        14% [12, 17]
+CUSUM two-sided, residual                            0.25 span               3% [ 2,  5]         5% [ 3,  7]         9% [ 7, 11]
+CUSUM two-sided, residual                             0.5 three_way          2% [ 1,  3]         6% [ 5,  8]        10% [ 8, 13]
+CUSUM two-sided, residual                             0.5 span               2% [ 1,  4]         4% [ 2,  5]        11% [ 9, 14]
+CUSUM up-only, residual (fixed direction)            0.05 three_way          3% [ 2,  5]         8% [ 6, 11]        14% [12, 17]
+CUSUM up-only, residual (fixed direction)            0.05 span               2% [ 2,  4]         5% [ 3,  7]        12% [10, 15]
+CUSUM up-only, residual (fixed direction)             0.1 three_way          3% [ 2,  4]         6% [ 5,  9]        10% [ 8, 13]
+CUSUM up-only, residual (fixed direction)             0.1 span               4% [ 2,  5]         7% [ 5,  9]        14% [11, 17]
+CUSUM up-only, residual (fixed direction)            0.25 three_way          4% [ 3,  6]         9% [ 7, 11]        14% [12, 18]
+CUSUM up-only, residual (fixed direction)            0.25 span               4% [ 3,  6]         7% [ 5,  9]        13% [11, 16]
+CUSUM up-only, residual (fixed direction)             0.5 three_way          2% [ 1,  3]         6% [ 4,  8]         9% [ 7, 12]
+CUSUM up-only, residual (fixed direction)             0.5 span               2% [ 1,  3]         4% [ 3,  6]        11% [ 9, 14]
+
+====================================================================================================
+DETECTION PROBABILITY WITHIN 2500 EVENTS AT TARGET FALSE-ALARM RATE 0.05 (pooled over seeds; detection % [95% CI] / median delay in events)
+detector                                                k mode                masked drop=0.15           masked drop=0.4         radiation tau=400        radiation tau=3000
+CUSUM down-only, raw log-score (fixed direction)     0.05 three_way            0% [ 0,  1] / -           0% [ 0,  1] / -           0% [ 0,  1] / -           0% [ 0,  1] / -
+CUSUM down-only, raw log-score (fixed direction)     0.05 span                 0% [ 0,  1] / -           0% [ 0,  1] / -           0% [ 0,  1] / -           0% [ 0,  1] / -
+CUSUM down-only, raw log-score (fixed direction)      0.1 three_way            0% [ 0,  1] / -           0% [ 0,  1] / -           0% [ 0,  1] / -         0% [ 0,  1] / 271
+CUSUM down-only, raw log-score (fixed direction)      0.1 span                 0% [ 0,  1] / -           0% [ 0,  1] / -           0% [ 0,  1] / -         0% [ 0,  1] / 272
+CUSUM down-only, raw log-score (fixed direction)     0.25 three_way          0% [ 0,  1] / 272           0% [ 0,  1] / -           0% [ 0,  1] / -         0% [ 0,  1] / 272
+CUSUM down-only, raw log-score (fixed direction)     0.25 span                 0% [ 0,  1] / -           0% [ 0,  1] / -           0% [ 0,  1] / -         0% [ 0,  2] / 215
+CUSUM down-only, raw log-score (fixed direction)      0.5 three_way         0% [ 0,  2] / 1871           0% [ 0,  1] / -           0% [ 0,  1] / -           0% [ 0,  1] / -
+CUSUM down-only, raw log-score (fixed direction)      0.5 span              1% [ 0,  2] / 1430           0% [ 0,  1] / -           0% [ 0,  1] / -         0% [ 0,  1] / 272
+CUSUM down-only, residual (fixed direction)          0.05 three_way            0% [ 0,  1] / -           0% [ 0,  1] / -           0% [ 0,  1] / -         0% [ 0,  1] / 272
+CUSUM down-only, residual (fixed direction)          0.05 span                 0% [ 0,  1] / -           0% [ 0,  1] / -           0% [ 0,  1] / -           0% [ 0,  1] / -
+CUSUM down-only, residual (fixed direction)           0.1 three_way            0% [ 0,  1] / -           0% [ 0,  1] / -           0% [ 0,  1] / -         1% [ 0,  2] / 226
+CUSUM down-only, residual (fixed direction)           0.1 span                 0% [ 0,  1] / -           0% [ 0,  1] / -           0% [ 0,  1] / -           0% [ 0,  1] / -
+CUSUM down-only, residual (fixed direction)          0.25 three_way            0% [ 0,  1] / -           0% [ 0,  1] / -           0% [ 0,  1] / -         0% [ 0,  1] / 272
+CUSUM down-only, residual (fixed direction)          0.25 span                 0% [ 0,  1] / -           0% [ 0,  1] / -           0% [ 0,  1] / -         0% [ 0,  2] / 194
+CUSUM down-only, residual (fixed direction)           0.5 three_way            0% [ 0,  1] / -           0% [ 0,  1] / -           0% [ 0,  1] / -           0% [ 0,  1] / -
+CUSUM down-only, residual (fixed direction)           0.5 span              0% [ 0,  1] / 1431           0% [ 0,  1] / -           0% [ 0,  1] / -          0% [ 0,  1] / 97
+CUSUM two-sided, raw log-score (no regression)       0.05 three_way         86% [82, 89] / 482        100% [99,100] / 66       100% [99,100] / 188       100% [99,100] / 723
+CUSUM two-sided, raw log-score (no regression)       0.05 span              76% [72, 80] / 432        100% [99,100] / 66       100% [99,100] / 188       100% [99,100] / 732
+CUSUM two-sided, raw log-score (no regression)        0.1 three_way         70% [65, 74] / 341        100% [99,100] / 41       100% [99,100] / 163       100% [99,100] / 702
+CUSUM two-sided, raw log-score (no regression)        0.1 span              62% [58, 67] / 338        100% [99,100] / 42       100% [99,100] / 166       100% [99,100] / 720
+CUSUM two-sided, raw log-score (no regression)       0.25 three_way         55% [50, 60] / 651        100% [99,100] / 23       100% [99,100] / 152       100% [99,100] / 768
+CUSUM two-sided, raw log-score (no regression)       0.25 span              49% [44, 54] / 751        100% [99,100] / 24       100% [99,100] / 153       100% [99,100] / 782
+CUSUM two-sided, raw log-score (no regression)        0.5 three_way        10% [ 7, 13] / 1132        100% [99,100] / 21       100% [99,100] / 172       100% [99,100] / 970
+CUSUM two-sided, raw log-score (no regression)        0.5 span              8% [ 6, 11] / 1090        100% [99,100] / 21       100% [99,100] / 174       100% [99,100] / 976
+CUSUM two-sided, residual                            0.05 three_way         89% [86, 92] / 559        100% [99,100] / 74       100% [99,100] / 196       100% [99,100] / 745
+CUSUM two-sided, residual                            0.05 span              68% [63, 72] / 946       100% [99,100] / 111       100% [99,100] / 234       100% [99,100] / 885
+CUSUM two-sided, residual                             0.1 three_way         72% [67, 76] / 374        100% [99,100] / 43       100% [99,100] / 164       100% [99,100] / 697
+CUSUM two-sided, residual                             0.1 span              63% [58, 68] / 598        100% [99,100] / 52       100% [99,100] / 178       100% [99,100] / 779
+CUSUM two-sided, residual                            0.25 three_way         53% [48, 58] / 444        100% [99,100] / 22       100% [99,100] / 148       100% [99,100] / 744
+CUSUM two-sided, residual                            0.25 span              37% [33, 42] / 717        100% [99,100] / 24       100% [99,100] / 153       100% [99,100] / 788
+CUSUM two-sided, residual                             0.5 three_way        11% [ 9, 15] / 1089        100% [99,100] / 18       100% [99,100] / 166       100% [99,100] / 932
+CUSUM two-sided, residual                             0.5 span               6% [ 4,  9] / 902        100% [99,100] / 21       100% [99,100] / 171       100% [99,100] / 980
+CUSUM up-only, residual (fixed direction)            0.05 three_way         90% [87, 93] / 559        100% [99,100] / 73       100% [99,100] / 195       100% [99,100] / 740
+CUSUM up-only, residual (fixed direction)            0.05 span              76% [72, 80] / 914        100% [99,100] / 97       100% [99,100] / 220       100% [99,100] / 849
+CUSUM up-only, residual (fixed direction)             0.1 three_way         73% [68, 77] / 374        100% [99,100] / 42       100% [99,100] / 164       100% [99,100] / 697
+CUSUM up-only, residual (fixed direction)             0.1 span              71% [67, 75] / 535        100% [99,100] / 44       100% [99,100] / 168       100% [99,100] / 740
+CUSUM up-only, residual (fixed direction)            0.25 three_way         53% [48, 58] / 444        100% [99,100] / 21       100% [99,100] / 148       100% [99,100] / 740
+CUSUM up-only, residual (fixed direction)            0.25 span              44% [39, 48] / 680        100% [99,100] / 22       100% [99,100] / 150       100% [99,100] / 776
+CUSUM up-only, residual (fixed direction)             0.5 three_way        11% [ 9, 15] / 1089        100% [99,100] / 18       100% [99,100] / 166       100% [99,100] / 932
+CUSUM up-only, residual (fixed direction)             0.5 span               8% [ 6, 11] / 946        100% [99,100] / 20       100% [99,100] / 170       100% [99,100] / 968
+
+Read detection against the achieved FAR above, not the target alone. A detector whose detection interval overlaps its own false-alarm rate (the null) has not been shown to detect. The bracketed Wilson intervals treat windows as independent; window means are correlated and regions of one run are not independent seeds, so they are optimistic (see the seed ranges in the selected-k table).
+
+====================================================================================================
+DIRECTION CHECK: mean shift of the residual under each injection (z units, mean over seeds)
+mode                          masked drop=0.15                     masked drop=0.4                   radiation tau=400                  radiation tau=3000
+three_way             +0.16 (up-only is right)            +1.04 (up-only is right)            +2.32 (up-only is right)            +0.78 (up-only is right)
+span                  +0.14 (up-only is right)            +1.03 (up-only is right)            +2.33 (up-only is right)            +0.77 (up-only is right)
+A fixed-direction detector pointing the other way is expected to detect nothing; compare one-sided rows against this table, and treat the two-sided detector as the deployable headline.
+
+====================================================================================================
+k SELECTED ON SEPARATE TUNING WINDOWS, REPORTED ON EVALUATION WINDOWS (target FAR 0.05, window 2500, 150 tuning windows per seed)
+detector                                            mode       k(tune) tune mean      masked drop=0.15       masked drop=0.4     radiation tau=400    radiation tau=3000 eval mean eval min  seed range of mean  best-k eval mean
+CUSUM down-only, raw log-score (fixed direction)    three_way     0.05        0%           0% [ 0,  1]           0% [ 0,  1]           0% [ 0,  1]           0% [ 0,  1]        0%       0%      0-0% (2 seeds)                0%
+CUSUM down-only, raw log-score (fixed direction)    span          0.05        0%           0% [ 0,  1]           0% [ 0,  1]           0% [ 0,  1]           0% [ 0,  1]        0%       0%      0-0% (2 seeds)                0%
+CUSUM down-only, residual (fixed direction)         three_way     0.05        0%           0% [ 0,  1]           0% [ 0,  1]           0% [ 0,  1]           0% [ 0,  1]        0%       0%      0-0% (2 seeds)                0%
+CUSUM down-only, residual (fixed direction)         span          0.05        0%           0% [ 0,  1]           0% [ 0,  1]           0% [ 0,  1]           0% [ 0,  1]        0%       0%      0-0% (2 seeds)                0%
+CUSUM two-sided, raw log-score (no regression)      three_way     0.05       97%          86% [82, 89]         100% [99,100]         100% [99,100]         100% [99,100]       96%      86%   93-100% (2 seeds)               96%
+CUSUM two-sided, raw log-score (no regression)      span          0.05       95%          76% [72, 80]         100% [99,100]         100% [99,100]         100% [99,100]       94%      76%   88-100% (2 seeds)               94%
+CUSUM two-sided, residual                           three_way     0.05       98%          89% [86, 92]         100% [99,100]         100% [99,100]         100% [99,100]       97%      89%   95-100% (2 seeds)               97%
+CUSUM two-sided, residual                           span          0.05       93%          68% [63, 72]         100% [99,100]         100% [99,100]         100% [99,100]       92%      68%   84-100% (2 seeds)               92%
+CUSUM up-only, residual (fixed direction)           three_way     0.05       98%          90% [87, 93]         100% [99,100]         100% [99,100]         100% [99,100]       98%      90%   95-100% (2 seeds)               98%
+CUSUM up-only, residual (fixed direction)           span          0.05       95%          76% [72, 80]         100% [99,100]         100% [99,100]         100% [99,100]       94%      76%   88-100% (2 seeds)               94%
+
+'eval mean' averages over scenarios and is inflated when several scenarios saturate near 100%; 'eval min' is the worst scenario and 'seed range' is the spread of the per-seed means (the more honest uncertainty: the bracketed Wilson intervals treat windows as independent, but window means are correlated, so they are optimistic). If 'best-k eval mean' is much higher than 'eval mean', the per-k table would have overstated power by picking k on the evaluation windows.
