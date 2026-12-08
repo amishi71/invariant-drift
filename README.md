@@ -223,9 +223,20 @@ per 2500 events. Per-configuration detail: docs/REAL_DATA_VALIDATION.md.
 - `real_object_stream()`'s live-XRootD/EOS path is untested against a live
   endpoint; all real-data work uses locally cached feature pools.
 - The gradual-drift scenarios and the ACI/LORD/SAFFRON layer are synthetic-only.
-- Real-data runs use offline-reconstructed or L1T-dataset features, not the
-  deployed trigger's inputs or scores.
+- JetHT features are offline-reconstructed. The L1T features are real Level-1
+  trigger objects (hardware integers) from 2025 running, but the anomaly
+  score comes from a proxy VAE, not from AXOL1TL or CICADA.
 
 For the full list of bugs found and design decisions made while building this,
-see [docs/FINDINGS.md](docs/FINDINGS.md). Dataset terms: see the dataset cards
-for CMS Open Data record 30558 and `CERN/anomaly_detection_cmsl1t`.
+see [docs/FINDINGS.md](docs/FINDINGS.md).
+
+## Data and attribution
+
+This is not a CMS result. It uses public data only:
+
+- CMS Open Data record 30558 (2016 JetHT), DOI 10.7483/OPENDATA.CMS.8ALJ.MQSO.
+- `CERN/anomaly_detection_cmsl1t` on Hugging Face, a mirror of Zenodo record
+  10.5281/zenodo.21787779 (license CC0-1.0): Level-1 trigger objects from the
+  2025 proton-proton zero-bias runs 396102 and 398183, plus simulated signal
+  samples and a simulated SingleNeutrino background. Produced with
+  `bb511/adl1t_datamaker` (commit `16dcaac`).
