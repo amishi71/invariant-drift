@@ -1,0 +1,8 @@
+18 signals, 20 seeds; Spearman correlation of baseline efficiency eff0 with:
+  recal@15   rho = +0.45
+  frozen@25  rho = +0.85
+  recal@40   rho = +0.66
+median split at eff0 = 0.61  (n = 9 below, 9 at or above)
+  recal@15   median change: below -8.8%   at/above -1.1%
+  frozen@25  median change: below -40.8%   at/above -7.1%
+  recal@40   median change: below -46.1%   at/above -11.2%
