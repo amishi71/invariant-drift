@@ -128,3 +128,4 @@ The 8-seed extension of the development tables is a precision improvement on exi
 
 #### Deviation log (confirmatory)
 (none yet)
+- Post-hoc note (2026-12-08, written after the C2 results were seen; NOT registered): exploratory item (iii) above ("a shift s is roughly detectable within N events when s > h/N + k") was too conservative: in the simulation a residual shift of +0.055 at a 10% drop (below h/N + k = 0.0745) was detected 79-83% of the time. In i.i.d. data power is approximately Phi(s*sqrt(N) - 1.645) (0.87 predicted, 0.83 observed). To be tested on the real runs with the measured window-mean inflation factor kappa.
