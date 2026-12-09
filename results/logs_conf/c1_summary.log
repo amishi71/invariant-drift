@@ -1,0 +1,26 @@
+20 seeds, 18 signals (primary rate 0.01)
+signal                                         eff0  recal@15  frozen@25  recal@40  invis seeds  eligible
+gghsuepdecay                                  0.042    -23.3%     -67.1%    -61.5%        2/20   True
+glugluhto2bparmh125                           0.985     -0.7%      -5.5%    -10.8%        0/20   True
+glugluhto2gparmh125                           0.598    -13.0%     -45.8%    -62.6%        2/20   True
+glugluhto2gparmh90                            0.428    -14.4%     -50.2%    -64.8%        2/20   True
+glugluhto2tauparmh125                         0.414     -9.4%     -38.2%    -46.1%        2/20   True
+gluglutohhto2b2wtolnu2qparc20kl1kt1           0.856     -2.7%     -14.3%    -19.6%        2/20   True
+haa4bma15                                     0.221     +3.7%     -26.2%    -17.1%        2/20   True
+hhhto4b2tauparc30d40                          0.943     -1.1%      -7.1%    -10.9%        0/20   True
+hhhto6bparc30d40                              0.943     -1.1%      -6.9%    -11.2%        0/20   True
+smjcasea                                      0.362     -8.5%     -40.8%    -41.5%        2/20   True
+susygluglutobbhto2bparm1200                   0.782     -2.4%     -12.3%    -16.6%        0/20   True
+susygluglutobbhtobbparm120                    0.281     -8.8%     -43.4%    -46.4%        2/20   True
+susygluglutobbhtobbparm600                    0.908     -1.5%      -8.2%    -13.1%        0/20   True
+tthto2bparmh125                               0.956     -0.9%      -5.8%     -9.7%        0/20   True
+tthto2cparmh125                               0.957     -0.9%      -6.0%    -10.1%        0/20   True
+vbfhto2bparmh125                              0.615     -6.7%     -29.8%    -39.7%        2/20   True
+vbfhto2cparmh125                              0.603     -7.4%     -32.4%    -43.3%        2/20   True
+wtotauto3mu                                   0.351     +1.3%     -23.9%    -10.5%        0/20   True
+
+P1: PASS  15/18 eligible signals (need 15)
+P2: FAIL  10/18 eligible signals (need 15)
+P3: FAIL  8/18 eligible signals (need 15)
+P4: PASS  0 signals with invisible harm in >= 14 seeds (allowed 2)
+C1 verdict: partially confirmed (P1, P4 hold)

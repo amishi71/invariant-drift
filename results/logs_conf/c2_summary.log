@@ -1,0 +1,8 @@
+selected monitors (two-sided, three_way): {'raw': 0.01, 'resid': 0.01}
+  raw   k=0.01  FAR 4.7% | m=0.05  10%  m=0.1  79%  m=0.15 100%  m=0.25 100%  m=0.4 100%
+  resid k=0.01  FAR 4.6% | m=0.05   4%  m=0.1  83%  m=0.15 100%  m=0.25 100%  m=0.4 100%
+
+H1 (residual ~ raw where pileup explains little): PASS  rho {'0.05': 1.0679224348573677, '0.1': 1.070814582765638, '0.15': 1.0682598151876297}; |difference| >= 10 points at drops none
+H2 (median h at k=0.05 in [50, 80]): PASS  median h = 68.2 over 8 seeds (Gaussian theory 61.1; real runs 81-180)
+H3 (shift rule; <= 1 violation among constrained cells): PASS  6 constrained cells, violations: none
+H4 (pooled held-out FAR in [3%, 7%]): PASS  raw 4.7%, resid 4.6%
