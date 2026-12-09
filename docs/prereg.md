@@ -73,3 +73,58 @@ scripts/headline_tail.py implements this rule and was written AFTER the results 
 - Exploratory observations, NOT pre-registered: (i) detection at 5-10% drops is direction-dependent and non-monotone (two-sided residual, three_way: 0/30/86% in B->A vs 15/2/80% in A->B at 5/10/15% drops);
   (ii) the two-sided residual threshold equals the larger of the two one-sided thresholds in every seed, inflating it 1.1-8.1x over the smaller branch (largest at k=0.01);
   (iii) heuristic: a shift s is detectable within N events roughly when s > h/N + k. Untested beyond N=2500.
+
+## Confirmatory evaluation: C1 (untouched signals) and C2 (SingleNeutrino simulation)
+Registered 2026-12-08, BEFORE any result exists on these data.
+
+**Status at registration.** Only data preparation has been run (`scripts/build_confirmatory_caches.py`, which builds `data/real_cache/conf_*.npz`, and
+`scripts/build_conf_sn_monitor.py`). No score, threshold, efficiency or detection probability has been computed on any `conf_*` file.
+
+**Why this exists.** The public L1T dataset contains only two real zero-bias runs (396102, 398183). Both were used throughout development: the ordered
+caches hold the train, valid and test partitions (10,363,769 and 10,523,867 events) and the four evaluation regions are quarters of the whole run. No untouched real
+run exists. These tests therefore use data never used in development and are labelled for what they are: **C1** is new simulated signal samples (real new data for the
+harm claims); **C2** is an independent simulated background (a mechanism test, NOT a replication on real data).
+
+**Frozen method.** Tag `v2-conf-frozen`, created after this entry, `scripts/{run_conf_harm.sh, build_conf_sn_monitor.py, conf_c2_burnin.py, summarize_conf_harm.py,
+summarize_conf_c2.py}` and the `--signal-glob` option of `scripts/harm_map.py` are committed. The method is the evaluation protocol of tag `v1.1.1-evidence-complete`: proxy VAE
+(n_vae 20,000, n_reg 10,000, n_ref 10,000, 40 epochs), design `pu_spline`, `l1_calo` injection with requantization 0.5, 2500-event windows, target false-alarm probability 0.05 per
+window, h-max 400, k chosen on separate tuning windows, and a cell counted only if its pooled held-out false-alarm rate has Wilson lower bound <= 5%. Nothing is tuned between the tag and the runs.
+Per-branch thresholds, offset re-baselining, an N = 5000 window test, other scorers, ARL curves and anything not listed below are exploratory and will be labelled as such.
+
+### C1: harm map on 18 simulated signals not used in development
+- **Data.** `conf_*_valid.npz` for: GluGluHTo2B_Par-MH-125, GluGluHto2G_Par-MH-125, GluGluHto2G_Par-MH-90, GluGluHto2Tau_Par-MH-125, GluGlutoHHto2B2WtoLNu2Q_Par-c2-0-kl-1-kt-1,
+  HHHto4B2Tau_Par-c3-0-d4-0, HHHto6B_Par-c3-0-d4-0, SUSYGluGluToBBHTo2B_Par-M-1200, SUSYGluGluToBBHToBB_Par-M-120, SUSYGluGluToBBHToBB_Par-M-600, TTHTo2C_Par-MH-125, TTHto2B_Par-MH-125,
+  VBFHTo2C_Par-MH-125, VBFHto2B_Par-MH-125, WtoTauto3Mu, ggH-suep-decay, haa-4b-ma15, smj-case-A (each subsampled to at most 300,000 events per seed).
+- **Procedure.** Identical to the development harm map (`scripts/run_robustness.sh`): calibrate on the first quarter of run 398183, background = random events of run 396102, rates 0.01 and 0.001,
+  drops 5/10/15/25/40%, primary rate 0.01, 20 VAE seeds (0-19), via `scripts/run_conf_harm.sh`. The harm criterion is unchanged.
+- **Predictions** (development values in brackets: medians over 20 seeds for SUSY M=350 / VBF H to tautau). Per signal, medians over seeds at rate 0.01. Signals whose median healthy
+  efficiency is < 0.02 are reported but excluded from P1-P3. "Holds" means in at least ceil(0.8 x eligible signals) signals.
+  - **P1** recalibrated-threshold efficiency change at a 15% drop is greater than -10% (dev: -4.0% / -6.5%).
+  - **P2** frozen-threshold efficiency change at a 25% drop is <= -15% (dev: -22.3% / -27.2%).
+  - **P3** recalibrated-threshold efficiency change at a 40% drop is <= -20% (dev: -31.8% / -36.3%).
+  - **P4** the "invisible harm" criterion (|background-rate change| <= 5% and frozen efficiency change <= -20% at some drop >= 25%) is met in >= 14 of 20 seeds for at most 2 signals (dev: 2 of 20 seeds for both).
+- **Verdict.** `scripts/summarize_conf_harm.py` applies these rules. C1 is "confirmed" only if P1-P4 all hold; otherwise the paper states which fail.
+- **Limits.** All signals share the same VAEs and background, so they are not independent tests; P4 depends on the background response only. Signals are simulated and the score is a proxy.
+
+### C2: SingleNeutrino simulation as an independent background (mechanism test)
+- **Data.** Calibration: first 300,000 events of `conf_singleneutrino_valid.npz` (VAE, regression, reference use its first 40,000; events 40,000-299,999 are used only by the burn-in diagnostics).
+  Monitoring pool: `conf_singleneutrino_monitor.npz` = valid[300000:] + test, shuffled once with seed 12345 (1,700,000 events = 680 windows). The simulation has no chronology (lumi, time, orbit and run are placeholders).
+- **Design.** 250 calibration / 150 validation / 200 evaluation / 80 tuning windows (all 680 slots), mode `three_way` only (the simulation is exchangeable, and `span` needs spare slots), 8 VAE seeds (0-7) on the same
+  monitoring pool with windows re-drawn per seed (so the seeds are not independent data), the other settings as in the frozen method. k grid 0.01 0.02 0.05 0.1 0.25 0.5.
+- **Stage B (before evaluation).** `scripts/conf_c2_burnin.py` trains the same VAEs on the calibration blocks and measures, on events 40,000-299,999 only, the R^2 of the log-score on the covariates and the z-shift that each masked drop
+  produces in the raw log-score and in the residual. Its output `results/conf_c2/burnin.json` is committed before the evaluation is run and fixes the predicted class of every cell: with S_HIGH = 0.11 and S_NULL = 0.04, a monitor
+  whose measured |shift| at a drop is >= S_HIGH is predicted "high", <= S_NULL "null", otherwise "open". (Basis: Gaussian i.i.d. theory gives h(k=0.05) = 61.1 for a 5% per-window false-alarm probability, so a shift s should be detectable
+  within N = 2500 events roughly when s > h/N + k = 0.0745; S_HIGH = 1.5x and S_NULL = 0.5x that, rounded.)
+- **Hypotheses** (evaluated by `scripts/summarize_conf_c2.py`; "power" = pooled detection probability of the selected k at the stated drop; rho = |residual shift| / |raw shift|, median over seeds):
+  - **H1 covariate benefit.** If rho >= 1.2 at a drop of 5, 10 or 15%, the residual monitor's power exceeds the raw monitor's by >= 5 points there (unless both >= 95% or both <= 8%). If rho < 1.1 at all three, the two differ by < 10 points at all three.
+  - **H2 threshold level.** The median two-sided residual threshold h at k = 0.05 (target 0.05) lies in [50, 80] (real L1 runs: 81 to 180).
+  - **H3 shift rule.** Among the cells (monitor x drop) classed "high" or "null", at most one violates the prediction ("high" needs power >= 0.8, "null" needs power <= 0.2).
+  - **H4 calibration.** The pooled held-out false-alarm rate of the selected monitors lies in [3%, 7%].
+  Tail-rate monitors are reported descriptively; no prediction is made for them.
+
+### Reporting and deviations
+All seeds and all outcomes are reported, failed predictions with the same prominence as passed ones. Any deviation from this entry is logged below with its date and reason BEFORE the affected result is looked at.
+The 8-seed extension of the development tables is a precision improvement on existing claims, not part of this confirmatory registration.
+
+#### Deviation log (confirmatory)
+(none yet)

@@ -7,7 +7,7 @@ Pre-registered harm criterion (docs/prereg.md), at 1% healthy background rate:
   rate changes >20% relative.
 Quick test:  python3 scripts/harm_map.py --bkg-events 200000 --max-sig 20000 --vae-epochs 5
 """
-import argparse, json, os, sys, time
+import argparse, glob, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from src.calibration_split import build_split_calibration, score_chunked
@@ -37,6 +37,9 @@ def main():
     p.add_argument("--vae-epochs", type=int, default=40)
     p.add_argument("--design", default="pu_spline")
     p.add_argument("--out-dir", default="results/harm_map")
+    p.add_argument("--signal-glob", default=None,
+                   help="glob of signal caches (confirmatory run: data/real_cache/conf_*_valid.npz). Names come "
+                        "from the file names; SingleNeutrino caches are skipped. Default: the two development signals")
     args = p.parse_args()
     os.makedirs(args.out_dir, exist_ok=True)
     t0 = time.time()
@@ -54,8 +57,17 @@ def main():
     BF, _, _ = load(args.monitor_cache)
     B = BF[rng.choice(len(BF), size=min(args.bkg_events, len(BF)), replace=False)]
     del BF
+    signals = dict(SIGNALS)
+    if args.signal_glob:
+        signals = {}
+        for pth in sorted(glob.glob(args.signal_glob)):
+            nm = os.path.basename(pth).replace("conf_", "", 1).replace("_valid.npz", "")
+            if "singleneutrino" not in nm:
+                signals[nm] = pth
+        if not signals:
+            raise SystemExit("no signal caches match " + args.signal_glob)
     sig = {}
-    for name, path in SIGNALS.items():
+    for name, path in signals.items():
         X, _, _ = load(path)
         if args.max_sig and len(X) > args.max_sig:
             X = X[rng.choice(len(X), size=args.max_sig, replace=False)]
