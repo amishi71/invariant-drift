@@ -1,3 +1,4 @@
+"""Post-hoc exploratory: two-sided residual CUSUM threshold h vs k for the simulation and both real cross-run directions, next to Gaussian theory."""
 import json, glob, math, numpy as np
 def siegmund_h(k, window=2500, far=0.05):
     arl_one = 2.0 * window / far

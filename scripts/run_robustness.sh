@@ -1,4 +1,5 @@
 #!/bin/bash
+# Robustness batch: lumisection-stability runs (fine drop grid, seeds 1-9, swapped runs) and the 20-seed development harm map.
 cd "$(dirname "$0")/.."
 mkdir -p results/logs_h400 results/ls_fine results/ls_seeds results/ls_swap results/harm_seeds
 python3 scripts/ls_stability.py --drops 0.05 0.075 0.09 0.1 0.125 0.15 0.175 0.2 0.225 0.25 0.4 --out-dir results/ls_fine > results/logs_h400/ls_fine.log 2>&1

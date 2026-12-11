@@ -1,3 +1,4 @@
+"""Prints the structure of the CERN/anomaly_detection_cmsl1t dataset (configs, features, first rows of one zero-bias run and one signal)."""
 from datasets import load_dataset, get_dataset_config_names
 
 REPO_CANDIDATES = ["CERN/anomaly_detection_cmsl1t", "podagiu/anomaly_detection_cmsl1t"]

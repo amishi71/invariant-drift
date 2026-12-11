@@ -14,7 +14,8 @@ EXPS = {"Real, B to A": "results/tail_h400_smallk/cross_B_to_A",
         "Real, A to B": "results/tail_h400_smallk/cross_A_to_B",
         "Simulation (C2)": "results/conf_c2/tail"}
 KINDS = [("raw", "raw log-score", "C0"), ("resid", "residual", "C1"), ("tail q90", "tail rate q90", "C2"), ("tail q99", "tail rate q99", "C3")]
-os.makedirs("figures", exist_ok=True)
+FIG = os.environ.get("FIG_DIR", "figures")
+os.makedirs(FIG, exist_ok=True)
 
 
 def wilson(a, n, z=1.96):
@@ -82,9 +83,9 @@ def per_seed(recs, kind, k, name):
 
 def save(fig, name):
     for ext in ("png", "pdf"):
-        fig.savefig(f"figures/{name}.{ext}", dpi=200, bbox_inches="tight")
+        fig.savefig(f"{FIG}/{name}.{ext}", dpi=200, bbox_inches="tight")
     plt.close(fig)
-    print("wrote figures/%s.{png,pdf}" % name)
+    print("wrote %s/%s.{png,pdf}" % (FIG, name))
 
 
 data = {n: load(d) for n, d in EXPS.items() if glob.glob(d + "/*seed*.json")}

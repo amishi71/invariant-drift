@@ -1,3 +1,4 @@
+"""Lumisection audit of ordered caches: number of lumisections, gaps and events per lumisection (python3 scripts/ls_audit.py CACHE.npz ...)."""
 import sys, numpy as np
 for p in sys.argv[1:]:
     with np.load(p) as z:

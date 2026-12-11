@@ -1,3 +1,4 @@
+"""Validity-gated detection table including tail-rate monitors: k chosen on tuning windows among k whose pooled held-out FAR is not above target."""
 import glob, json, math, re, sys
 TARGET = 0.05
 def wilson(a, n, z=1.96):

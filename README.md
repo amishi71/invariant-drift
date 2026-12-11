@@ -27,7 +27,7 @@ Research prototype. The L1 evaluation was **pre-registered**
 cites; `v1.1-event-scale-results` is the earlier state with the A/B/C verdicts.
 
 **What the L1 evidence supports.** Two real zero-bias runs (396102 = "A",
-398183 = "B"), cross-run, VAE seeds 0-3, 2500-event windows, held-out
+398183 = "B"), cross-run, 8 VAE seeds (4 data regions, each used by 2 VAEs), 2500-event windows, held-out
 false-alarm target 5%, thresholds set on windows from the monitored run,
 detector started at fault onset. A cell is reported only if its pooled
 false-alarm rate is not statistically above 5%. Detection probability for a
@@ -35,26 +35,30 @@ masked-channel drop of the stated size:
 
 | Direction | Monitor (best valid k, chosen on tuning windows) | 5% | 10% | 15% | 25% | 40% |
 | --------- | ------------------------------------------------ | --- | --- | --- | --- | --- |
-| B to A | raw log-score CUSUM, two-sided | 0% | 30% | 84% | 100% | 100% |
-| B to A | calibration-residual CUSUM, two-sided | 0% | 30% | 86% | 100% | 100% |
-| B to A | tail-rate CUSUM, q90 | 18% | 33% | 35% | 58% | 100% |
-| B to A | tail-rate CUSUM, q99 | 14% | 29% | 44% | 58% | 32% |
-| A to B | raw log-score CUSUM, two-sided | 2% | 66% | 100% | 100% | 100% |
-| A to B | calibration-residual CUSUM, two-sided | 15% | 2% | 80% | 100% | 100% |
-| A to B | tail-rate CUSUM, q90 | 2% | 1% | 2% | 67% | 100% |
-| A to B | tail-rate CUSUM, q99 | 4% | 13% | 30% | 58% | 46% |
+| B to A | raw log-score CUSUM, two-sided | 0% | 48% | 90% | 100% | 100% |
+| B to A | calibration-residual CUSUM, two-sided | 0% | 50% | 92% | 100% | 100% |
+| B to A | tail-rate CUSUM, q90 | 20% | 36% | 38% | 65% | 100% |
+| B to A | tail-rate CUSUM, q99 | 16% | 33% | 50% | 68% | 51% |
+| A to B | raw log-score CUSUM, two-sided | 7% | 53% | 96% | 100% | 100% |
+| A to B | calibration-residual CUSUM, two-sided | 27% | 3% | 73% | 100% | 100% |
+| A to B | tail-rate CUSUM, q90 | 1% | 2% | 2% | 71% | 100% |
+| A to B | tail-rate CUSUM, q99 | 5% | 18% | 36% | 57% | 43% |
 
 Radiation-like gain decay (tau = 400 and 3000) is detected at 100% by the
-score and q90 monitors in both directions; q99 reaches only 31-33% at tau = 3000.
+score and q90 monitors in both directions; q99 reaches only 32-48% at tau = 3000.
 
 - **Pre-registered hypotheses.** A (a fault where a score monitor reaches
-  power >= 0.8 while every tail-rate variant stays < 0.5): holds at the 15%
-  drop in both directions, and at no other fault. B (the best tail-rate
-  monitor matches the score monitors everywhere): rejected. C (methodology
-  results stand): supported.
-- **Detection is reliable from a 15% drop upward.** Below that it is
+  power >= 0.8 while every tail-rate variant stays < 0.5): on the 4 registered
+  seeds it holds at the 15% drop in both directions and at no other fault.
+  B (the best tail-rate monitor matches the score monitors everywhere):
+  rejected. C (methodology results stand): supported. With 8 seeds (a
+  development update) the best tail-rate variant reaches about 50% at a 15%
+  drop in B to A (q99), so A is borderline there; it still holds in A to B
+  (best tail-rate 36%, score 96%).
+- **Detection is strong from a 15% drop upward (73-100%).** Below that it is
   unreliable, non-monotone and direction-dependent (compare the 5% and 10%
-  columns above). The blind-spot location depends on the run pair and the VAE.
+  columns above; the 10% column moved by up to 20 points between 4 and 8
+  seeds). The blind-spot location depends on the run pair and the VAE.
 - **The calibration residual does not beat the raw log-score on L1.** Raw is
   better in the A to B direction at 10-15%, they tie in B to A. The residual
   only helped on JetHT, where pileup varies; both L1 runs have a nearly flat
@@ -76,6 +80,17 @@ score and q90 monitors in both directions; q99 reaches only 31-33% at tau = 3000
   -4% / -6.5% recalibrated; at 25%, -22% / -27% frozen, -11% / -15% recalibrated;
   at 40%, -38% / -42% frozen, -32% / -36% recalibrated. The background rate
   moves down, not up (-36% at a 15% drop).
+- **Confirmatory tests** (registered before running; tag `v2-conf-frozen`).
+  C2, the SingleNeutrino simulation (8 VAE seeds): all four predictions hold.
+  The residual ties the raw score because the covariates explain only about
+  14% of the score variance; the threshold at k = 0.05 is 68, close to
+  Gaussian theory (61) and well below the real runs (81-180); detection
+  follows the measured shifts; the false-alarm rate is 4.6-4.7%. C1, 18
+  untouched signals (20 seeds): partially confirmed. Recalibration limits harm
+  at a 15% drop (15 of 18 signals, no slack) and invisible harm is not found,
+  but the registered 25% and 40% harm levels hold only for signals of moderate
+  or low baseline efficiency (10 and 8 of 18): the eight signals with a healthy
+  efficiency of 0.78 or more lose little.
 
 ## Retractions and corrections
 
@@ -125,7 +140,7 @@ Full breakdown: **[docs/REAL_DATA_VALIDATION.md](docs/REAL_DATA_VALIDATION.md)**
 pip install -r requirements.txt
 python main.py                          # small defaults, ~20-30s on CPU, synthetic data
 python main.py --n-burn-in 5000 --n-events 3000 --n-trials 15 --vae-epochs 80
-pytest tests/ -v                        # 97 tests
+pytest tests/ -v                        # 102 tests
 ```
 
 `main.py`'s default pipeline (burn-in, all four drift scenarios, the
@@ -181,7 +196,7 @@ build_real_cache_cmsl1t.py, l1_cache_inspect.py, validate_extraction.py
 scripts/                  sweeps, held-out matched-FAR (matched_far_heldout*.py), L1 validity
                            matrix (run_l1_validity*.sh), lumisection stability (ls_*.py), harm map
                            (harm_map.py), reporting (headline_table.py, headline_tail.py), provenance
-tests/                    pytest suite, 97 tests
+tests/                    pytest suite, 102 tests
 docs/
   prereg.md               pre-registration, gates, deviations and results log
   L1_EVALUATION_PROTOCOLS.md   how L1 calibration and evaluation windows are built
@@ -216,7 +231,8 @@ per 2500 events. Per-configuration detail: docs/REAL_DATA_VALIDATION.md.
 - Thresholds are set on windows from the monitored run, and detectors are
   started at fault onset. Both are easier than deployment (the strict-transfer
   gate failed for small k, see above).
-- Four VAE seeds in the main L1 tables, one VAE family, feature-level
+- Eight VAE seeds in the main L1 tables (the four data regions are each used
+  twice, so the seeds are not independent data), one VAE family, feature-level
   injected faults, and per-seed detection at a 15% drop varies from 14% to
   100% in some experiments; the pooled Wilson intervals are optimistic.
 - Harm estimates use simulated signal samples and a proxy score.

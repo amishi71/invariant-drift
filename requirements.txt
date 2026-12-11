@@ -1,8 +1,13 @@
-numpy
-scipy
-torch
-river>=0.21
-uproot
-awkward
-matplotlib
-pytest
+# Tested with Python 3.9.6 on Darwin arm64.
+# Regenerate with: python3 scripts/pin_requirements.py (inside the environment used for the results).
+numpy==1.26.4
+scipy==1.13.1
+torch==2.8.0
+river==0.21.2
+uproot==5.6.9
+awkward==2.8.12
+matplotlib==3.9.4
+pyarrow==21.0.0
+huggingface-hub==1.8.0
+datasets==4.5.0
+pytest==8.4.2
