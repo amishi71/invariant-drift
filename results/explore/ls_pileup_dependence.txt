@@ -1,0 +1,42 @@
+file                               n_LS    pu range #pu corr(pu,t)
+ls_stability                        465  62.7-64.7   19      -0.01
+ls_fine                             465  62.7-64.7   19      -0.01
+ls_swap/s0                          464  61.0-65.0   39       0.49
+ls_swap/s1                          464  61.0-65.0   39       0.49
+ls_swap/s2                          464  61.0-65.0   39       0.49
+ls_swap/s3                          464  61.0-65.0   39       0.49
+ls_swap/s4                          464  61.0-65.0   39       0.49
+ls_seeds/s1                         465  62.7-64.7   19      -0.01
+ls_seeds/s2                         465  62.7-64.7   19      -0.01
+ls_seeds/s3                         465  62.7-64.7   19      -0.01
+ls_seeds/s4                         465  62.7-64.7   19      -0.01
+ls_seeds/s5                         465  62.7-64.7   19      -0.01
+ls_seeds/s6                         465  62.7-64.7   19      -0.01
+ls_seeds/s7                         465  62.7-64.7   19      -0.01
+ls_seeds/s8                         465  62.7-64.7   19      -0.01
+ls_seeds/s9                         465  62.7-64.7   19      -0.01
+
+SD gain = SD of the healthy per-LS series / SD after the fit (the factor by which d' would improve).
+statistic          R2(pileup, quad)  gain: pileup  gain: time  pileup beyond time   (median over files)
+resid_mean_z                   0.17          1.10        1.00                1.09
+logscore_mean_z                0.37          1.26        1.01                1.27
+tail_q90                       0.33          1.23        1.01                1.22
+tail_q99                       0.07          1.04        1.00                1.03
+
+per file (R2 pileup | gain pileup | gain pileup beyond time) for the rate statistics:
+ls_stability                      tail_q90: 0.33 1.22 1.22   tail_q99: 0.06 1.03 1.03
+ls_fine                           tail_q90: 0.33 1.22 1.22   tail_q99: 0.06 1.03 1.03
+ls_swap/s0                        tail_q90: 0.42 1.31 1.32   tail_q99: 0.08 1.04 1.07
+ls_swap/s1                        tail_q90: 0.47 1.38 1.41   tail_q99: 0.08 1.04 1.07
+ls_swap/s2                        tail_q90: 0.45 1.34 1.38   tail_q99: 0.08 1.04 1.07
+ls_swap/s3                        tail_q90: 0.40 1.29 1.34   tail_q99: 0.13 1.07 1.10
+ls_swap/s4                        tail_q90: 0.47 1.37 1.43   tail_q99: 0.08 1.04 1.07
+ls_seeds/s1                       tail_q90: 0.35 1.24 1.24   tail_q99: 0.07 1.04 1.03
+ls_seeds/s2                       tail_q90: 0.33 1.23 1.22   tail_q99: 0.05 1.03 1.03
+ls_seeds/s3                       tail_q90: 0.37 1.26 1.26   tail_q99: 0.07 1.04 1.03
+ls_seeds/s4                       tail_q90: 0.34 1.23 1.22   tail_q99: 0.06 1.03 1.03
+ls_seeds/s5                       tail_q90: 0.33 1.22 1.22   tail_q99: 0.07 1.04 1.03
+ls_seeds/s6                       tail_q90: 0.32 1.21 1.22   tail_q99: 0.09 1.05 1.04
+ls_seeds/s7                       tail_q90: 0.32 1.21 1.22   tail_q99: 0.06 1.03 1.03
+ls_seeds/s8                       tail_q90: 0.28 1.18 1.18   tail_q99: 0.06 1.03 1.03
+ls_seeds/s9                       tail_q90: 0.28 1.18 1.18   tail_q99: 0.06 1.03 1.03

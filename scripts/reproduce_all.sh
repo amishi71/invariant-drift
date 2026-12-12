@@ -21,6 +21,8 @@ chk c2_summary        results/logs_conf/c2_summary.log           $PY scripts/sum
 chk headline_tail     results/logs_conf/headline_tail_8seeds.log $PY scripts/headline_tail.py results/tail_h400_smallk/cross_B_to_A results/tail_h400_smallk/cross_A_to_B
 chk threshold_vs_k    results/explore/threshold_vs_k.txt         $PY scripts/explore_threshold_vs_k.py
 chk harm_vs_eff0      results/explore/harm_vs_eff0.txt           $PY scripts/explore_harm_vs_eff0.py results/conf_harm
+chk ls_pileup         results/explore/ls_pileup_dependence.txt   $PY scripts/ls_pileup_dependence.py results/ls_stability/ls_stability.json results/ls_fine/ls_stability.json results/ls_swap/s*/ls_stability.json results/ls_seeds/s*/ls_stability.json
+chk ls_detectability  results/explore/ls_detectability_table.txt $PY scripts/ls_detectability_table.py
 if [ -d results/l1_validity_h400 ]; then
   $PY scripts/headline_table.py results/l1_validity_h400 > "$OUT/headline_table_h400.txt" 2>&1 \
     && echo "[ OK  ] headline_table (validity matrix) written to $OUT/headline_table_h400.txt" \

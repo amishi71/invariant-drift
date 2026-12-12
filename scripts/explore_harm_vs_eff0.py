@@ -7,6 +7,8 @@ import numpy as np
 d = sys.argv[1] if len(sys.argv) > 1 else "results/conf_harm"
 RATE = float(sys.argv[2]) if len(sys.argv) > 2 else 0.01
 data = [json.load(open(f))["rows"] for f in sorted(glob.glob(d.rstrip("/") + "/s*/harm_map.json"))]
+if not data:
+    raise SystemExit("no harm_map.json under " + d)
 sigs = sorted({r["signal"] for rows in data for r in rows})
 
 
