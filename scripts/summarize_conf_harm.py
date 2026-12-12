@@ -11,7 +11,8 @@ excluded from P1-P3):
 import glob, json, math, sys
 import numpy as np
 
-RATE, MIN_EFF, FRAC, INVIS_SEEDS, INVIS_MAX_SIGNALS = 0.01, 0.02, 0.8, 14, 2
+MIN_EFF, FRAC, INVIS_SEEDS, INVIS_MAX_SIGNALS = 0.02, 0.8, 14, 2
+RATE = float(sys.argv[2]) if len(sys.argv) > 2 else 0.01   # the rules are registered for 0.01 only
 
 
 def main(d):
