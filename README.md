@@ -91,6 +91,26 @@ score and q90 monitors in both directions; q99 reaches only 32-48% at tau = 3000
   but the registered 25% and 40% harm levels hold only for signals of moderate
   or low baseline efficiency (10 and 8 of 18): the eight signals with a healthy
   efficiency of 0.78 or more lose little.
+- **Operating point (exploratory, not registered).** The harm map was repeated at
+  background fractions of 0.1%, 0.01% and 0.003% (production anomaly triggers run
+  much tighter than 1%). The 1% block reproduces the registered counts. At the
+  tighter fractions harm is concentrated in the frozen-threshold case (a 25%
+  drop costs at least 15% of the efficiency for 17/17, 13/13 and 10/11 eligible
+  signals), while recalibrating to the same background fraction recovers or
+  improves the efficiency (the registered 40% harm after recalibration holds for
+  5/17, 0/13 and 0/11 signals). With this proxy score, 7 of the 18 signals are
+  below 2% efficiency at 0.003%.
+- **Lumisection scale (exploratory, offline, shift-only model).** With a fixed
+  reference calibrated on the other run, the lumisection monitors almost always
+  false-alarm (median 82-100% within 20 lumisections at a budget of 5% per 100;
+  the q99 rate monitor varies from 0 to 100% across VAE seeds). With a reference
+  re-estimated from 30 healthy lumisections, the tail-fraction (rate) monitors
+  detect 5-25% drops within 20 lumisections at nearly every seed (q90 also at
+  40%; q99 collapses at 40% for some seeds), while the score-mean monitors have
+  VAE-dependent blind spots at 5-10% drops (minimum over seeds 0-7%). A pileup
+  correction would change the rate monitors' detectability by only 4% (q99) to
+  23% (q90). At this scale a plain rate monitor is hard to beat for drops up
+  to 25%; the score statistics add value at larger drops, where q99 fails.
 
 ## Retractions and corrections
 
