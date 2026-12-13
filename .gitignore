@@ -13,3 +13,5 @@ data/real_cache/
 results/real_seeds/
 venv-root/
 results/reproduced/
+results/INVALID_cap80/
+results/l1_validity_cap80_old/

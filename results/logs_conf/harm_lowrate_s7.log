@@ -1,0 +1,412 @@
+calibrating on data/real_cache/zb398183_ordered.npz (first 2630966 events)...
+sanity (column medians) -- signals should look like same-layout, higher-energy events:
+     nJet     nEG     nMu    nTau   jetET    egET    muET   tauET      HT     MET     MHT     ETT
+  ['2.0', '7.0', '0.0', '11.0', '25.5', '5.0', '0.0', '11.0', '0.0', '12.0', '0.0', '114.5']  <- bkg
+  ['3.0', '7.0', '0.0', '12.0', '29.0', '5.0', '0.0', '12.5', '0.0', '15.5', '0.0', '187.5']  <- gghsuepdecay
+  ['6.0', '9.0', '0.0', '12.0', '237.0', '33.5', '0.0', '164.0', '498.0', '50.0', '78.5', '568.5']  <- glugluhto2bparmh125
+  ['5.0', '9.0', '0.0', '12.0', '108.0', '61.5', '0.0', '73.0', '195.0', '31.5', '56.5', '295.5']  <- glugluhto2gparmh125
+  ['5.0', '9.0', '0.0', '12.0', '87.0', '45.0', '0.0', '54.5', '151.0', '28.5', '53.5', '267.0']  <- glugluhto2gparmh90
+  ['4.0', '8.0', '0.0', '12.0', '66.5', '10.0', '0.0', '36.5', '97.0', '25.0', '47.0', '242.5']  <- glugluhto2tauparmh125
+  ['6.0', '9.0', '1.0', '12.0', '132.0', '17.5', '6.0', '81.5', '285.5', '46.0', '82.0', '388.5']  <- gluglutohhto2b2wtolnu2qparc20kl1kt1
+  ['4.0', '10.0', '0.0', '12.0', '49.5', '7.5', '0.0', '24.5', '71.5', '18.5', '37.0', '178.5']  <- haa4bma15
+  ['7.0', '9.0', '1.0', '12.0', '159.5', '29.5', '8.5', '104.0', '416.5', '55.5', '97.5', '498.5']  <- hhhto4b2tauparc30d40
+  ['7.0', '9.0', '1.0', '12.0', '167.0', '19.0', '7.5', '109.0', '447.0', '47.0', '85.5', '531.0']  <- hhhto6bparc30d40
+  ['4.0', '8.0', '0.0', '12.0', '46.0', '7.5', '0.0', '21.0', '44.5', '19.0', '31.5', '213.0']  <- smjcasea
+  ['5.0', '9.0', '1.0', '12.0', '185.5', '14.0', '1.5', '122.0', '364.0', '38.2', '62.0', '448.0']  <- susygluglutobbhto2bparm1200
+  ['4.0', '8.0', '0.0', '12.0', '52.5', '6.5', '0.0', '28.5', '78.0', '19.5', '37.0', '229.5']  <- susygluglutobbhtobbparm120
+  ['5.0', '9.0', '1.0', '12.0', '226.2', '24.0', '2.5', '160.5', '444.8', '42.0', '63.5', '506.0']  <- susygluglutobbhtobbparm600
+  ['7.0', '9.0', '1.0', '12.0', '153.0', '25.0', '8.0', '97.0', '435.0', '54.5', '98.0', '521.5']  <- tthto2bparmh125
+  ['7.0', '9.0', '1.0', '12.0', '156.0', '25.5', '5.5', '100.0', '448.5', '54.5', '98.5', '531.0']  <- tthto2cparmh125
+  ['5.0', '8.0', '0.0', '12.0', '98.0', '7.5', '0.0', '48.0', '165.0', '32.0', '62.0', '296.5']  <- vbfhto2bparmh125
+  ['5.0', '8.0', '0.0', '12.0', '102.0', '7.5', '0.0', '53.0', '179.0', '33.0', '63.5', '304.5']  <- vbfhto2cparmh125
+  ['3.0', '8.0', '2.0', '12.0', '30.5', '5.0', '13.0', '13.5', '0.0', '16.5', '0.0', '190.5']  <- wtotauto3mu
+  background events: 10363769; signal events: {'gghsuepdecay': 59640, 'glugluhto2bparmh125': 293231, 'glugluhto2gparmh125': 300000, 'glugluhto2gparmh90': 300000, 'glugluhto2tauparmh125': 35706, 'gluglutohhto2b2wtolnu2qparc20kl1kt1': 179378, 'haa4bma15': 59942, 'hhhto4b2tauparc30d40': 300000, 'hhhto6bparc30d40': 300000, 'smjcasea': 59458, 'susygluglutobbhto2bparm1200': 29588, 'susygluglutobbhtobbparm120': 299996, 'susygluglutobbhtobbparm600': 30000, 'tthto2bparmh125': 300000, 'tthto2cparmh125': 300000, 'vbfhto2bparmh125': 299564, 'vbfhto2cparmh125': 299566, 'wtotauto3mu': 60002} [13s]
+  healthy signal efficiency gghsuepdecay: rate 0.01: 0.044, rate 0.001: 0.003, rate 0.0001: 0.000, rate 3e-05: 0.000
+  healthy signal efficiency glugluhto2bparmh125: rate 0.01: 0.986, rate 0.001: 0.819, rate 0.0001: 0.431, rate 3e-05: 0.189
+  healthy signal efficiency glugluhto2gparmh125: rate 0.01: 0.556, rate 0.001: 0.177, rate 0.0001: 0.047, rate 3e-05: 0.029
+  healthy signal efficiency glugluhto2gparmh90: rate 0.01: 0.403, rate 0.001: 0.110, rate 0.0001: 0.026, rate 3e-05: 0.017
+  healthy signal efficiency glugluhto2tauparmh125: rate 0.01: 0.421, rate 0.001: 0.145, rate 0.0001: 0.040, rate 3e-05: 0.012
+  healthy signal efficiency gluglutohhto2b2wtolnu2qparc20kl1kt1: rate 0.01: 0.867, rate 0.001: 0.583, rate 0.0001: 0.277, rate 3e-05: 0.109
+  healthy signal efficiency haa4bma15: rate 0.01: 0.215, rate 0.001: 0.054, rate 0.0001: 0.012, rate 3e-05: 0.004
+  healthy signal efficiency hhhto4b2tauparc30d40: rate 0.01: 0.953, rate 0.001: 0.766, rate 0.0001: 0.431, rate 3e-05: 0.194
+  healthy signal efficiency hhhto6bparc30d40: rate 0.01: 0.948, rate 0.001: 0.743, rate 0.0001: 0.396, rate 3e-05: 0.164
+  healthy signal efficiency smjcasea: rate 0.01: 0.398, rate 0.001: 0.106, rate 0.0001: 0.014, rate 3e-05: 0.003
+  healthy signal efficiency susygluglutobbhto2bparm1200: rate 0.01: 0.768, rate 0.001: 0.570, rate 0.0001: 0.367, rate 3e-05: 0.223
+  healthy signal efficiency susygluglutobbhtobbparm120: rate 0.01: 0.291, rate 0.001: 0.053, rate 0.0001: 0.006, rate 3e-05: 0.001
+  healthy signal efficiency susygluglutobbhtobbparm600: rate 0.01: 0.896, rate 0.001: 0.713, rate 0.0001: 0.401, rate 3e-05: 0.154
+  healthy signal efficiency tthto2bparmh125: rate 0.01: 0.965, rate 0.001: 0.799, rate 0.0001: 0.457, rate 3e-05: 0.197
+  healthy signal efficiency tthto2cparmh125: rate 0.01: 0.967, rate 0.001: 0.798, rate 0.0001: 0.454, rate 3e-05: 0.196
+  healthy signal efficiency vbfhto2bparmh125: rate 0.01: 0.615, rate 0.001: 0.258, rate 0.0001: 0.080, rate 3e-05: 0.027
+  healthy signal efficiency vbfhto2cparmh125: rate 0.01: 0.603, rate 0.001: 0.234, rate 0.0001: 0.068, rate 3e-05: 0.025
+  healthy signal efficiency wtotauto3mu: rate 0.01: 0.478, rate 0.001: 0.143, rate 0.0001: 0.014, rate 3e-05: 0.003
+  drop 0.05 done [23s]
+  drop 0.1 done [29s]
+  drop 0.15 done [34s]
+  drop 0.25 done [42s]
+  drop 0.4 done [52s]
+
+======================================================================================================================
+HARM MAP (signal = simulated, PROXY). rel = change relative to healthy. Harm criterion applies at rate 0.01: recalibrated eff drop >10% OR frozen bkg rate change >20%
+   rate  drop  signal       bkg rate frozen  rate chg eff healthy eff frozen eff frozen rel eff recal eff recal rel  harm?
+   0.01  0.05  gghsuepdecay          0.0082    -17.9%       0.044      0.034         -23.3%     0.042         -6.3%  harmless
+   0.01  0.05  glugluhto2bparmh125          0.0082    -17.9%       0.986      0.979          -0.7%     0.984         -0.2%  harmless
+   0.01  0.05  glugluhto2gparmh125          0.0082    -17.9%       0.556      0.511          -8.1%     0.553         -0.6%  harmless
+   0.01  0.05  glugluhto2gparmh90          0.0082    -17.9%       0.403      0.362         -10.2%     0.398         -1.1%  harmless
+   0.01  0.05  glugluhto2tauparmh125          0.0082    -17.9%       0.421      0.385          -8.5%     0.415         -1.3%  harmless
+   0.01  0.05  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0082    -17.9%       0.867      0.845          -2.6%     0.863         -0.5%  harmless
+   0.01  0.05  haa4bma15             0.0082    -17.9%       0.215      0.194          -9.4%     0.217         +1.1%  harmless
+   0.01  0.05  hhhto4b2tauparc30d40          0.0082    -17.9%       0.953      0.943          -1.1%     0.951         -0.2%  harmless
+   0.01  0.05  hhhto6bparc30d40          0.0082    -17.9%       0.948      0.937          -1.2%     0.947         -0.2%  harmless
+   0.01  0.05  smjcasea              0.0082    -17.9%       0.398      0.362          -9.0%     0.394         -1.2%  harmless
+   0.01  0.05  susygluglutobbhto2bparm1200          0.0082    -17.9%       0.768      0.747          -2.6%     0.765         -0.3%  harmless
+   0.01  0.05  susygluglutobbhtobbparm120          0.0082    -17.9%       0.291      0.257         -11.7%     0.288         -0.9%  harmless
+   0.01  0.05  susygluglutobbhtobbparm600          0.0082    -17.9%       0.896      0.883          -1.5%     0.894         -0.2%  harmless
+   0.01  0.05  tthto2bparmh125          0.0082    -17.9%       0.965      0.957          -0.9%     0.964         -0.1%  harmless
+   0.01  0.05  tthto2cparmh125          0.0082    -17.9%       0.967      0.958          -0.9%     0.965         -0.2%  harmless
+   0.01  0.05  vbfhto2bparmh125          0.0082    -17.9%       0.615      0.575          -6.5%     0.608         -1.1%  harmless
+   0.01  0.05  vbfhto2cparmh125          0.0082    -17.9%       0.603      0.561          -7.0%     0.596         -1.1%  harmless
+   0.01  0.05  wtotauto3mu           0.0082    -17.9%       0.478      0.452          -5.4%     0.479         +0.3%  harmless
+   0.01   0.1  gghsuepdecay          0.0069    -31.3%       0.044      0.026         -42.0%     0.038        -14.2%  HARMFUL (bandwidth+efficiency)
+   0.01   0.1  glugluhto2bparmh125          0.0069    -31.3%       0.986      0.970          -1.6%     0.982         -0.4%  HARMFUL (bandwidth)
+   0.01   0.1  glugluhto2gparmh125          0.0069    -31.3%       0.556      0.466         -16.3%     0.543         -2.4%  HARMFUL (bandwidth)
+   0.01   0.1  glugluhto2gparmh90          0.0069    -31.3%       0.403      0.322         -20.0%     0.387         -3.8%  HARMFUL (bandwidth)
+   0.01   0.1  glugluhto2tauparmh125          0.0069    -31.3%       0.421      0.349         -17.0%     0.405         -3.8%  HARMFUL (bandwidth)
+   0.01   0.1  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0069    -31.3%       0.867      0.820          -5.4%     0.856         -1.3%  HARMFUL (bandwidth)
+   0.01   0.1  haa4bma15             0.0069    -31.3%       0.215      0.177         -17.8%     0.218         +1.4%  HARMFUL (bandwidth)
+   0.01   0.1  hhhto4b2tauparc30d40          0.0069    -31.3%       0.953      0.930          -2.4%     0.948         -0.5%  HARMFUL (bandwidth)
+   0.01   0.1  hhhto6bparc30d40          0.0069    -31.3%       0.948      0.923          -2.7%     0.943         -0.6%  HARMFUL (bandwidth)
+   0.01   0.1  smjcasea              0.0069    -31.3%       0.398      0.329         -17.5%     0.384         -3.6%  HARMFUL (bandwidth)
+   0.01   0.1  susygluglutobbhto2bparm1200          0.0069    -31.3%       0.768      0.728          -5.1%     0.761         -0.9%  HARMFUL (bandwidth)
+   0.01   0.1  susygluglutobbhtobbparm120          0.0069    -31.3%       0.291      0.225         -22.6%     0.280         -3.7%  HARMFUL (bandwidth)
+   0.01   0.1  susygluglutobbhtobbparm600          0.0069    -31.3%       0.896      0.868          -3.2%     0.890         -0.7%  HARMFUL (bandwidth)
+   0.01   0.1  tthto2bparmh125          0.0069    -31.3%       0.965      0.947          -1.9%     0.961         -0.4%  HARMFUL (bandwidth)
+   0.01   0.1  tthto2cparmh125          0.0069    -31.3%       0.967      0.948          -2.0%     0.962         -0.5%  HARMFUL (bandwidth)
+   0.01   0.1  vbfhto2bparmh125          0.0069    -31.3%       0.615      0.534         -13.2%     0.596         -3.2%  HARMFUL (bandwidth)
+   0.01   0.1  vbfhto2cparmh125          0.0069    -31.3%       0.603      0.519         -13.9%     0.583         -3.3%  HARMFUL (bandwidth)
+   0.01   0.1  wtotauto3mu           0.0069    -31.3%       0.478      0.426         -10.8%     0.475         -0.4%  HARMFUL (bandwidth)
+   0.01  0.15  gghsuepdecay          0.0058    -41.7%       0.044      0.019         -56.5%     0.034        -23.5%  HARMFUL (bandwidth+efficiency)
+   0.01  0.15  glugluhto2bparmh125          0.0058    -41.7%       0.986      0.957          -2.9%     0.977         -0.9%  HARMFUL (bandwidth)
+   0.01  0.15  glugluhto2gparmh125          0.0058    -41.7%       0.556      0.420         -24.4%     0.528         -5.1%  HARMFUL (bandwidth)
+   0.01  0.15  glugluhto2gparmh90          0.0058    -41.7%       0.403      0.283         -29.7%     0.372         -7.6%  HARMFUL (bandwidth)
+   0.01  0.15  glugluhto2tauparmh125          0.0058    -41.7%       0.421      0.318         -24.6%     0.392         -6.9%  HARMFUL (bandwidth)
+   0.01  0.15  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0058    -41.7%       0.867      0.793          -8.5%     0.846         -2.4%  HARMFUL (bandwidth)
+   0.01  0.15  haa4bma15             0.0058    -41.7%       0.215      0.160         -25.3%     0.216         +0.7%  HARMFUL (bandwidth)
+   0.01  0.15  hhhto4b2tauparc30d40          0.0058    -41.7%       0.953      0.916          -3.9%     0.943         -1.0%  HARMFUL (bandwidth)
+   0.01  0.15  hhhto6bparc30d40          0.0058    -41.7%       0.948      0.907          -4.4%     0.938         -1.1%  HARMFUL (bandwidth)
+   0.01  0.15  smjcasea              0.0058    -41.7%       0.398      0.295         -25.8%     0.371         -6.9%  HARMFUL (bandwidth)
+   0.01  0.15  susygluglutobbhto2bparm1200          0.0058    -41.7%       0.768      0.707          -7.9%     0.753         -2.0%  HARMFUL (bandwidth)
+   0.01  0.15  susygluglutobbhtobbparm120          0.0058    -41.7%       0.291      0.196         -32.7%     0.269         -7.7%  HARMFUL (bandwidth)
+   0.01  0.15  susygluglutobbhtobbparm600          0.0058    -41.7%       0.896      0.850          -5.2%     0.883         -1.5%  HARMFUL (bandwidth)
+   0.01  0.15  tthto2bparmh125          0.0058    -41.7%       0.965      0.934          -3.3%     0.957         -0.9%  HARMFUL (bandwidth)
+   0.01  0.15  tthto2cparmh125          0.0058    -41.7%       0.967      0.935          -3.3%     0.958         -0.9%  HARMFUL (bandwidth)
+   0.01  0.15  vbfhto2bparmh125          0.0058    -41.7%       0.615      0.493         -19.8%     0.578         -6.0%  HARMFUL (bandwidth)
+   0.01  0.15  vbfhto2cparmh125          0.0058    -41.7%       0.603      0.475         -21.2%     0.565         -6.3%  HARMFUL (bandwidth)
+   0.01  0.15  wtotauto3mu           0.0058    -41.7%       0.478      0.401         -16.1%     0.471         -1.4%  HARMFUL (bandwidth)
+   0.01  0.25  gghsuepdecay          0.0046    -54.4%       0.044      0.011         -75.7%     0.023        -47.3%  HARMFUL (bandwidth+efficiency)
+   0.01  0.25  glugluhto2bparmh125          0.0046    -54.4%       0.986      0.918          -6.9%     0.959         -2.8%  HARMFUL (bandwidth)
+   0.01  0.25  glugluhto2gparmh125          0.0046    -54.4%       0.556      0.331         -40.6%     0.467        -16.1%  HARMFUL (bandwidth+efficiency)
+   0.01  0.25  glugluhto2gparmh90          0.0046    -54.4%       0.403      0.211         -47.6%     0.314        -22.1%  HARMFUL (bandwidth+efficiency)
+   0.01  0.25  glugluhto2tauparmh125          0.0046    -54.4%       0.421      0.255         -39.5%     0.344        -18.2%  HARMFUL (bandwidth+efficiency)
+   0.01  0.25  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0046    -54.4%       0.867      0.733         -15.5%     0.809         -6.7%  HARMFUL (bandwidth)
+   0.01  0.25  haa4bma15             0.0046    -54.4%       0.215      0.135         -37.1%     0.206         -4.1%  HARMFUL (bandwidth)
+   0.01  0.25  hhhto4b2tauparc30d40          0.0046    -54.4%       0.953      0.879          -7.8%     0.924         -3.1%  HARMFUL (bandwidth)
+   0.01  0.25  hhhto6bparc30d40          0.0046    -54.4%       0.948      0.866          -8.7%     0.916         -3.5%  HARMFUL (bandwidth)
+   0.01  0.25  smjcasea              0.0046    -54.4%       0.398      0.236         -40.7%     0.328        -17.7%  HARMFUL (bandwidth+efficiency)
+   0.01  0.25  susygluglutobbhto2bparm1200          0.0046    -54.4%       0.768      0.662         -13.7%     0.725         -5.6%  HARMFUL (bandwidth)
+   0.01  0.25  susygluglutobbhtobbparm120          0.0046    -54.4%       0.291      0.145         -50.2%     0.228        -21.7%  HARMFUL (bandwidth+efficiency)
+   0.01  0.25  susygluglutobbhtobbparm600          0.0046    -54.4%       0.896      0.811          -9.5%     0.859         -4.1%  HARMFUL (bandwidth)
+   0.01  0.25  tthto2bparmh125          0.0046    -54.4%       0.965      0.900          -6.8%     0.939         -2.7%  HARMFUL (bandwidth)
+   0.01  0.25  tthto2cparmh125          0.0046    -54.4%       0.967      0.899          -7.0%     0.940         -2.8%  HARMFUL (bandwidth)
+   0.01  0.25  vbfhto2bparmh125          0.0046    -54.4%       0.615      0.412         -33.1%     0.519        -15.6%  HARMFUL (bandwidth+efficiency)
+   0.01  0.25  vbfhto2cparmh125          0.0046    -54.4%       0.603      0.388         -35.6%     0.501        -16.8%  HARMFUL (bandwidth+efficiency)
+   0.01  0.25  wtotauto3mu           0.0046    -54.4%       0.478      0.356         -25.4%     0.446         -6.6%  HARMFUL (bandwidth)
+   0.01   0.4  gghsuepdecay          0.0044    -56.4%       0.044      0.005         -88.8%     0.009        -78.8%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  glugluhto2bparmh125          0.0044    -56.4%       0.986      0.820         -16.9%     0.867        -12.1%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  glugluhto2gparmh125          0.0044    -56.4%       0.556      0.206         -62.9%     0.277        -50.1%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  glugluhto2gparmh90          0.0044    -56.4%       0.403      0.124         -69.2%     0.170        -57.8%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  glugluhto2tauparmh125          0.0044    -56.4%       0.421      0.178         -57.7%     0.226        -46.4%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0044    -56.4%       0.867      0.630         -27.4%     0.687        -20.8%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  haa4bma15             0.0044    -56.4%       0.215      0.111         -48.1%     0.159        -26.0%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  hhhto4b2tauparc30d40          0.0044    -56.4%       0.953      0.797         -16.4%     0.841        -11.7%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  hhhto6bparc30d40          0.0044    -56.4%       0.948      0.780         -17.8%     0.827        -12.8%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  smjcasea              0.0044    -56.4%       0.398      0.173         -56.5%     0.224        -43.8%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  susygluglutobbhto2bparm1200          0.0044    -56.4%       0.768      0.596         -22.3%     0.637        -17.0%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  susygluglutobbhtobbparm120          0.0044    -56.4%       0.291      0.093         -67.9%     0.132        -54.7%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  susygluglutobbhtobbparm600          0.0044    -56.4%       0.896      0.731         -18.4%     0.772        -13.8%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  tthto2bparmh125          0.0044    -56.4%       0.965      0.821         -14.9%     0.863        -10.6%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  tthto2cparmh125          0.0044    -56.4%       0.967      0.816         -15.6%     0.859        -11.1%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  vbfhto2bparmh125          0.0044    -56.4%       0.615      0.300         -51.3%     0.362        -41.1%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  vbfhto2cparmh125          0.0044    -56.4%       0.603      0.269         -55.3%     0.334        -44.7%  HARMFUL (bandwidth+efficiency)
+   0.01   0.4  wtotauto3mu           0.0044    -56.4%       0.478      0.311         -34.9%     0.368        -22.9%  HARMFUL (bandwidth+efficiency)
+  0.001  0.05  gghsuepdecay          0.0008    -19.0%       0.003      0.002         -31.4%     0.002         -2.6%  
+  0.001  0.05  glugluhto2bparmh125          0.0008    -19.0%       0.819      0.786          -4.1%     0.816         -0.4%  
+  0.001  0.05  glugluhto2gparmh125          0.0008    -19.0%       0.177      0.154         -12.9%     0.174         -1.7%  
+  0.001  0.05  glugluhto2gparmh90          0.0008    -19.0%       0.110      0.094         -14.9%     0.108         -1.9%  
+  0.001  0.05  glugluhto2tauparmh125          0.0008    -19.0%       0.145      0.128         -11.3%     0.144         -0.6%  
+  0.001  0.05  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0008    -19.0%       0.583      0.552          -5.2%     0.583         +0.1%  
+  0.001  0.05  haa4bma15             0.0008    -19.0%       0.054      0.048         -10.7%     0.055         +2.2%  
+  0.001  0.05  hhhto4b2tauparc30d40          0.0008    -19.0%       0.766      0.738          -3.7%     0.766         -0.0%  
+  0.001  0.05  hhhto6bparc30d40          0.0008    -19.0%       0.743      0.714          -3.9%     0.743         -0.0%  
+  0.001  0.05  smjcasea              0.0008    -19.0%       0.106      0.091         -14.7%     0.107         +1.1%  
+  0.001  0.05  susygluglutobbhto2bparm1200          0.0008    -19.0%       0.570      0.552          -3.2%     0.569         -0.2%  
+  0.001  0.05  susygluglutobbhtobbparm120          0.0008    -19.0%       0.053      0.044         -15.3%     0.053         +1.6%  
+  0.001  0.05  susygluglutobbhtobbparm600          0.0008    -19.0%       0.713      0.687          -3.6%     0.711         -0.3%  
+  0.001  0.05  tthto2bparmh125          0.0008    -19.0%       0.799      0.772          -3.4%     0.799         -0.1%  
+  0.001  0.05  tthto2cparmh125          0.0008    -19.0%       0.798      0.771          -3.5%     0.797         -0.1%  
+  0.001  0.05  vbfhto2bparmh125          0.0008    -19.0%       0.258      0.234          -9.7%     0.258         -0.3%  
+  0.001  0.05  vbfhto2cparmh125          0.0008    -19.0%       0.234      0.209         -10.9%     0.233         -0.5%  
+  0.001  0.05  wtotauto3mu           0.0008    -19.0%       0.143      0.128         -10.9%     0.152         +6.5%  
+  0.001   0.1  gghsuepdecay          0.0006    -35.5%       0.003      0.001         -50.3%     0.002         -6.5%  
+  0.001   0.1  glugluhto2bparmh125          0.0006    -35.5%       0.819      0.748          -8.7%     0.811         -1.0%  
+  0.001   0.1  glugluhto2gparmh125          0.0006    -35.5%       0.177      0.133         -24.9%     0.171         -3.4%  
+  0.001   0.1  glugluhto2gparmh90          0.0006    -35.5%       0.110      0.079         -28.2%     0.105         -4.6%  
+  0.001   0.1  glugluhto2tauparmh125          0.0006    -35.5%       0.145      0.114         -21.2%     0.143         -1.6%  
+  0.001   0.1  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0006    -35.5%       0.583      0.521         -10.6%     0.582         -0.1%  
+  0.001   0.1  haa4bma15             0.0006    -35.5%       0.054      0.043         -20.6%     0.056         +4.1%  
+  0.001   0.1  hhhto4b2tauparc30d40          0.0006    -35.5%       0.766      0.708          -7.6%     0.764         -0.2%  
+  0.001   0.1  hhhto6bparc30d40          0.0006    -35.5%       0.743      0.682          -8.1%     0.741         -0.2%  
+  0.001   0.1  smjcasea              0.0006    -35.5%       0.106      0.077         -27.4%     0.108         +1.8%  
+  0.001   0.1  susygluglutobbhto2bparm1200          0.0006    -35.5%       0.570      0.532          -6.6%     0.567         -0.5%  
+  0.001   0.1  susygluglutobbhtobbparm120          0.0006    -35.5%       0.053      0.037         -29.2%     0.054         +2.6%  
+  0.001   0.1  susygluglutobbhtobbparm600          0.0006    -35.5%       0.713      0.661          -7.3%     0.708         -0.7%  
+  0.001   0.1  tthto2bparmh125          0.0006    -35.5%       0.799      0.742          -7.2%     0.797         -0.3%  
+  0.001   0.1  tthto2cparmh125          0.0006    -35.5%       0.798      0.740          -7.3%     0.795         -0.4%  
+  0.001   0.1  vbfhto2bparmh125          0.0006    -35.5%       0.258      0.209         -19.1%     0.256         -0.8%  
+  0.001   0.1  vbfhto2cparmh125          0.0006    -35.5%       0.234      0.186         -20.8%     0.231         -1.4%  
+  0.001   0.1  wtotauto3mu           0.0006    -35.5%       0.143      0.113         -20.9%     0.161        +12.8%  
+  0.001  0.15  gghsuepdecay          0.0005    -48.9%       0.003      0.001         -63.4%     0.002        -15.7%  
+  0.001  0.15  glugluhto2bparmh125          0.0005    -48.9%       0.819      0.707         -13.8%     0.801         -2.3%  
+  0.001  0.15  glugluhto2gparmh125          0.0005    -48.9%       0.177      0.113         -36.0%     0.164         -7.1%  
+  0.001  0.15  glugluhto2gparmh90          0.0005    -48.9%       0.110      0.066         -40.0%     0.100         -9.0%  
+  0.001  0.15  glugluhto2tauparmh125          0.0005    -48.9%       0.145      0.101         -30.4%     0.140         -3.7%  
+  0.001  0.15  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0005    -48.9%       0.583      0.490         -16.0%     0.576         -1.1%  
+  0.001  0.15  haa4bma15             0.0005    -48.9%       0.054      0.038         -30.3%     0.056         +4.6%  
+  0.001  0.15  hhhto4b2tauparc30d40          0.0005    -48.9%       0.766      0.676         -11.8%     0.758         -1.0%  
+  0.001  0.15  hhhto6bparc30d40          0.0005    -48.9%       0.743      0.648         -12.7%     0.736         -0.9%  
+  0.001  0.15  smjcasea              0.0005    -48.9%       0.106      0.065         -38.5%     0.106         +0.0%  
+  0.001  0.15  susygluglutobbhto2bparm1200          0.0005    -48.9%       0.570      0.512         -10.2%     0.563         -1.2%  
+  0.001  0.15  susygluglutobbhtobbparm120          0.0005    -48.9%       0.053      0.031         -40.5%     0.053         +1.3%  
+  0.001  0.15  susygluglutobbhtobbparm600          0.0005    -48.9%       0.713      0.630         -11.7%     0.702         -1.6%  
+  0.001  0.15  tthto2bparmh125          0.0005    -48.9%       0.799      0.709         -11.3%     0.790         -1.1%  
+  0.001  0.15  tthto2cparmh125          0.0005    -48.9%       0.798      0.706         -11.6%     0.788         -1.2%  
+  0.001  0.15  vbfhto2bparmh125          0.0005    -48.9%       0.258      0.186         -27.9%     0.251         -2.9%  
+  0.001  0.15  vbfhto2cparmh125          0.0005    -48.9%       0.234      0.163         -30.5%     0.225         -3.9%  
+  0.001  0.15  wtotauto3mu           0.0005    -48.9%       0.143      0.101         -29.3%     0.168        +17.2%  
+  0.001  0.25  gghsuepdecay          0.0003    -67.1%       0.003      0.001         -79.1%     0.002        -32.7%  
+  0.001  0.25  glugluhto2bparmh125          0.0003    -67.1%       0.819      0.613         -25.2%     0.767         -6.4%  
+  0.001  0.25  glugluhto2gparmh125          0.0003    -67.1%       0.177      0.081         -54.5%     0.145        -18.2%  
+  0.001  0.25  glugluhto2gparmh90          0.0003    -67.1%       0.110      0.046         -58.6%     0.087        -21.4%  
+  0.001  0.25  glugluhto2tauparmh125          0.0003    -67.1%       0.145      0.076         -47.6%     0.129        -11.2%  
+  0.001  0.25  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0003    -67.1%       0.583      0.424         -27.2%     0.554         -4.9%  
+  0.001  0.25  haa4bma15             0.0003    -67.1%       0.054      0.029         -45.4%     0.055         +2.7%  
+  0.001  0.25  hhhto4b2tauparc30d40          0.0003    -67.1%       0.766      0.604         -21.1%     0.737         -3.8%  
+  0.001  0.25  hhhto6bparc30d40          0.0003    -67.1%       0.743      0.574         -22.8%     0.714         -3.9%  
+  0.001  0.25  smjcasea              0.0003    -67.1%       0.106      0.047         -56.1%     0.100         -5.8%  
+  0.001  0.25  susygluglutobbhto2bparm1200          0.0003    -67.1%       0.570      0.464         -18.6%     0.549         -3.7%  
+  0.001  0.25  susygluglutobbhtobbparm120          0.0003    -67.1%       0.053      0.021         -59.7%     0.049         -6.2%  
+  0.001  0.25  susygluglutobbhtobbparm600          0.0003    -67.1%       0.713      0.560         -21.5%     0.679         -4.8%  
+  0.001  0.25  tthto2bparmh125          0.0003    -67.1%       0.799      0.634         -20.6%     0.767         -4.0%  
+  0.001  0.25  tthto2cparmh125          0.0003    -67.1%       0.798      0.629         -21.3%     0.764         -4.3%  
+  0.001  0.25  vbfhto2bparmh125          0.0003    -67.1%       0.258      0.145         -44.0%     0.231        -10.6%  
+  0.001  0.25  vbfhto2cparmh125          0.0003    -67.1%       0.234      0.123         -47.6%     0.205        -12.6%  
+  0.001  0.25  wtotauto3mu           0.0003    -67.1%       0.143      0.082         -42.8%     0.176        +23.2%  
+  0.001   0.4  gghsuepdecay          0.0002    -78.9%       0.003      0.000         -90.2%     0.001        -58.8%  
+  0.001   0.4  glugluhto2bparmh125          0.0002    -78.9%       0.819      0.456         -44.3%     0.660        -19.4%  
+  0.001   0.4  glugluhto2gparmh125          0.0002    -78.9%       0.177      0.049         -72.3%     0.097        -45.0%  
+  0.001   0.4  glugluhto2gparmh90          0.0002    -78.9%       0.110      0.028         -74.5%     0.057        -48.3%  
+  0.001   0.4  glugluhto2tauparmh125          0.0002    -78.9%       0.145      0.044         -69.4%     0.096        -34.0%  
+  0.001   0.4  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0002    -78.9%       0.583      0.329         -43.6%     0.481        -17.5%  
+  0.001   0.4  haa4bma15             0.0002    -78.9%       0.054      0.020         -62.2%     0.050         -7.7%  
+  0.001   0.4  hhhto4b2tauparc30d40          0.0002    -78.9%       0.766      0.483         -37.0%     0.658        -14.2%  
+  0.001   0.4  hhhto6bparc30d40          0.0002    -78.9%       0.743      0.448         -39.7%     0.631        -15.0%  
+  0.001   0.4  smjcasea              0.0002    -78.9%       0.106      0.030         -71.7%     0.082        -22.4%  
+  0.001   0.4  susygluglutobbhto2bparm1200          0.0002    -78.9%       0.570      0.385         -32.4%     0.497        -12.9%  
+  0.001   0.4  susygluglutobbhtobbparm120          0.0002    -78.9%       0.053      0.012         -77.6%     0.036        -30.5%  
+  0.001   0.4  susygluglutobbhtobbparm600          0.0002    -78.9%       0.713      0.431         -39.6%     0.604        -15.4%  
+  0.001   0.4  tthto2bparmh125          0.0002    -78.9%       0.799      0.504         -36.9%     0.683        -14.5%  
+  0.001   0.4  tthto2cparmh125          0.0002    -78.9%       0.798      0.494         -38.2%     0.675        -15.4%  
+  0.001   0.4  vbfhto2bparmh125          0.0002    -78.9%       0.258      0.092         -64.5%     0.176        -31.8%  
+  0.001   0.4  vbfhto2cparmh125          0.0002    -78.9%       0.234      0.075         -68.0%     0.149        -36.3%  
+  0.001   0.4  wtotauto3mu           0.0002    -78.9%       0.143      0.066         -53.7%     0.173        +20.9%  
+ 0.0001  0.05  gghsuepdecay          0.0001    -17.5%       0.000      0.000          -9.1%     0.000         +9.1%  
+ 0.0001  0.05  glugluhto2bparmh125          0.0001    -17.5%       0.431      0.396          -8.1%     0.430         -0.2%  
+ 0.0001  0.05  glugluhto2gparmh125          0.0001    -17.5%       0.047      0.042         -10.4%     0.047         -0.7%  
+ 0.0001  0.05  glugluhto2gparmh90          0.0001    -17.5%       0.026      0.024          -9.0%     0.026         -0.5%  
+ 0.0001  0.05  glugluhto2tauparmh125          0.0001    -17.5%       0.040      0.035         -12.5%     0.039         -0.7%  
+ 0.0001  0.05  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0001    -17.5%       0.277      0.257          -7.4%     0.280         +0.9%  
+ 0.0001  0.05  haa4bma15             0.0001    -17.5%       0.012      0.011         -12.5%     0.012         +0.3%  
+ 0.0001  0.05  hhhto4b2tauparc30d40          0.0001    -17.5%       0.431      0.402          -6.8%     0.433         +0.5%  
+ 0.0001  0.05  hhhto6bparc30d40          0.0001    -17.5%       0.396      0.367          -7.3%     0.398         +0.5%  
+ 0.0001  0.05  smjcasea              0.0001    -17.5%       0.014      0.011         -16.8%     0.014         +1.1%  
+ 0.0001  0.05  susygluglutobbhto2bparm1200          0.0001    -17.5%       0.367      0.349          -4.9%     0.367         +0.1%  
+ 0.0001  0.05  susygluglutobbhtobbparm120          0.0001    -17.5%       0.006      0.005         -17.8%     0.006         +3.0%  
+ 0.0001  0.05  susygluglutobbhtobbparm600          0.0001    -17.5%       0.401      0.366          -8.7%     0.400         -0.2%  
+ 0.0001  0.05  tthto2bparmh125          0.0001    -17.5%       0.457      0.427          -6.7%     0.459         +0.4%  
+ 0.0001  0.05  tthto2cparmh125          0.0001    -17.5%       0.454      0.423          -7.0%     0.456         +0.2%  
+ 0.0001  0.05  vbfhto2bparmh125          0.0001    -17.5%       0.080      0.071         -11.3%     0.080         +0.2%  
+ 0.0001  0.05  vbfhto2cparmh125          0.0001    -17.5%       0.068      0.060         -11.4%     0.068         -0.3%  
+ 0.0001  0.05  wtotauto3mu           0.0001    -17.5%       0.014      0.012         -14.2%     0.015         +8.0%  
+ 0.0001   0.1  gghsuepdecay          0.0001    -32.6%       0.000      0.000          -9.1%     0.000         +9.1%  
+ 0.0001   0.1  glugluhto2bparmh125          0.0001    -32.6%       0.431      0.362         -16.0%     0.431         +0.0%  
+ 0.0001   0.1  glugluhto2gparmh125          0.0001    -32.6%       0.047      0.038         -18.6%     0.047         -1.3%  
+ 0.0001   0.1  glugluhto2gparmh90          0.0001    -32.6%       0.026      0.022         -16.0%     0.026         -0.6%  
+ 0.0001   0.1  glugluhto2tauparmh125          0.0001    -32.6%       0.040      0.030         -23.6%     0.039         -1.4%  
+ 0.0001   0.1  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0001    -32.6%       0.277      0.236         -15.0%     0.283         +2.0%  
+ 0.0001   0.1  haa4bma15             0.0001    -32.6%       0.012      0.010         -22.6%     0.013         +2.1%  
+ 0.0001   0.1  hhhto4b2tauparc30d40          0.0001    -32.6%       0.431      0.374         -13.4%     0.436         +1.2%  
+ 0.0001   0.1  hhhto6bparc30d40          0.0001    -32.6%       0.396      0.338         -14.7%     0.401         +1.3%  
+ 0.0001   0.1  smjcasea              0.0001    -32.6%       0.014      0.009         -31.5%     0.014         +4.1%  
+ 0.0001   0.1  susygluglutobbhto2bparm1200          0.0001    -32.6%       0.367      0.330         -10.1%     0.368         +0.3%  
+ 0.0001   0.1  susygluglutobbhtobbparm120          0.0001    -32.6%       0.006      0.004         -34.1%     0.006         +6.7%  
+ 0.0001   0.1  susygluglutobbhtobbparm600          0.0001    -32.6%       0.401      0.332         -17.1%     0.400         -0.1%  
+ 0.0001   0.1  tthto2bparmh125          0.0001    -32.6%       0.457      0.395         -13.7%     0.462         +1.0%  
+ 0.0001   0.1  tthto2cparmh125          0.0001    -32.6%       0.454      0.391         -14.0%     0.457         +0.7%  
+ 0.0001   0.1  vbfhto2bparmh125          0.0001    -32.6%       0.080      0.062         -21.7%     0.080         +0.7%  
+ 0.0001   0.1  vbfhto2cparmh125          0.0001    -32.6%       0.068      0.053         -22.3%     0.068         -0.0%  
+ 0.0001   0.1  wtotauto3mu           0.0001    -32.6%       0.014      0.010         -26.0%     0.017        +20.3%  
+ 0.0001  0.15  gghsuepdecay          0.0001    -43.6%       0.000      0.000         -36.4%     0.000         +9.1%  
+ 0.0001  0.15  glugluhto2bparmh125          0.0001    -43.6%       0.431      0.330         -23.4%     0.430         -0.2%  
+ 0.0001  0.15  glugluhto2gparmh125          0.0001    -43.6%       0.047      0.035         -24.7%     0.046         -2.0%  
+ 0.0001  0.15  glugluhto2gparmh90          0.0001    -43.6%       0.026      0.020         -21.7%     0.026         -1.2%  
+ 0.0001  0.15  glugluhto2tauparmh125          0.0001    -43.6%       0.040      0.026         -34.6%     0.039         -1.2%  
+ 0.0001  0.15  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0001    -43.6%       0.277      0.215         -22.5%     0.286         +3.1%  
+ 0.0001  0.15  haa4bma15             0.0001    -43.6%       0.012      0.008         -33.3%     0.013         +5.1%  
+ 0.0001  0.15  hhhto4b2tauparc30d40          0.0001    -43.6%       0.431      0.345         -20.0%     0.438         +1.6%  
+ 0.0001  0.15  hhhto6bparc30d40          0.0001    -43.6%       0.396      0.309         -21.9%     0.403         +1.8%  
+ 0.0001  0.15  smjcasea              0.0001    -43.6%       0.014      0.008         -42.4%     0.015         +7.8%  
+ 0.0001  0.15  susygluglutobbhto2bparm1200          0.0001    -43.6%       0.367      0.311         -15.1%     0.368         +0.3%  
+ 0.0001  0.15  susygluglutobbhtobbparm120          0.0001    -43.6%       0.006      0.003         -45.8%     0.006         +8.5%  
+ 0.0001  0.15  susygluglutobbhtobbparm600          0.0001    -43.6%       0.401      0.300         -25.2%     0.400         -0.2%  
+ 0.0001  0.15  tthto2bparmh125          0.0001    -43.6%       0.457      0.363         -20.6%     0.464         +1.4%  
+ 0.0001  0.15  tthto2cparmh125          0.0001    -43.6%       0.454      0.358         -21.1%     0.459         +0.9%  
+ 0.0001  0.15  vbfhto2bparmh125          0.0001    -43.6%       0.080      0.055         -30.8%     0.080         +0.8%  
+ 0.0001  0.15  vbfhto2cparmh125          0.0001    -43.6%       0.068      0.047         -31.5%     0.068         -0.5%  
+ 0.0001  0.15  wtotauto3mu           0.0001    -43.6%       0.014      0.009         -34.6%     0.019        +35.7%  
+ 0.0001  0.25  gghsuepdecay          0.0000    -59.3%       0.000      0.000         -54.5%     0.000         +9.1%  
+ 0.0001  0.25  glugluhto2bparmh125          0.0000    -59.3%       0.431      0.270         -37.2%     0.420         -2.4%  
+ 0.0001  0.25  glugluhto2gparmh125          0.0000    -59.3%       0.047      0.032         -32.1%     0.044         -5.9%  
+ 0.0001  0.25  glugluhto2gparmh90          0.0000    -59.3%       0.026      0.018         -29.4%     0.025         -3.9%  
+ 0.0001  0.25  glugluhto2tauparmh125          0.0000    -59.3%       0.040      0.019         -52.7%     0.038         -4.6%  
+ 0.0001  0.25  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0000    -59.3%       0.277      0.175         -37.0%     0.287         +3.3%  
+ 0.0001  0.25  haa4bma15             0.0000    -59.3%       0.012      0.006         -49.7%     0.013         +7.7%  
+ 0.0001  0.25  hhhto4b2tauparc30d40          0.0000    -59.3%       0.431      0.289         -32.9%     0.437         +1.2%  
+ 0.0001  0.25  hhhto6bparc30d40          0.0000    -59.3%       0.396      0.254         -35.9%     0.401         +1.3%  
+ 0.0001  0.25  smjcasea              0.0000    -59.3%       0.014      0.006         -57.8%     0.016        +18.9%  
+ 0.0001  0.25  susygluglutobbhto2bparm1200          0.0000    -59.3%       0.367      0.278         -24.2%     0.363         -1.0%  
+ 0.0001  0.25  susygluglutobbhtobbparm120          0.0000    -59.3%       0.006      0.002         -66.2%     0.007        +12.9%  
+ 0.0001  0.25  susygluglutobbhtobbparm600          0.0000    -59.3%       0.401      0.241         -39.8%     0.393         -1.9%  
+ 0.0001  0.25  tthto2bparmh125          0.0000    -59.3%       0.457      0.301         -34.2%     0.460         +0.7%  
+ 0.0001  0.25  tthto2cparmh125          0.0000    -59.3%       0.454      0.296         -34.8%     0.453         -0.3%  
+ 0.0001  0.25  vbfhto2bparmh125          0.0000    -59.3%       0.080      0.042         -46.7%     0.078         -1.6%  
+ 0.0001  0.25  vbfhto2cparmh125          0.0000    -59.3%       0.068      0.036         -47.0%     0.066         -3.8%  
+ 0.0001  0.25  wtotauto3mu           0.0000    -59.3%       0.014      0.007         -49.9%     0.025        +81.6%  
+ 0.0001   0.4  gghsuepdecay          0.0000    -69.4%       0.000      0.000         -81.8%     0.000         +0.0%  
+ 0.0001   0.4  glugluhto2bparmh125          0.0000    -69.4%       0.431      0.194         -55.0%     0.368        -14.7%  
+ 0.0001   0.4  glugluhto2gparmh125          0.0000    -69.4%       0.047      0.030         -37.1%     0.039        -17.3%  
+ 0.0001   0.4  glugluhto2gparmh90          0.0000    -69.4%       0.026      0.017         -34.1%     0.023        -13.8%  
+ 0.0001   0.4  glugluhto2tauparmh125          0.0000    -69.4%       0.040      0.012         -69.6%     0.030        -24.1%  
+ 0.0001   0.4  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0000    -69.4%       0.277      0.119         -57.1%     0.263         -5.0%  
+ 0.0001   0.4  haa4bma15             0.0000    -69.4%       0.012      0.004         -67.1%     0.013         +3.6%  
+ 0.0001   0.4  hhhto4b2tauparc30d40          0.0000    -69.4%       0.431      0.212         -50.8%     0.400         -7.2%  
+ 0.0001   0.4  hhhto6bparc30d40          0.0000    -69.4%       0.396      0.181         -54.4%     0.363         -8.4%  
+ 0.0001   0.4  smjcasea              0.0000    -69.4%       0.014      0.004         -72.6%     0.017        +26.6%  
+ 0.0001   0.4  susygluglutobbhto2bparm1200          0.0000    -69.4%       0.367      0.228         -37.8%     0.336         -8.4%  
+ 0.0001   0.4  susygluglutobbhtobbparm120          0.0000    -69.4%       0.006      0.001         -83.4%     0.006         +6.3%  
+ 0.0001   0.4  susygluglutobbhtobbparm600          0.0000    -69.4%       0.401      0.164         -58.9%     0.346        -13.5%  
+ 0.0001   0.4  tthto2bparmh125          0.0000    -69.4%       0.457      0.216         -52.7%     0.417         -8.8%  
+ 0.0001   0.4  tthto2cparmh125          0.0000    -69.4%       0.454      0.212         -53.4%     0.407        -10.4%  
+ 0.0001   0.4  vbfhto2bparmh125          0.0000    -69.4%       0.080      0.028         -64.7%     0.066        -16.8%  
+ 0.0001   0.4  vbfhto2cparmh125          0.0000    -69.4%       0.068      0.025         -62.8%     0.054        -20.9%  
+ 0.0001   0.4  wtotauto3mu           0.0000    -69.4%       0.014      0.005         -64.3%     0.036       +160.3%  
+  3e-05  0.05  gghsuepdecay          0.0000     -2.9%       0.000      0.000          +0.0%     0.000         +0.0%  
+  3e-05  0.05  glugluhto2bparmh125          0.0000     -2.9%       0.189      0.175          -7.1%     0.190         +0.7%  
+  3e-05  0.05  glugluhto2gparmh125          0.0000     -2.9%       0.029      0.029          -0.8%     0.029         +0.1%  
+  3e-05  0.05  glugluhto2gparmh90          0.0000     -2.9%       0.017      0.017          -1.0%     0.017         +0.1%  
+  3e-05  0.05  glugluhto2tauparmh125          0.0000     -2.9%       0.012      0.011          -8.7%     0.012         -1.4%  
+  3e-05  0.05  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0000     -2.9%       0.109      0.098          -9.4%     0.110         +1.0%  
+  3e-05  0.05  haa4bma15             0.0000     -2.9%       0.004      0.004          -4.5%     0.004         +0.9%  
+  3e-05  0.05  hhhto4b2tauparc30d40          0.0000     -2.9%       0.194      0.181          -6.9%     0.196         +1.0%  
+  3e-05  0.05  hhhto6bparc30d40          0.0000     -2.9%       0.164      0.152          -7.4%     0.166         +1.2%  
+  3e-05  0.05  smjcasea              0.0000     -2.9%       0.003      0.003          -7.4%     0.003         +0.0%  
+  3e-05  0.05  susygluglutobbhto2bparm1200          0.0000     -2.9%       0.223      0.213          -4.5%     0.224         +0.3%  
+  3e-05  0.05  susygluglutobbhtobbparm120          0.0000     -2.9%       0.001      0.001         -12.8%     0.001         +2.9%  
+  3e-05  0.05  susygluglutobbhtobbparm600          0.0000     -2.9%       0.154      0.142          -8.1%     0.155         +0.8%  
+  3e-05  0.05  tthto2bparmh125          0.0000     -2.9%       0.197      0.181          -8.0%     0.199         +1.1%  
+  3e-05  0.05  tthto2cparmh125          0.0000     -2.9%       0.196      0.181          -7.9%     0.198         +1.0%  
+  3e-05  0.05  vbfhto2bparmh125          0.0000     -2.9%       0.027      0.025          -7.0%     0.027         +0.9%  
+  3e-05  0.05  vbfhto2cparmh125          0.0000     -2.9%       0.025      0.023          -5.7%     0.025         +0.7%  
+  3e-05  0.05  wtotauto3mu           0.0000     -2.9%       0.003      0.003          -9.5%     0.003         +0.6%  
+  3e-05   0.1  gghsuepdecay          0.0000     -5.8%       0.000      0.000          +0.0%     0.000         +0.0%  
+  3e-05   0.1  glugluhto2bparmh125          0.0000     -5.8%       0.189      0.163         -13.5%     0.192         +1.5%  
+  3e-05   0.1  glugluhto2gparmh125          0.0000     -5.8%       0.029      0.029          -1.4%     0.029         +0.2%  
+  3e-05   0.1  glugluhto2gparmh90          0.0000     -5.8%       0.017      0.017          -1.7%     0.017         +0.2%  
+  3e-05   0.1  glugluhto2tauparmh125          0.0000     -5.8%       0.012      0.010         -15.7%     0.012         -0.7%  
+  3e-05   0.1  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0000     -5.8%       0.109      0.089         -18.3%     0.111         +2.5%  
+  3e-05   0.1  haa4bma15             0.0000     -5.8%       0.004      0.003         -12.2%     0.004         +2.3%  
+  3e-05   0.1  hhhto4b2tauparc30d40          0.0000     -5.8%       0.194      0.168         -13.6%     0.199         +2.4%  
+  3e-05   0.1  hhhto6bparc30d40          0.0000     -5.8%       0.164      0.140         -14.5%     0.169         +2.8%  
+  3e-05   0.1  smjcasea              0.0000     -5.8%       0.003      0.003         -14.3%     0.003         -0.5%  
+  3e-05   0.1  susygluglutobbhto2bparm1200          0.0000     -5.8%       0.223      0.203          -8.9%     0.225         +0.8%  
+  3e-05   0.1  susygluglutobbhtobbparm120          0.0000     -5.8%       0.001      0.001         -26.9%     0.001         +5.0%  
+  3e-05   0.1  susygluglutobbhtobbparm600          0.0000     -5.8%       0.154      0.130         -15.9%     0.157         +2.0%  
+  3e-05   0.1  tthto2bparmh125          0.0000     -5.8%       0.197      0.166         -15.5%     0.202         +2.5%  
+  3e-05   0.1  tthto2cparmh125          0.0000     -5.8%       0.196      0.166         -15.4%     0.201         +2.3%  
+  3e-05   0.1  vbfhto2bparmh125          0.0000     -5.8%       0.027      0.023         -13.5%     0.027         +2.2%  
+  3e-05   0.1  vbfhto2cparmh125          0.0000     -5.8%       0.025      0.022         -11.0%     0.025         +1.6%  
+  3e-05   0.1  wtotauto3mu           0.0000     -5.8%       0.003      0.002         -23.1%     0.003         +4.7%  
+  3e-05  0.15  gghsuepdecay          0.0000     -7.0%       0.000      0.000          +0.0%     0.000         +0.0%  
+  3e-05  0.15  glugluhto2bparmh125          0.0000     -7.0%       0.189      0.152         -19.2%     0.194         +2.9%  
+  3e-05  0.15  glugluhto2gparmh125          0.0000     -7.0%       0.029      0.029          -1.8%     0.029         +0.4%  
+  3e-05  0.15  glugluhto2gparmh90          0.0000     -7.0%       0.017      0.017          -2.0%     0.017         +0.4%  
+  3e-05  0.15  glugluhto2tauparmh125          0.0000     -7.0%       0.012      0.009         -22.5%     0.012         -0.7%  
+  3e-05  0.15  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0000     -7.0%       0.109      0.079         -26.8%     0.114         +4.8%  
+  3e-05  0.15  haa4bma15             0.0000     -7.0%       0.004      0.003         -17.2%     0.004         +4.5%  
+  3e-05  0.15  hhhto4b2tauparc30d40          0.0000     -7.0%       0.194      0.156         -19.9%     0.203         +4.5%  
+  3e-05  0.15  hhhto6bparc30d40          0.0000     -7.0%       0.164      0.130         -21.1%     0.173         +5.1%  
+  3e-05  0.15  smjcasea              0.0000     -7.0%       0.003      0.003         -21.7%     0.003         -1.0%  
+  3e-05  0.15  susygluglutobbhto2bparm1200          0.0000     -7.0%       0.223      0.195         -12.8%     0.227         +1.7%  
+  3e-05  0.15  susygluglutobbhtobbparm120          0.0000     -7.0%       0.001      0.000         -39.3%     0.001        +11.6%  
+  3e-05  0.15  susygluglutobbhtobbparm600          0.0000     -7.0%       0.154      0.119         -23.0%     0.160         +4.2%  
+  3e-05  0.15  tthto2bparmh125          0.0000     -7.0%       0.197      0.152         -23.0%     0.206         +4.8%  
+  3e-05  0.15  tthto2cparmh125          0.0000     -7.0%       0.196      0.153         -22.2%     0.205         +4.2%  
+  3e-05  0.15  vbfhto2bparmh125          0.0000     -7.0%       0.027      0.022         -18.8%     0.028         +4.2%  
+  3e-05  0.15  vbfhto2cparmh125          0.0000     -7.0%       0.025      0.021         -15.7%     0.025         +3.0%  
+  3e-05  0.15  wtotauto3mu           0.0000     -7.0%       0.003      0.002         -33.7%     0.003         +5.9%  
+  3e-05  0.25  gghsuepdecay          0.0000     -9.6%       0.000      0.000          +0.0%     0.000         +0.0%  
+  3e-05  0.25  glugluhto2bparmh125          0.0000     -9.6%       0.189      0.135         -28.7%     0.194         +3.0%  
+  3e-05  0.25  glugluhto2gparmh125          0.0000     -9.6%       0.029      0.029          -2.2%     0.029         +0.7%  
+  3e-05  0.25  glugluhto2gparmh90          0.0000     -9.6%       0.017      0.017          -2.4%     0.017         +0.7%  
+  3e-05  0.25  glugluhto2tauparmh125          0.0000     -9.6%       0.012      0.008         -33.0%     0.012         +0.5%  
+  3e-05  0.25  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0000     -9.6%       0.109      0.062         -42.9%     0.115         +6.1%  
+  3e-05  0.25  haa4bma15             0.0000     -9.6%       0.004      0.003         -31.2%     0.004         +7.7%  
+  3e-05  0.25  hhhto4b2tauparc30d40          0.0000     -9.6%       0.194      0.133         -31.5%     0.206         +6.1%  
+  3e-05  0.25  hhhto6bparc30d40          0.0000     -9.6%       0.164      0.111         -32.3%     0.175         +6.5%  
+  3e-05  0.25  smjcasea              0.0000     -9.6%       0.003      0.002         -38.9%     0.003         -0.5%  
+  3e-05  0.25  susygluglutobbhto2bparm1200          0.0000     -9.6%       0.223      0.178         -20.0%     0.227         +1.9%  
+  3e-05  0.25  susygluglutobbhtobbparm120          0.0000     -9.6%       0.001      0.000         -51.7%     0.001        +12.8%  
+  3e-05  0.25  susygluglutobbhtobbparm600          0.0000     -9.6%       0.154      0.101         -34.6%     0.162         +5.5%  
+  3e-05  0.25  tthto2bparmh125          0.0000     -9.6%       0.197      0.126         -36.0%     0.209         +6.2%  
+  3e-05  0.25  tthto2cparmh125          0.0000     -9.6%       0.196      0.128         -34.8%     0.207         +5.5%  
+  3e-05  0.25  vbfhto2bparmh125          0.0000     -9.6%       0.027      0.019         -27.9%     0.028         +5.0%  
+  3e-05  0.25  vbfhto2cparmh125          0.0000     -9.6%       0.025      0.019         -22.5%     0.025         +3.8%  
+  3e-05  0.25  wtotauto3mu           0.0000     -9.6%       0.003      0.001         -50.9%     0.003        +13.0%  
+  3e-05   0.4  gghsuepdecay          0.0000    -10.3%       0.000      0.000          +0.0%     0.000         +0.0%  
+  3e-05   0.4  glugluhto2bparmh125          0.0000    -10.3%       0.189      0.117         -37.8%     0.190         +0.6%  
+  3e-05   0.4  glugluhto2gparmh125          0.0000    -10.3%       0.029      0.028          -2.6%     0.030         +1.0%  
+  3e-05   0.4  glugluhto2gparmh90          0.0000    -10.3%       0.017      0.017          -2.7%     0.017         +0.8%  
+  3e-05   0.4  glugluhto2tauparmh125          0.0000    -10.3%       0.012      0.006         -45.9%     0.012         -3.5%  
+  3e-05   0.4  gluglutohhto2b2wtolnu2qparc20kl1kt1          0.0000    -10.3%       0.109      0.041         -62.6%     0.115         +6.2%  
+  3e-05   0.4  haa4bma15             0.0000    -10.3%       0.004      0.002         -40.3%     0.004         +8.1%  
+  3e-05   0.4  hhhto4b2tauparc30d40          0.0000    -10.3%       0.194      0.106         -45.7%     0.207         +6.7%  
+  3e-05   0.4  hhhto6bparc30d40          0.0000    -10.3%       0.164      0.093         -43.6%     0.176         +7.1%  
+  3e-05   0.4  smjcasea              0.0000    -10.3%       0.003      0.002         -53.2%     0.004         +4.9%  
+  3e-05   0.4  susygluglutobbhto2bparm1200          0.0000    -10.3%       0.223      0.163         -26.7%     0.225         +0.9%  
+  3e-05   0.4  susygluglutobbhtobbparm120          0.0000    -10.3%       0.001      0.000         -66.5%     0.001        +14.5%  
+  3e-05   0.4  susygluglutobbhtobbparm600          0.0000    -10.3%       0.154      0.084         -45.6%     0.161         +4.5%  
+  3e-05   0.4  tthto2bparmh125          0.0000    -10.3%       0.197      0.095         -51.6%     0.211         +6.8%  
+  3e-05   0.4  tthto2cparmh125          0.0000    -10.3%       0.196      0.099         -49.7%     0.207         +5.3%  
+  3e-05   0.4  vbfhto2bparmh125          0.0000    -10.3%       0.027      0.017         -35.8%     0.027         +2.8%  
+  3e-05   0.4  vbfhto2cparmh125          0.0000    -10.3%       0.025      0.018         -27.2%     0.025         +1.3%  
+  3e-05   0.4  wtotauto3mu           0.0000    -10.3%       0.003      0.001         -75.1%     0.005        +60.9%  
+
+wrote results/conf_harm_lowrate/s7/harm_map.json

@@ -1,0 +1,147 @@
+
+=== SingleNeutrino_E-10-gun / valid ===
+Resolving snapshot (pattern: data/SingleNeutrino_E-10-gun/valid-*) ...
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  2.70s/it]Fetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  2.70s/it]
+  Found 2 shard(s).
+  shard 1/2 done (valid-00000-of-00002.parquet), running total rows=936478, elapsed=1.5s
+  shard 2/2 done (valid-00001-of-00002.parquet), running total rows=1200002, elapsed=1.7s
+  Saved data/real_cache/conf_singleneutrino_valid.npz: 1200002 rows, 116.7 MB
+
+=== SingleNeutrino_E-10-gun / test ===
+Resolving snapshot (pattern: data/SingleNeutrino_E-10-gun/test-*) ...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:06<00:00,  6.14s/it]Fetching 1 files: 100%|██████████| 1/1 [00:06<00:00,  6.14s/it]
+  Found 1 shard(s).
+  shard 1/1 done (test-00000-of-00001.parquet), running total rows=799998, elapsed=0.8s
+  Saved data/real_cache/conf_singleneutrino_test.npz: 799998 rows, 77.8 MB
+
+=== GluGluHTo2B_Par-MH-125 / valid ===
+Resolving snapshot (pattern: data/GluGluHTo2B_Par-MH-125/valid-*) ...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:04<00:00,  4.02s/it]Fetching 1 files: 100%|██████████| 1/1 [00:04<00:00,  4.02s/it]
+  Found 1 shard(s).
+  shard 1/1 done (valid-00000-of-00001.parquet), running total rows=293231, elapsed=0.3s
+  Saved data/real_cache/conf_glugluhto2bparmh125_valid.npz: 293231 rows, 28.5 MB
+
+=== GluGluHto2G_Par-MH-125 / valid ===
+Resolving snapshot (pattern: data/GluGluHto2G_Par-MH-125/valid-*) ...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:05<00:00,  5.85s/it]Fetching 1 files: 100%|██████████| 1/1 [00:05<00:00,  5.85s/it]
+  Found 1 shard(s).
+  shard 1/1 done (valid-00000-of-00001.parquet), running total rows=598666, elapsed=0.7s
+  Saved data/real_cache/conf_glugluhto2gparmh125_valid.npz: 598666 rows, 58.2 MB
+
+=== GluGluHto2G_Par-MH-90 / valid ===
+Resolving snapshot (pattern: data/GluGluHto2G_Par-MH-90/valid-*) ...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:04<00:00,  4.89s/it]Fetching 1 files: 100%|██████████| 1/1 [00:04<00:00,  4.89s/it]
+  Found 1 shard(s).
+  shard 1/1 done (valid-00000-of-00001.parquet), running total rows=443336, elapsed=0.4s
+  Saved data/real_cache/conf_glugluhto2gparmh90_valid.npz: 443336 rows, 43.1 MB
+
+=== GluGluHto2Tau_Par-MH-125 / valid ===
+Resolving snapshot (pattern: data/GluGluHto2Tau_Par-MH-125/valid-*) ...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:02<00:00,  2.13s/it]Fetching 1 files: 100%|██████████| 1/1 [00:02<00:00,  2.13s/it]
+  Found 1 shard(s).
+  shard 1/1 done (valid-00000-of-00001.parquet), running total rows=35706, elapsed=0.0s
+  Saved data/real_cache/conf_glugluhto2tauparmh125_valid.npz: 35706 rows, 3.5 MB
+
+=== GluGlutoHHto2B2WtoLNu2Q_Par-c2-0-kl-1-kt-1 / valid ===
+Resolving snapshot (pattern: data/GluGlutoHHto2B2WtoLNu2Q_Par-c2-0-kl-1-kt-1/valid-*) ...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:03<00:00,  3.00s/it]Fetching 1 files: 100%|██████████| 1/1 [00:03<00:00,  3.00s/it]
+  Found 1 shard(s).
+  shard 1/1 done (valid-00000-of-00001.parquet), running total rows=179378, elapsed=0.2s
+  Saved data/real_cache/conf_gluglutohhto2b2wtolnu2qparc20kl1kt1_valid.npz: 179378 rows, 17.4 MB
+
+=== HHHto4B2Tau_Par-c3-0-d4-0 / valid ===
+Resolving snapshot (pattern: data/HHHto4B2Tau_Par-c3-0-d4-0/valid-*) ...
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:07<00:07,  7.91s/it]Fetching 2 files: 100%|██████████| 2/2 [00:09<00:00,  4.73s/it]Fetching 2 files: 100%|██████████| 2/2 [00:09<00:00,  4.73s/it]
+  Found 2 shard(s).
+  shard 1/2 done (valid-00000-of-00002.parquet), running total rows=815692, elapsed=1.3s
+  shard 2/2 done (valid-00001-of-00002.parquet), running total rows=1200063, elapsed=1.7s
+  Saved data/real_cache/conf_hhhto4b2tauparc30d40_valid.npz: 1200063 rows, 116.7 MB
+
+=== HHHto6B_Par-c3-0-d4-0 / valid ===
+Resolving snapshot (pattern: data/HHHto6B_Par-c3-0-d4-0/valid-*) ...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:05<00:00,  5.20s/it]Fetching 1 files: 100%|██████████| 1/1 [00:05<00:00,  5.20s/it]
+  Found 1 shard(s).
+  shard 1/1 done (valid-00000-of-00001.parquet), running total rows=383502, elapsed=0.4s
+  Saved data/real_cache/conf_hhhto6bparc30d40_valid.npz: 383502 rows, 37.3 MB
+
+=== SUSYGluGluToBBHTo2B_Par-M-1200 / valid ===
+Resolving snapshot (pattern: data/SUSYGluGluToBBHTo2B_Par-M-1200/valid-*) ...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:02<00:00,  2.23s/it]Fetching 1 files: 100%|██████████| 1/1 [00:02<00:00,  2.23s/it]
+  Found 1 shard(s).
+  shard 1/1 done (valid-00000-of-00001.parquet), running total rows=29588, elapsed=0.1s
+  Saved data/real_cache/conf_susygluglutobbhto2bparm1200_valid.npz: 29588 rows, 2.9 MB
+
+=== SUSYGluGluToBBHToBB_Par-M-120 / valid ===
+Resolving snapshot (pattern: data/SUSYGluGluToBBHToBB_Par-M-120/valid-*) ...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:03<00:00,  3.92s/it]Fetching 1 files: 100%|██████████| 1/1 [00:03<00:00,  3.92s/it]
+  Found 1 shard(s).
+  shard 1/1 done (valid-00000-of-00001.parquet), running total rows=299996, elapsed=0.4s
+  Saved data/real_cache/conf_susygluglutobbhtobbparm120_valid.npz: 299996 rows, 29.2 MB
+
+=== SUSYGluGluToBBHToBB_Par-M-600 / valid ===
+Resolving snapshot (pattern: data/SUSYGluGluToBBHToBB_Par-M-600/valid-*) ...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:01<00:00,  1.76s/it]Fetching 1 files: 100%|██████████| 1/1 [00:01<00:00,  1.76s/it]
+  Found 1 shard(s).
+  shard 1/1 done (valid-00000-of-00001.parquet), running total rows=30000, elapsed=0.0s
+  Saved data/real_cache/conf_susygluglutobbhtobbparm600_valid.npz: 30000 rows, 2.9 MB
+
+=== TTHTo2C_Par-MH-125 / valid ===
+Resolving snapshot (pattern: data/TTHTo2C_Par-MH-125/valid-*) ...
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:08<00:08,  8.84s/it]Fetching 2 files: 100%|██████████| 2/2 [00:09<00:00,  4.72s/it]Fetching 2 files: 100%|██████████| 2/2 [00:09<00:00,  4.72s/it]
+  Found 2 shard(s).
+  shard 1/2 done (valid-00000-of-00002.parquet), running total rows=821669, elapsed=1.1s
+  shard 2/2 done (valid-00001-of-00002.parquet), running total rows=1199636, elapsed=1.5s
+  Saved data/real_cache/conf_tthto2cparmh125_valid.npz: 1199636 rows, 116.7 MB
+
+=== TTHto2B_Par-MH-125 / valid ===
+Resolving snapshot (pattern: data/TTHto2B_Par-MH-125/valid-*) ...
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:07<00:07,  7.70s/it]Fetching 2 files: 100%|██████████| 2/2 [00:08<00:00,  4.27s/it]Fetching 2 files: 100%|██████████| 2/2 [00:08<00:00,  4.27s/it]
+  Found 2 shard(s).
+  shard 1/2 done (valid-00000-of-00002.parquet), running total rows=818110, elapsed=0.9s
+  shard 2/2 done (valid-00001-of-00002.parquet), running total rows=1200165, elapsed=1.3s
+  Saved data/real_cache/conf_tthto2bparmh125_valid.npz: 1200165 rows, 116.7 MB
+
+=== VBFHTo2C_Par-MH-125 / valid ===
+Resolving snapshot (pattern: data/VBFHTo2C_Par-MH-125/valid-*) ...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:04<00:00,  4.29s/it]Fetching 1 files: 100%|██████████| 1/1 [00:04<00:00,  4.29s/it]
+  Found 1 shard(s).
+  shard 1/1 done (valid-00000-of-00001.parquet), running total rows=299566, elapsed=0.3s
+  Saved data/real_cache/conf_vbfhto2cparmh125_valid.npz: 299566 rows, 29.1 MB
+
+=== VBFHto2B_Par-MH-125 / valid ===
+Resolving snapshot (pattern: data/VBFHto2B_Par-MH-125/valid-*) ...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:04<00:00,  4.12s/it]Fetching 1 files: 100%|██████████| 1/1 [00:04<00:00,  4.12s/it]
+  Found 1 shard(s).
+  shard 1/1 done (valid-00000-of-00001.parquet), running total rows=299564, elapsed=0.2s
+  Saved data/real_cache/conf_vbfhto2bparmh125_valid.npz: 299564 rows, 29.1 MB
+
+=== WtoTauto3Mu / valid ===
+Resolving snapshot (pattern: data/WtoTauto3Mu/valid-*) ...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:02<00:00,  2.23s/it]Fetching 1 files: 100%|██████████| 1/1 [00:02<00:00,  2.23s/it]
+  Found 1 shard(s).
+  shard 1/1 done (valid-00000-of-00001.parquet), running total rows=60002, elapsed=0.1s
+  Saved data/real_cache/conf_wtotauto3mu_valid.npz: 60002 rows, 5.8 MB
+
+=== ggH-suep-decay / valid ===
+Resolving snapshot (pattern: data/ggH-suep-decay/valid-*) ...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:02<00:00,  2.68s/it]Fetching 1 files: 100%|██████████| 1/1 [00:02<00:00,  2.68s/it]
+  Found 1 shard(s).
+  shard 1/1 done (valid-00000-of-00001.parquet), running total rows=59640, elapsed=0.1s
+  Saved data/real_cache/conf_gghsuepdecay_valid.npz: 59640 rows, 5.8 MB
+
+=== haa-4b-ma15 / valid ===
+Resolving snapshot (pattern: data/haa-4b-ma15/valid-*) ...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:01<00:00,  1.86s/it]Fetching 1 files: 100%|██████████| 1/1 [00:01<00:00,  1.86s/it]
+  Found 1 shard(s).
+  shard 1/1 done (valid-00000-of-00001.parquet), running total rows=59942, elapsed=0.1s
+  Saved data/real_cache/conf_haa4bma15_valid.npz: 59942 rows, 5.8 MB
+
+=== smj-case-A / valid ===
+Resolving snapshot (pattern: data/smj-case-A/valid-*) ...
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Fetching 1 files: 100%|██████████| 1/1 [00:03<00:00,  3.30s/it]Fetching 1 files: 100%|██████████| 1/1 [00:03<00:00,  3.30s/it]
+  Found 1 shard(s).
+  shard 1/1 done (valid-00000-of-00001.parquet), running total rows=59458, elapsed=0.1s
+  Saved data/real_cache/conf_smjcasea_valid.npz: 59458 rows, 5.8 MB
+
+failed: none

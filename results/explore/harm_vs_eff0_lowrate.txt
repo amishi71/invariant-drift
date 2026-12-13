@@ -1,0 +1,27 @@
+== background fraction 0.001
+18 signals, 20 seeds; Spearman correlation of baseline efficiency eff0 with:
+  recal@15   rho = -0.11
+  frozen@25  rho = +0.79
+  recal@40   rho = +0.04
+median split at eff0 = 0.25  (n = 9 below, 9 at or above)
+  recal@15   median change: below -3.9%   at/above -0.9%
+  frozen@25  median change: below -54.4%   at/above -20.2%
+  recal@40   median change: below -19.3%   at/above -12.9%
+== background fraction 0.0001
+18 signals, 20 seeds; Spearman correlation of baseline efficiency eff0 with:
+  recal@15   rho = -0.31
+  frozen@25  rho = +0.59
+  recal@40   rho = -0.54
+median split at eff0 = 0.07  (n = 9 below, 9 at or above)
+  recal@15   median change: below +3.3%   at/above +4.0%
+  frozen@25  median change: below -47.7%   at/above -33.5%
+  recal@40   median change: below +4.5%   at/above +0.3%
+== background fraction 0.00003
+18 signals, 20 seeds; Spearman correlation of baseline efficiency eff0 with:
+  recal@15   rho = +0.06
+  frozen@25  rho = +0.13
+  recal@40   rho = -0.07
+median split at eff0 = 0.03  (n = 9 below, 9 at or above)
+  recal@15   median change: below +1.7%   at/above +3.9%
+  frozen@25  median change: below -26.3%   at/above -25.8%
+  recal@40   median change: below +2.9%   at/above +7.7%
