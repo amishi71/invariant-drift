@@ -1,5 +1,8 @@
 name: tests
-on: [push, pull_request]
+on:
+  push:
+    branches: [main, covariate-model]
+  pull_request:
 jobs:
   pytest:
     runs-on: ubuntu-latest
@@ -8,9 +11,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.9"
-      - name: Install
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install CPU-only PyTorch (small wheel)
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install "torch==2.8.0" --index-url https://download.pytorch.org/whl/cpu
+      - name: Install the remaining requirements
+        run: pip install -r requirements.txt
       - name: Run tests
         run: python -m pytest -q
