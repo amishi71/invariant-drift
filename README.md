@@ -21,10 +21,26 @@ logic and XRootD streaming infrastructure.
 
 ## Status
 
+**Summary.** This repository evaluates monitors for the anomaly score of a learned
+trigger under injected detector drift, with a held-out matched-false-alarm
+protocol on two real L1 zero-bias runs. Main findings: (1) matching the
+false-alarm rate in sample understates it (1.6x on the synthetic control), and
+calibration does not transfer between runs (thresholds 1.1-2.2x larger at small
+k); (2) at event scale the score monitors detect masked-channel drops of 15% or
+more (73-100%), while 5-10% drops are unreliable and depend on the VAE; (3) a
+plain tail-rate monitor is weaker at event scale for 15-25% drops but comparable
+or better at lumisection scale up to 25%; (4) the calibration residual does not
+beat the raw score on L1 (covariates explain about 14% of the score variance);
+(5) harm depends on the operating point and, at realistic background fractions,
+is concentrated in the frozen-threshold case. It is not a deployed tool, and the
+score is a proxy for the real trigger's.
+
 Research prototype. The L1 evaluation was **pre-registered**
 ([docs/prereg.md](docs/prereg.md); every deviation is logged there). Tag
 `v1.1.1-evidence-complete` contains every result folder the pre-registration
-cites; `v1.1-event-scale-results` is the earlier state with the A/B/C verdicts.
+cites; `v1.1-event-scale-results` is the earlier state with the A/B/C verdicts;
+`v2-conf-frozen` freezes the method and predictions of the confirmatory tests;
+`v3.0.1-final` is the state that reproduces from a clean checkout.
 
 **What the L1 evidence supports.** Two real zero-bias runs (396102 = "A",
 398183 = "B"), cross-run, 8 VAE seeds (4 data regions, each used by 2 VAEs), 2500-event windows, held-out
@@ -47,13 +63,31 @@ masked-channel drop of the stated size:
 Radiation-like gain decay (tau = 400 and 3000) is detected at 100% by the
 score and q90 monitors in both directions; q99 reaches only 32-48% at tau = 3000.
 
+**Uncertainty.** Pooled Wilson intervals treat windows as independent and are
+optimistic. `scripts/seed_intervals.py` gives intervals over the 8 seeds (and over
+the 4 data regions); see `results/explore/seed_intervals.txt`. Mean over seeds
+[95% bootstrap interval over seeds]: B to A at a 15% drop, residual 92% [83, 99],
+raw 90% [80, 98], tail q99 50% [40, 60]; A to B at 15%, raw 96% [89, 100],
+residual 73% [49, 91]; at a 10% drop, B to A raw 48% [24, 74] and A to B residual
+3% [1, 4].
+
+**Figures** (regenerate with `python3 scripts/make_figures.py` and
+`python3 scripts/make_figures_b.py`): held-out calibration
+`figures/F1_far_calibration.png`; detection against drop with seed spread
+`figures/F2_detection_vs_drop.png`; harm against drop for 18 signals
+`figures/F3_harm_vs_drop.png`; the threshold against k for the simulation and both
+real directions `figures/F4_threshold_vs_k.png`; harm against background fraction
+`figures/F5_harm_vs_background_fraction.png` (exploratory); and lumisection-scale
+policies `figures/F6_lumisection_policies.png` (exploratory, offline).
+
 - **Pre-registered hypotheses.** A (a fault where a score monitor reaches
   power >= 0.8 while every tail-rate variant stays < 0.5): on the 4 registered
   seeds it holds at the 15% drop in both directions and at no other fault.
   B (the best tail-rate monitor matches the score monitors everywhere):
   rejected. C (methodology results stand): supported. With 8 seeds (a
   development update) the best tail-rate variant reaches about 50% at a 15%
-  drop in B to A (q99), so A is borderline there; it still holds in A to B
+  drop in B to A (q99, interval [40, 60]) against 92% [83, 99] for the score,
+  so the "< 0.5" criterion cannot be resolved there; in A to B it still holds
   (best tail-rate 36%, score 96%).
 - **Detection is strong from a 15% drop upward (73-100%).** Below that it is
   unreliable, non-monotone and direction-dependent (compare the 5% and 10%
@@ -70,8 +104,13 @@ score and q90 monitors in both directions; q99 reaches only 32-48% at tau = 3000
   (ADWIN 0.047 vs 0.043).
 - **Exploratory (not pre-registered):** the two-sided residual threshold equals
   the larger of the two one-sided thresholds in every seed, inflating it
-  1.1-8.1x over the smaller branch (largest at k = 0.01). A shift s is roughly
-  detectable within N events when s > h/N + k; untested beyond N = 2500.
+  1.1-8.1x over the smaller branch (largest at k = 0.01). Real-run thresholds
+  are about 1.1-2.2x the simulation's at k <= 0.1 and within about 15% at
+  k >= 0.25: the signature of low-frequency variation, not of heavy tails. In
+  i.i.d. data detection follows the measured shift (power about
+  Phi(s sqrt(N) - 1.645); 0.87 predicted and 0.83 observed at a 10% drop in the
+  simulation); an earlier rule, s > h/N + k, was too conservative. Post hoc, and
+  untested on the real runs.
 - **Harm map (20 VAE seeds, simulated signal samples, proxy only).** The
   pre-registered "invisible harm" criterion was met in 2 of 20 seeds per
   signal (14 required), so it is not claimed. Median effect of a masked drop
@@ -126,6 +165,9 @@ score and q90 monitors in both directions; q99 reaches only 32-48% at tau = 3000
   gate for k <= 0.1 (false-alarm rate 11-78% at a 5% target); it holds only
   at k >= 0.25 (raw) or k = 0.5 (residual), where power for 5-15% drops is at
   or near the null rate.
+- The November note that a fixed q99 reference false-alarms 1.1% at lumisection
+  scale came from one VAE seed; across seeds it varies from 0 to 100%
+  (docs/prereg.md).
 
 ## Earlier JetHT results (offline features)
 
@@ -182,6 +224,14 @@ python scripts/real_heldout_residual_stats.py --plot
 python scripts/matched_far_heldout.py --source real --seeds 0 1 2
 ```
 
+Regenerate every summary table and figure from the saved results and check them
+against the committed logs (about a minute, no data needed); see
+[docs/REPRODUCE.md](docs/REPRODUCE.md) for the full order (caches, experiments,
+tables, figures), and `bash scripts/clean_checkout_test.sh` for a from-scratch check:
+```
+bash scripts/reproduce_all.sh
+```
+
 Re-print the L1 results from the saved outputs (about two minutes, no
 retraining), then the validity-gated tables:
 ```
@@ -215,10 +265,15 @@ main.py                   end-to-end orchestration on synthetic data
 build_real_cache_cmsl1t.py, l1_cache_inspect.py, validate_extraction.py
 scripts/                  sweeps, held-out matched-FAR (matched_far_heldout*.py), L1 validity
                            matrix (run_l1_validity*.sh), lumisection stability (ls_*.py), harm map
-                           (harm_map.py), reporting (headline_table.py, headline_tail.py), provenance
+                           (harm_map.py), reporting (headline_table.py, headline_tail.py,
+                           seed_intervals.py), confirmatory runs (conf_*, summarize_conf_*),
+                           reproduce_all.sh; index in scripts/README.md
+figures/                  paper figures F1-F6 (scripts/make_figures.py, make_figures_b.py)
 tests/                    pytest suite, 102 tests
+LICENSE                   MIT (code); the data are CC0
 docs/
   prereg.md               pre-registration, gates, deviations and results log
+  REPRODUCE.md            order of cache builds, experiments, tables and figures
   L1_EVALUATION_PROTOCOLS.md   how L1 calibration and evaluation windows are built
   FINDINGS.md             bugs found and design decisions made during development
   REAL_DATA_VALIDATION.md JetHT validation results and reproduction steps
@@ -244,8 +299,10 @@ per 2500 events. Per-configuration detail: docs/REAL_DATA_VALIDATION.md.
 
 ## Known limitations
 
-- **No confirmatory run on untouched data yet.** The public L1T dataset has
-  only two zero-bias runs (396102, 398183); both were used for development.
+- **No untouched real run exists.** The public L1T dataset has only two
+  zero-bias runs (396102, 398183); both were used for development. The
+  confirmatory tests use untouched simulated signals (C1) and an independent
+  simulated background (C2): new data, but not a new real run.
 - Both L1 runs have a nearly flat mean pileup (about 64), so pileup decay
   across a fill is not tested on L1.
 - Thresholds are set on windows from the monitored run, and detectors are
@@ -254,8 +311,17 @@ per 2500 events. Per-configuration detail: docs/REAL_DATA_VALIDATION.md.
 - Eight VAE seeds in the main L1 tables (the four data regions are each used
   twice, so the seeds are not independent data), one VAE family, feature-level
   injected faults, and per-seed detection at a 15% drop varies from 14% to
-  100% in some experiments; the pooled Wilson intervals are optimistic.
-- Harm estimates use simulated signal samples and a proxy score.
+  100% in some experiments; the pooled Wilson intervals are optimistic (use the
+  seed-level intervals in `results/explore/seed_intervals.txt`).
+- Harm estimates use simulated signal samples and a proxy score. At the tightest
+  background fraction (0.003%) the thresholds rest on about 310 background events,
+  and the figure itself assumes a trigger budget of order 1 kHz out of 40 MHz,
+  which has not been checked against the AXOL1TL and CICADA documentation.
+- No real fault episode: every fault is injected at feature level, and the
+  lumisection analyses are bootstrap simulations of a shift-only model.
+  Continuous monitoring on the ordered stream is not evaluated.
+- Analyses after the registered ones are exploratory and labelled as such in
+  docs/prereg.md.
 - `real_object_stream()`'s live-XRootD/EOS path is untested against a live
   endpoint; all real-data work uses locally cached feature pools.
 - The gradual-drift scenarios and the ACI/LORD/SAFFRON layer are synthetic-only.
