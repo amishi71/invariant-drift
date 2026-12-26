@@ -33,9 +33,13 @@ See `docs/REPRODUCE.md` for the order in which they are run.
 | `headline_table.py` | selected-k table restricted to k values with a valid false-alarm rate. |
 | `headline_tail.py` | Validity-gated detection table including tail-rate monitors: k chosen on tuning windows among k whose pooled held-out FAR is not above target. |
 | `ls_audit.py` | Lumisection audit of ordered caches: number of lumisections, gaps and events per lumisection (python3 scripts/ls_audit.py CACHE.npz ...). |
+| `ls_detectability_table.py` | Lumisection-scale detectability d' (per-LS shift / healthy LS-to-LS SD) by statistic and drop: median and range over |
+| `ls_pileup_dependence.py` | Exploratory (offline, from the saved lumisection files; NOT registered): how much of the LS-to-LS variation of each |
+| `ls_policy_table.py` | Lumisection-scale CUSUM detection at a matched false-alarm budget, across all saved VAE seeds (offline; NOT registered). |
 | `ls_rebaseline.py` | Fixed-reference vs re-baselined LS-level CUSUM, offline from ls_stability.json (no VAE). |
 | `ls_stability.py` | Lumisection-scale stability and detectability (Phase 3, minimal version). |
 | `make_figures.py` | Paper figures from the saved result files (no retraining). Writes PNG and PDF to figures/. |
+| `make_figures_b.py` | Two further paper figures from saved results (no retraining): F5 harm against background fraction (exploratory B1), |
 | `make_scripts_index.py` | Writes scripts/README.md: one line per script, taken from its docstring (or leading comment). |
 | `matched_far_baseline_comparison.py` | scripts/matched_far_baseline_comparison.py |
 | `matched_far_baseline_multiseed.py` | scripts/matched_far_baseline_multiseed.py |
@@ -46,15 +50,19 @@ See `docs/REPRODUCE.md` for the order in which they are run.
 | `real_data_sweep.py` | scripts/real_data_sweep.py |
 | `real_data_touchpoint.py` | Real-data touchpoint: fit residual.py's calibration regression on a |
 | `real_heldout_residual_stats.py` | scripts/real_heldout_residual_stats.py |
+| `regen_ls_explore.sh` | Regenerates the two offline lumisection tables in results/explore/. |
 | `reproduce_all.sh` | regenerate every summary table and figure from the saved results (no retraining, no data |
 | `run_conf_harm.sh` | C1: harm map on the 18 simulated signals never used in development (docs/prereg.md, confirmatory section). |
+| `run_conf_harm_lowrate.sh` | Exploratory (NOT registered): the C1 harm map at tighter background fractions (1%, 0.1%, 0.01%, 0.003%), using all |
 | `run_ext_seeds.sh` | Development tables: extend the cross-run tail experiments from 4 to 8 VAE seeds (seeds 4-7 reuse regions 0-3). |
 | `run_l1_validity.sh` | the L1 validity matrix: do the held-out results survive realistic injections, |
 | `run_l1_validity_h400.sh` | run_l1_validity.sh -- the L1 validity matrix: do the held-out results survive realistic injections, |
 | `run_robustness.sh` | Robustness batch: lumisection-stability runs (fine drop grid, seeds 1-9, swapped runs) and the 20-seed development harm map. |
 | `score_gate_baseline.py` | scripts/score_gate_baseline.py |
+| `seed_intervals.py` | Seed-level and region-level intervals for the main detection numbers (replaces the optimistic pooled Wilson intervals). |
 | `summarize_conf_c2.py` | Applies the pre-registered C2 rules (docs/prereg.md) to the burn-in diagnostics and the simulation tail runs. |
 | `summarize_conf_harm.py` | Applies the pre-registered C1 rules (docs/prereg.md) to results/conf_harm/s*/harm_map.json. |
+| `summarize_lowrate.sh` | Exploratory B1: applies the C1 rules and the harm-vs-baseline-efficiency table at each background fraction. |
 | `synthetic_far_windows.py` | scripts/synthetic_far_windows.py |
 | `validate_pyroot_cache.py` | scripts/validate_pyroot_cache.py |
 | `validation_split_threshold_experiment.py` | scripts/validation_split_threshold_experiment.py |

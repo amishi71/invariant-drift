@@ -44,6 +44,15 @@ and which is expected.
 | C2 evaluation | see `docs/prereg.md` (confirmatory section) for the exact command | about 1.5 min per seed |
 | Anything else (baseline, held-out tables, diagnostics) | `bash scripts/final_run.sh full` | hours |
 
+Exploratory analyses (not registered):
+
+| Step | Command | Time |
+| --- | --- | --- |
+| Harm at tighter background fractions | `bash scripts/run_conf_harm_lowrate.sh`, then `bash scripts/summarize_lowrate.sh` | about 17 min per seed |
+| Lumisection pileup dependence and detectability (offline) | `bash scripts/regen_ls_explore.sh` | minutes |
+| Lumisection policy table (offline) | `python3 scripts/ls_policy_table.py` | minutes |
+| Seed- and region-level intervals | `python3 scripts/seed_intervals.py` | under a minute |
+
 Seeds beyond the number of regions reuse a region with a new VAE, so the script warns "8 seeds but only 4 regions";
 that is intended (4 regions x 2 VAEs).
 
@@ -58,5 +67,9 @@ that is intended (4 regions x 2 VAEs).
 | `v1.1-event-scale-results` | event-scale results with the A/B/C verdicts logged |
 | `v1.1.1-evidence-complete` | every result folder the pre-registration cites |
 | `v2-conf-frozen` | frozen method and registration for the confirmatory runs (C1, C2) |
+| `v3-final` | code state before the stale threshold log was regenerated |
+| `v3.0.1-final` | `reproduce_all.sh` passes from a clean checkout |
+
+Earlier checkpoints: `pre-freeze-ls-rebaseline`, `v1-l1-validity`.
 
 `docs/prereg.md` holds the registrations, deviations and results log.

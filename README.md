@@ -202,7 +202,7 @@ Full breakdown: **[docs/REAL_DATA_VALIDATION.md](docs/REAL_DATA_VALIDATION.md)**
 pip install -r requirements.txt
 python main.py                          # small defaults, ~20-30s on CPU, synthetic data
 python main.py --n-burn-in 5000 --n-events 3000 --n-trials 15 --vae-epochs 80
-pytest tests/ -v                        # 102 tests
+pytest tests/ -v                        # 107 tests
 ```
 
 `main.py`'s default pipeline (burn-in, all four drift scenarios, the
@@ -269,7 +269,7 @@ scripts/                  sweeps, held-out matched-FAR (matched_far_heldout*.py)
                            seed_intervals.py), confirmatory runs (conf_*, summarize_conf_*),
                            reproduce_all.sh; index in scripts/README.md
 figures/                  paper figures F1-F6 (scripts/make_figures.py, make_figures_b.py)
-tests/                    pytest suite, 102 tests
+tests/                    pytest suite, 107 tests
 LICENSE                   MIT (code); the data are CC0
 docs/
   prereg.md               pre-registration, gates, deviations and results log
